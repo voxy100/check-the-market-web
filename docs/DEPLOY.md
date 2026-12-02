@@ -21,7 +21,7 @@ git log -p | grep -E "[0-9a-f]{32}" | grep -v sha256 || echo "clean"
 
 1. https://vercel.com/new → *Import Git Repository* → pick the repo.
 2. Framework preset: **Next.js** (auto-detected). Build command `next build`, output default. Node 20 or 22.
-3. **Environment variables** → add `CMC_API_KEY` = your CoinMarketCap key, for *Production* (and *Preview* if you want previews to be live; otherwise previews run in fixture mode).
+3. **Environment variables** → add `CMC_API_KEY` = your CoinMarketCap key, for *Production* (and *Preview* if you want previews to be live; otherwise previews run in fixture mode). Also set `NEXT_PUBLIC_SITE_URL` to the public https URL (for Open Graph / Twitter image links).
 4. Deploy.
 
 ## 3. Check it

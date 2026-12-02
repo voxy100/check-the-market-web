@@ -6,10 +6,34 @@ import { Toggles } from "@/components/Toggles";
 import { t } from "@/lib/i18n";
 import { hasKey } from "@/lib/cmc";
 
+const siteTitle = "Check The Market — every coin's price, monthly returns and history (USD + IDR)";
+const siteDescription = "Search any CoinMarketCap-listed coin: live price in USD and Rupiah, monthly returns heatmap, halvings and network upgrades on the chart, and a converter. Every number links to its CoinMarketCap API request.";
+
 export const metadata: Metadata = {
-  title: "Check The Market — every coin's price, monthly returns and history (USD + IDR)",
-  description: "Search any CoinMarketCap-listed coin: live price in USD and Rupiah, monthly returns heatmap, halvings and network upgrades on the chart, and a converter. Every number links to its CoinMarketCap API request.",
-  icons: { icon: "/icon.svg" },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  title: siteTitle,
+  description: siteDescription,
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  openGraph: {
+    title: "Check The Market",
+    description: siteDescription,
+    siteName: "Check The Market",
+    type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Check The Market — any coin's price, monthly returns and history, in Rupiah too." }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Check The Market",
+    description: siteDescription,
+    images: ["/og.png"],
+  },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#0b0e14" }, { color: "#ffffff" }] };
 
@@ -23,7 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <header className="top">
           <div className="wrap top-in">
-            <Link href="/" className="brand"><img src="/icon.svg" alt="" width={26} height={26} /> <span className="brand-full">Check The Market</span><span className="brand-short">CTM</span></Link>
+            <Link href="/" className="brand"><img src="/logo.png" alt="Check The Market" width={32} height={32} /> <span className="brand-full">Check The Market</span><span className="brand-short">CTM</span></Link>
             <nav>
               <Link href="/convert">{t(lang, "convertTitle")}</Link>
               <Link href="/methodology">{t(lang, "methodology")}</Link>

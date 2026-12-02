@@ -10,4 +10,4 @@ export function middleware(req: NextRequest) {
   res.cookies.set("lang", lang, { path: "/", maxAge: 31536000, sameSite: "lax" });
   return res;
 }
-export const config = { matcher: ["/((?!api|_next|icon.svg).*)"] };
+export const config = { matcher: ["/((?!api|_next/|.*\\..*).*)"] };

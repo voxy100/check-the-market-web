@@ -1,4 +1,4 @@
-<p><img src="public/icon.svg" width="56" alt=""></p>
+<p><img src="public/logo.png" width="112" alt="Check The Market"></p>
 
 # Check The Market
 
