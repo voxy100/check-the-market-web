@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Lang } from "@/lib/format";
 import { shareCardPath, xIntentUrl, type MonthHighlight } from "@/lib/share";
 
@@ -16,6 +16,9 @@ export function ShareCard(props: {
 }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("share") === "1") setOpen(true);
+  }, []);
   const L = (en: string, id: string) => (props.lang === "id" ? id : en);
   const preview = shareCardPath(props.id, props.lang);
   const download = shareCardPath(props.id, props.lang, true);

@@ -23,7 +23,7 @@ h3 { font-size: 15px; margin: 0 0 8px; }
 .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .top-in { display: flex; align-items: center; gap: 16px; height: 58px; }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 19px; color: var(--text); letter-spacing: -0.02em; }
-.brand img { width: 32px; height: 32px; border-radius: 8px; display: block; flex-shrink: 0; }
+.brand img { width: 36px; height: 36px; border-radius: 50%; display: block; flex-shrink: 0; }
 .brand:hover { text-decoration: none; }
 .brand-short { display: none; }
 @media (max-width: 420px) {

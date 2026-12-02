@@ -76,3 +76,7 @@ npm run evidence              # ~27 credits; rewrites docs/evidence/endpoint-mat
 
 17. **Share cards reuse the same quote and history calls already cached on the coin page.** (2026-12-03)
     `/api/card/[id]` is a 1200×675 PNG from `next/og`. It calls `/v3/cryptocurrency/quotes/latest` (USD + IDR), `/v2/cryptocurrency/info` and `/v3/cryptocurrency/quotes/historical` only when those keys are not already in the in-memory cache (the same 7 credits as a cold coin-page history+quotes+info; 0 when the user just opened the coin). Best/worst month uses complete months only, never the current partial month.
+
+
+18. **Share-card chart is rasterized to the box’s pixel size so the line cannot overflow the rounded frame.** (2026-12-03)
+    The first card used a 480×140 Satori SVG in a ~380×190 box, so the price line ran past the right edge and a large gap sat above the best/worst tiles. The chart now fills the right column (564×405) from the header down to just above those tiles. The SVG is drawn with a clip-path, plot-area margins, start/end dots, high/low labels and a green/red area fill by the plotted range, then rasterized with `sharp` (density 144, resized to the box) and embedded as a PNG. `npm run share-cards` writes PNGs and checks that no line-coloured pixels sit outside the rounded box.

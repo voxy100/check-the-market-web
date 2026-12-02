@@ -4,8 +4,9 @@ import path from "node:path";
 import { loadMap } from "@/lib/data";
 import { resolveCoin } from "@/lib/search";
 import { getHistory, getInfo, getLatest } from "@/lib/coin";
-import { computeMonthlyReturns, downsample } from "@/lib/returns";
+import { computeMonthlyReturns } from "@/lib/returns";
 import { bestAndWorstMonths, coinPageUrl } from "@/lib/share";
+import { buildShareChart, rasterizeShareChart, shareCardLayout, windowDays, SHARE_CARD } from "@/lib/share-chart";
 import { fmtMoney, fmtPct, type Lang } from "@/lib/format";
 
 export const runtime = "nodejs";
@@ -32,9 +33,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const lang: Lang = url.searchParams.get("lang") === "id" ? "id" : "en";
   const download = url.searchParams.get("download") === "1";
   const row = resolveCoin(loadMap().rows, seg);
+  const L = (en: string, idn: string) => (lang === "id" ? idn : en);
   if (!row) {
     return new ImageResponse(
-      <div style={{ width: 1200, height: 675, display: "flex", alignItems: "center", justifyContent: "center", background: "#0b0e14", color: "#e9edf5", fontSize: 40 }}>Coin not found</div>,
+      <div style={{ width: 1200, height: 675, display: "flex", alignItems: "center", justifyContent: "center", background: SHARE_CARD.bg, color: SHARE_CARD.text, fontSize: 40 }}>Coin not found</div>,
       { width: 1200, height: 675 },
     );
   }
@@ -46,62 +48,81 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const logoPath = path.join(process.cwd(), "public/logo.png");
   const ctmLogo = existsSync(logoPath) ? await asDataUri(readFileSync(logoPath)) : null;
   const coinLogo = await asDataUri(info.info?.logo ?? `https://s2.coinmarketcap.com/static/img/coins/128x128/${id}.png`);
-  const spark = downsample(hist.points.slice(-180), 48).map((p) => p[1]).filter((n) => n > 0);
-  const up = (spark.length >= 2 ? spark[spark.length - 1] >= spark[0] : (q?.percent_change_7d ?? 0) >= 0);
-  const chart = sparkline(spark, up ? "#16c784" : "#ea3943");
-  const L = (en: string, idn: string) => (lang === "id" ? idn : en);
+
+  const windowPts = hist.points.filter((p) => typeof p[1] === "number" && p[1] > 0).slice(-180);
+  const days = windowDays(windowPts[0]?.[0], windowPts[windowPts.length - 1]?.[0]);
+  const chartModel = buildShareChart(windowPts.map((p) => p[1]), { lang, days });
+  const chartPng = await rasterizeShareChart(chartModel);
+  const chartUri = `data:image/png;base64,${chartPng.toString("base64")}`;
+  const layout = shareCardLayout();
   const ch24 = q?.percent_change_24h ?? null;
   const ch7 = q?.percent_change_7d ?? null;
 
+  const chip = (label: string, v: number | null) => {
+    const up = v != null && v >= 0;
+    const color = v == null ? SHARE_CARD.muted : up ? SHARE_CARD.up : SHARE_CARD.down;
+    const bg = v == null ? "rgba(143,155,179,0.12)" : up ? "rgba(22,199,132,0.16)" : "rgba(234,57,67,0.16)";
+    return (
+      <div style={{ display: "flex", alignItems: "center", background: bg, color, borderRadius: 14, padding: "10px 16px", fontSize: 24, fontWeight: 800, letterSpacing: -0.3 }}>
+        {label} {fmtPct(v, lang, 2)}
+      </div>
+    );
+  };
+
   const jsx = (
-    <div style={{ width: 1200, height: 675, display: "flex", flexDirection: "column", background: "#0b0e14", color: "#e9edf5", padding: "36px 48px 28px", fontFamily: "Inter, ui-sans-serif, sans-serif" }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+    <div style={{ width: 1200, height: 675, display: "flex", flexDirection: "column", background: SHARE_CARD.bg, color: SHARE_CARD.text, padding: `${SHARE_CARD.padTop}px ${SHARE_CARD.padX}px ${SHARE_CARD.padBottom}px`, fontFamily: "Inter, ui-sans-serif, sans-serif" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: SHARE_CARD.headerH }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           {ctmLogo ? <img src={ctmLogo} width={48} height={48} alt="" /> : null}
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 24, fontWeight: 800, letterSpacing: -0.5 }}>Check The Market</div>
-            <div style={{ fontSize: 16, color: "#8f9bb3" }}>CTM</div>
+            <div style={{ fontSize: 15, color: SHARE_CARD.muted }}>CTM</div>
           </div>
         </div>
-        <div style={{ fontSize: 20, color: "#8f9bb3" }}>checkthemarket.xyz</div>
+        <div style={{ fontSize: 20, color: SHARE_CARD.muted }}>checkthemarket.xyz</div>
       </div>
 
-      <div style={{ display: "flex", gap: 36, marginTop: 28, flex: 1 }}>
-        <div style={{ display: "flex", flexDirection: "column", width: 620 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            {coinLogo ? <img src={coinLogo} width={88} height={88} alt="" style={{ borderRadius: 44 }} /> : null}
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <div style={{ fontSize: 40, fontWeight: 800, letterSpacing: -1 }}>{name}</div>
-              <div style={{ fontSize: 22, color: "#8f9bb3", fontWeight: 700 }}>{symbol}</div>
+      <div style={{ display: "flex", gap: SHARE_CARD.colGap, marginTop: SHARE_CARD.headerGap, height: layout.mainH }}>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", width: SHARE_CARD.leftW, height: layout.mainH }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 18, width: SHARE_CARD.leftW }}>
+            {coinLogo ? <img src={coinLogo} width={96} height={96} alt="" style={{ borderRadius: 48, flexShrink: 0 }} /> : null}
+            <div style={{ display: "flex", flexDirection: "column", width: SHARE_CARD.leftW - 96 - 18 }}>
+              <div style={{ fontSize: name.length > 28 ? 28 : name.length > 18 ? 34 : 44, fontWeight: 800, letterSpacing: -1.2, lineHeight: 1.15 }}>{name}</div>
+              <div style={{ fontSize: 24, color: SHARE_CARD.muted, fontWeight: 700, marginTop: 4 }}>{symbol}</div>
             </div>
           </div>
-          <div style={{ fontSize: 64, fontWeight: 800, letterSpacing: -2, marginTop: 16 }}>{fmtMoney(q?.price, "USD", lang)}</div>
-          <div style={{ fontSize: 28, color: "#8f9bb3", fontWeight: 700 }}>{fmtMoney(qi?.price, "IDR", lang)}</div>
-          <div style={{ display: "flex", gap: 24, marginTop: 16, fontSize: 22, fontWeight: 700 }}>
-            <div style={{ display: "flex", color: ch24 != null && ch24 >= 0 ? "#16c784" : "#ea3943" }}>24h {fmtPct(ch24, lang, 2)}</div>
-            <div style={{ display: "flex", color: ch7 != null && ch7 >= 0 ? "#16c784" : "#ea3943" }}>7d {fmtPct(ch7, lang, 2)}</div>
+          <div style={{ fontSize: 76, fontWeight: 800, letterSpacing: -2.5, marginTop: 22, lineHeight: 1 }}>{fmtMoney(q?.price, "USD", lang)}</div>
+          <div style={{ fontSize: 32, color: SHARE_CARD.muted, fontWeight: 700, marginTop: 8 }}>{fmtMoney(qi?.price, "IDR", lang)}</div>
+          <div style={{ display: "flex", gap: 12, marginTop: 24 }}>
+            {chip("24h", ch24)}
+            {chip("7d", ch7)}
           </div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "space-between" }}>
-          <div style={{ display: "flex", flexDirection: "column", background: "#121722", borderRadius: 20, padding: 20, height: 220 }}>
-            <div style={{ fontSize: 14, color: "#8f9bb3", fontWeight: 700, marginBottom: 8 }}>{L("Price (180 days)", "Harga (180 hari)")}</div>
-            {chart}
-          </div>
-          <div style={{ display: "flex", gap: 12, marginTop: 16 }}>
-            <div style={{ display: "flex", flexDirection: "column", flex: 1, background: "#121722", borderRadius: 16, padding: "14px 16px" }}>
-              <div style={{ fontSize: 13, color: "#8f9bb3", fontWeight: 700 }}>{L("Best month", "Bulan terbaik")}</div>
-              <div style={{ fontSize: 20, fontWeight: 800, color: "#16c784" }}>{best ? fmtPct(best.pct, lang, 1) : "—"}</div>
-              <div style={{ fontSize: 14, color: "#8f9bb3" }}>{best?.label ?? L("Not enough complete months", "Bulan lengkap belum cukup")}</div>
+
+        <div style={{ display: "flex", flexDirection: "column", width: layout.rightW, height: layout.mainH }}>
+          <img
+            src={chartUri}
+            width={layout.chartW}
+            height={layout.chartH}
+            alt=""
+            style={{ width: layout.chartW, height: layout.chartH, borderRadius: 20 }}
+          />
+          <div style={{ display: "flex", gap: 12, marginTop: SHARE_CARD.tilesGap, height: SHARE_CARD.tilesH }}>
+            <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, background: SHARE_CARD.box, borderRadius: 16, padding: "12px 18px" }}>
+              <div style={{ fontSize: 13, color: SHARE_CARD.muted, fontWeight: 700 }}>{L("Best month", "Bulan terbaik")}</div>
+              <div style={{ fontSize: 24, fontWeight: 800, color: SHARE_CARD.up, marginTop: 2 }}>{best ? fmtPct(best.pct, lang, 1) : "—"}</div>
+              <div style={{ fontSize: 14, color: SHARE_CARD.muted }}>{best?.label ?? L("Not enough complete months", "Bulan lengkap belum cukup")}</div>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", flex: 1, background: "#121722", borderRadius: 16, padding: "14px 16px" }}>
-              <div style={{ fontSize: 13, color: "#8f9bb3", fontWeight: 700 }}>{L("Worst month", "Bulan terburuk")}</div>
-              <div style={{ fontSize: 20, fontWeight: 800, color: "#ea3943" }}>{worst ? fmtPct(worst.pct, lang, 1) : "—"}</div>
-              <div style={{ fontSize: 14, color: "#8f9bb3" }}>{worst?.label ?? "—"}</div>
+            <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, background: SHARE_CARD.box, borderRadius: 16, padding: "12px 18px" }}>
+              <div style={{ fontSize: 13, color: SHARE_CARD.muted, fontWeight: 700 }}>{L("Worst month", "Bulan terburuk")}</div>
+              <div style={{ fontSize: 24, fontWeight: 800, color: SHARE_CARD.down, marginTop: 2 }}>{worst ? fmtPct(worst.pct, lang, 1) : "—"}</div>
+              <div style={{ fontSize: 14, color: SHARE_CARD.muted }}>{worst?.label ?? "—"}</div>
             </div>
           </div>
         </div>
       </div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 18, color: "#8f9bb3", fontSize: 16 }}>
+
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: SHARE_CARD.footerGap, height: SHARE_CARD.footerH, color: SHARE_CARD.muted, fontSize: 16 }}>
         <div>{coinPageUrl(slug)}</div>
         <div>NFA · DYOR</div>
       </div>
@@ -114,23 +135,4 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     res.headers.set("Content-Type", "image/png");
   }
   return res;
-}
-
-function sparkline(values: number[], color: string) {
-  const w = 480, h = 140, p = 4;
-  if (values.length < 2) {
-    return <div style={{ display: "flex", color: "#8f9bb3" }}>—</div>;
-  }
-  const min = Math.min(...values), max = Math.max(...values);
-  const span = max - min || 1;
-  const pts = values.map((v, i) => {
-    const x = p + (i / (values.length - 1)) * (w - 2 * p);
-    const y = p + (1 - (v - min) / span) * (h - 2 * p);
-    return `${x.toFixed(1)},${y.toFixed(1)}`;
-  }).join(" ");
-  return (
-    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
-      <polyline points={pts} fill="none" stroke={color} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
-    </svg>
-  );
 }
