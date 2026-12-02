@@ -1,0 +1,83 @@
+{
+ "source": "CoinGlass BTC historical-data year pages https://www.coinglass.com/currencies/BTC/historical-data/{year}, read 2026-12-01. Month-end closes for November and December.",
+ "rows": [
+  {
+   "year": 2013,
+   "nov_close": 1129.4300537109,
+   "dec_close": 754.0100097656,
+   "published_ch": -33.2096180053
+  },
+  {
+   "year": 2014,
+   "nov_close": 378.0469970703,
+   "dec_close": 320.1929931641,
+   "published_ch": -15.3486197829
+  },
+  {
+   "year": 2015,
+   "nov_close": 377.3210144043,
+   "dec_close": 430.566986084,
+   "published_ch": 14.0834691911
+  },
+  {
+   "year": 2016,
+   "nov_close": 745.6909790039,
+   "dec_close": 963.742980957,
+   "published_ch": 29.1800980724
+  },
+  {
+   "year": 2017,
+   "nov_close": 10233.599609375,
+   "dec_close": 14156.400390625,
+   "published_ch": 38.8072964215
+  },
+  {
+   "year": 2018,
+   "nov_close": 4017.26845712,
+   "dec_close": 3742.70033544,
+   "published_ch": -7.0012774284
+  },
+  {
+   "year": 2019,
+   "nov_close": 7569.63012202,
+   "dec_close": 7193.59897843,
+   "published_ch": -4.992556491
+  },
+  {
+   "year": 2020,
+   "nov_close": 19625.83502949,
+   "dec_close": 29001.71982218,
+   "published_ch": 47.7134506593
+  },
+  {
+   "year": 2021,
+   "nov_close": 57005.4254735998,
+   "dec_close": 46306.4461226996,
+   "published_ch": -18.6292380832
+  },
+  {
+   "year": 2022,
+   "nov_close": 17168.5655484864,
+   "dec_close": 16547.4953660162,
+   "published_ch": -3.614321379
+  },
+  {
+   "year": 2023,
+   "nov_close": 37712.7477716325,
+   "dec_close": 42265.185654866,
+   "published_ch": 12.0557157534
+  },
+  {
+   "year": 2024,
+   "nov_close": 96449.0558127732,
+   "dec_close": 93429.2028113992,
+   "published_ch": -3.143367166
+  },
+  {
+   "year": 2025,
+   "nov_close": 90394.308947817,
+   "dec_close": 87508.8250795458,
+   "published_ch": -3.1865395342
+  }
+ ]
+}

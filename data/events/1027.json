@@ -1,0 +1,293 @@
+{
+ "coin_id": 1027,
+ "symbol": "ETH",
+ "curated_by": "Check The Market maintainers",
+ "verified_at": "2026-12-03",
+ "method": "Dates, times and block numbers are copied from ethereum.org's official 'Timeline of all Ethereum forks' page (page last updated 25 Oct 2026, read 3 Dec 2026).",
+ "events": [
+  {
+   "date": "2013-11-27",
+   "time_utc": null,
+   "type": "milestone",
+   "title": {
+    "en": "Whitepaper released",
+    "id": "Whitepaper dirilis"
+   },
+   "desc": {
+    "en": "Vitalik Buterin publishes the Ethereum whitepaper.",
+    "id": "Vitalik Buterin menerbitkan whitepaper Ethereum."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed"
+  },
+  {
+   "date": "2014-07-22",
+   "time_utc": null,
+   "type": "milestone",
+   "title": {
+    "en": "Ether sale starts",
+    "id": "Penjualan Ether dimulai"
+   },
+   "desc": {
+    "en": "Ether goes on sale for 42 days, bought with BTC.",
+    "id": "Ether dijual selama 42 hari, dibeli dengan BTC."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed"
+  },
+  {
+   "date": "2015-09-07",
+   "time_utc": "21:33:09",
+   "type": "upgrade",
+   "title": {
+    "en": "Frontier thawing",
+    "id": "Frontier thawing"
+   },
+   "desc": {
+    "en": "Block 200,000. Lifts the 5,000 gas limit so normal transactions can run.",
+    "id": "Blok 200.000. Batas gas 5.000 dicabut sehingga transaksi normal bisa jalan."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed",
+   "block": 200000
+  },
+  {
+   "date": "2016-03-14",
+   "time_utc": "18:49:53",
+   "type": "upgrade",
+   "title": {
+    "en": "Homestead",
+    "id": "Homestead"
+   },
+   "desc": {
+    "en": "Block 1,150,000. First planned protocol upgrade.",
+    "id": "Blok 1.150.000. Upgrade protokol terencana pertama."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed",
+   "block": 1150000
+  },
+  {
+   "date": "2016-07-20",
+   "time_utc": "13:20:40",
+   "type": "fork",
+   "title": {
+    "en": "DAO fork",
+    "id": "DAO fork"
+   },
+   "desc": {
+    "en": "Block 1,920,000. Returns funds from the DAO hack; Ethereum Classic splits off.",
+    "id": "Blok 1.920.000. Mengembalikan dana hack DAO; Ethereum Classic memisah."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed",
+   "block": 1920000
+  },
+  {
+   "date": "2017-10-16",
+   "time_utc": "05:22:11",
+   "type": "upgrade",
+   "title": {
+    "en": "Byzantium",
+    "id": "Byzantium"
+   },
+   "desc": {
+    "en": "Block 4,370,000. Cuts block reward 5 → 3 ETH.",
+    "id": "Blok 4.370.000. Reward blok turun 5 → 3 ETH."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed",
+   "block": 4370000
+  },
+  {
+   "date": "2019-02-28",
+   "time_utc": "19:52:04",
+   "type": "upgrade",
+   "title": {
+    "en": "Constantinople",
+    "id": "Constantinople"
+   },
+   "desc": {
+    "en": "Block 7,280,000. Cuts block reward 3 → 2 ETH.",
+    "id": "Blok 7.280.000. Reward blok turun 3 → 2 ETH."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed",
+   "block": 7280000
+  },
+  {
+   "date": "2019-12-08",
+   "time_utc": "00:25:09",
+   "type": "upgrade",
+   "title": {
+    "en": "Istanbul",
+    "id": "Istanbul"
+   },
+   "desc": {
+    "en": "Block 9,069,000. Gas cost changes and DoS hardening.",
+    "id": "Blok 9.069.000. Perubahan biaya gas dan penguatan terhadap DoS."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed",
+   "block": 9069000
+  },
+  {
+   "date": "2020-12-01",
+   "time_utc": "12:00:23",
+   "type": "upgrade",
+   "title": {
+    "en": "Beacon Chain genesis",
+    "id": "Genesis Beacon Chain"
+   },
+   "desc": {
+    "en": "Proof-of-stake Beacon Chain goes live.",
+    "id": "Beacon Chain proof-of-stake mulai berjalan."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed"
+  },
+  {
+   "date": "2021-04-15",
+   "time_utc": "10:07:03",
+   "type": "upgrade",
+   "title": {
+    "en": "Berlin",
+    "id": "Berlin"
+   },
+   "desc": {
+    "en": "Block 12,244,000. Gas cost changes.",
+    "id": "Blok 12.244.000. Perubahan biaya gas."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed",
+   "block": 12244000
+  },
+  {
+   "date": "2021-08-05",
+   "time_utc": "12:33:42",
+   "type": "upgrade",
+   "title": {
+    "en": "London (EIP-1559)",
+    "id": "London (EIP-1559)"
+   },
+   "desc": {
+    "en": "Block 12,965,000. Base fee is burned (EIP-1559).",
+    "id": "Blok 12.965.000. Base fee dibakar (EIP-1559)."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed",
+   "block": 12965000
+  },
+  {
+   "date": "2021-10-27",
+   "time_utc": "10:56:23",
+   "type": "upgrade",
+   "title": {
+    "en": "Altair",
+    "id": "Altair"
+   },
+   "desc": {
+    "en": "First Beacon Chain upgrade (epoch 74,240).",
+    "id": "Upgrade pertama Beacon Chain (epoch 74.240)."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed"
+  },
+  {
+   "date": "2022-09-15",
+   "time_utc": "06:42:42",
+   "type": "upgrade",
+   "title": {
+    "en": "The Merge (Paris)",
+    "id": "The Merge (Paris)"
+   },
+   "desc": {
+    "en": "Block 15,537,394. Ethereum switches from proof-of-work to proof-of-stake.",
+    "id": "Blok 15.537.394. Ethereum pindah dari proof-of-work ke proof-of-stake."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed",
+   "block": 15537394
+  },
+  {
+   "date": "2023-04-12",
+   "time_utc": "22:27:35",
+   "type": "upgrade",
+   "title": {
+    "en": "Shapella",
+    "id": "Shapella"
+   },
+   "desc": {
+    "en": "Block 17,034,870. Staking withdrawals enabled.",
+    "id": "Blok 17.034.870. Penarikan staking dibuka."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed",
+   "block": 17034870
+  },
+  {
+   "date": "2024-03-13",
+   "time_utc": "13:55:35",
+   "type": "upgrade",
+   "title": {
+    "en": "Dencun",
+    "id": "Dencun"
+   },
+   "desc": {
+    "en": "Block 19,426,587. Blobs (EIP-4844) cut layer-2 data costs.",
+    "id": "Blok 19.426.587. Blob (EIP-4844) memangkas biaya data layer-2."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed",
+   "block": 19426587
+  },
+  {
+   "date": "2025-05-07",
+   "time_utc": "10:05:11",
+   "type": "upgrade",
+   "title": {
+    "en": "Pectra",
+    "id": "Pectra"
+   },
+   "desc": {
+    "en": "Block 22,431,084. Prague-Electra upgrade.",
+    "id": "Blok 22.431.084. Upgrade Prague-Electra."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed",
+   "block": 22431084
+  },
+  {
+   "date": "2025-12-03",
+   "time_utc": "21:49:11",
+   "type": "upgrade",
+   "title": {
+    "en": "Fusaka",
+    "id": "Fusaka"
+   },
+   "desc": {
+    "en": "Block 23,935,694. Fulu-Osaka upgrade.",
+    "id": "Blok 23.935.694. Upgrade Fulu-Osaka."
+   },
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "confirmed",
+   "block": 23935694
+  }
+ ],
+ "upcoming": [
+  {
+   "type": "upgrade",
+   "title": {
+    "en": "Glamsterdam (Amsterdam + Gloas)",
+    "id": "Glamsterdam (Amsterdam + Gloas)"
+   },
+   "desc": {
+    "en": "Named as the next upgrade on ethereum.org. No mainnet date has been set (listed as \"TBD - Next\").",
+    "id": "Disebut sebagai upgrade berikutnya di ethereum.org. Belum ada tanggal mainnet (tertulis \"TBD - Next\")."
+   },
+   "date": null,
+   "source": "https://ethereum.org/en/ethereum-forks/",
+   "status": "unconfirmed"
+  }
+ ]
+}

@@ -1,0 +1,651 @@
+{
+  "captured_at": "2026-12-02T18:30:39.533Z",
+  "plan_note": "Hackathon Startup key",
+  "rows": [
+    {
+      "purpose": "Latest quote USD",
+      "endpoint": "/v3/cryptocurrency/quotes/latest",
+      "params": {
+        "id": "1",
+        "convert": "USD"
+      },
+      "http_status": 200,
+      "error_code": "0",
+      "error_message": "",
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:22:41.619Z",
+      "sha256": "285b4e93ffec7566ca13c99ada3da07103ebd250ff42a8d71928b62dd05655c7",
+      "response_preview": "{\"data\":[{\"tags\":[{\"slug\":\"mineable\",\"name\":\"Mineable\",\"category\":\"OTHERS\"},{\"slug\":\"pow\",\"name\":\"PoW\",\"category\":\"ALGORITHM\"},{\"slug\":\"sha-256\",\"name\":\"SHA-256\",\"category\":\"ALGORITHM\"},{\"slug\":\"store-of-value\",\"name\":\"Store Of Value\",\"category\":\"CATEGORY\"},{\"slug\":\"state-channel\",\"name\":\"State Channel\",\"category\":\"CATEGORY\"},{\"slug\":\"coinbase-ventures-portfolio\",\"name\":\"Coinbase Ventures Portfolio\",\"category\":\"CATEGORY\"},{\"slug\":\"three-arrows-capital-portfolio\",\"name\":\"Three Arrows Capital Portfolio\",\"category\":\"CATEGORY\"},{\"slug\":\"polychain-capital-portfolio\",\"name\":\"Polychain Capital Portfo"
+    },
+    {
+      "purpose": "Latest quote IDR",
+      "endpoint": "/v3/cryptocurrency/quotes/latest",
+      "params": {
+        "id": "1",
+        "convert": "IDR"
+      },
+      "http_status": 200,
+      "error_code": "0",
+      "error_message": "",
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:22:42.963Z",
+      "sha256": "a18a98905e9e61263e587be0c1e63e22422acfd8b667985440afb0f5476353a7",
+      "response_preview": "{\"data\":[{\"tags\":[{\"slug\":\"mineable\",\"name\":\"Mineable\",\"category\":\"OTHERS\"},{\"slug\":\"pow\",\"name\":\"PoW\",\"category\":\"ALGORITHM\"},{\"slug\":\"sha-256\",\"name\":\"SHA-256\",\"category\":\"ALGORITHM\"},{\"slug\":\"store-of-value\",\"name\":\"Store Of Value\",\"category\":\"CATEGORY\"},{\"slug\":\"state-channel\",\"name\":\"State Channel\",\"category\":\"CATEGORY\"},{\"slug\":\"coinbase-ventures-portfolio\",\"name\":\"Coinbase Ventures Portfolio\",\"category\":\"CATEGORY\"},{\"slug\":\"three-arrows-capital-portfolio\",\"name\":\"Three Arrows Capital Portfolio\",\"category\":\"CATEGORY\"},{\"slug\":\"polychain-capital-portfolio\",\"name\":\"Polychain Capital Portfo"
+    },
+    {
+      "purpose": "Metadata",
+      "endpoint": "/v2/cryptocurrency/info",
+      "params": {
+        "id": "1"
+      },
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:22:44.295Z",
+      "sha256": "140b496206453ab47f70984ca3c253b1fcd610b8658957ffb84567a321513e49",
+      "response_preview": "{\"data\":{\"1\":{\"id\":1,\"name\":\"Bitcoin\",\"symbol\":\"BTC\",\"category\":\"coin\",\"description\":\"Bitcoin (BTC) is a cryptocurrency launched in 2010. Users are able to generate BTC through the process of mining. Bitcoin has a current supply of 20,119,925. The last known price of Bitcoin is 59,531.27101466 USD and is down -1.42 over the last 24 hours. It is currently trading on 12803 active market(s) with $23,999,806,878.12 traded over the last 24 hours. More information can be found at https://bitcoin.org/.\",\"slug\":\"bitcoin\",\"logo\":\"https://s2.coinmarketcap.com/static/img/coins/64x64/1.png\",\"subreddit\":\"b"
+    },
+    {
+      "purpose": "Categories of a coin",
+      "endpoint": "/v1/cryptocurrency/categories",
+      "params": {
+        "id": "1"
+      },
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:22:45.620Z",
+      "sha256": "1b8aa135e16bf30b18c4e8bb9f0c18ed9b75a62899b2cacd5fef77aea7bea3b9",
+      "response_preview": "{\"data\":[{\"id\":\"69be033bb419ec42f4a05d68\",\"name\":\"SEC/CFTC Digital Commodities\",\"title\":\"SEC/CFTC Digital Commodities\",\"description\":\"Cryptoassets that are intrinsically linked to and derive their value from the programmatic operation of a functional crypto system, as well as supply and demand dynamics, rather than from the expectation of profits from the essential managerial efforts of others. The SEC has classified these assets as not constituting securities under federal securities laws. This category tracks cryptoassets where value is driven by network utility and market forces rather than"
+    },
+    {
+      "purpose": "12-month daily history",
+      "endpoint": "/v3/cryptocurrency/quotes/historical",
+      "params": {
+        "id": "1",
+        "time_start": "2025-12-04T00:00:00.000Z",
+        "time_end": "2026-12-02T00:00:00.000Z",
+        "interval": "daily",
+        "convert": "USD"
+      },
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 4,
+      "cmc_timestamp": "2026-12-02T18:22:46.979Z",
+      "sha256": "9a9b171526f1ce55e99ed1f2bfac6367ad7b378693e8b8e93072a21f86fd8f93",
+      "response_preview": "{\"data\":{\"1\":{\"id\":1,\"name\":\"Bitcoin\",\"symbol\":\"BTC\",\"is_active\":1,\"is_fiat\":0,\"quotes\":[{\"timestamp\":\"2025-12-05T00:00:00.000Z\",\"quote\":{\"USD\":{\"price\":92139.33892858855,\"percent_change_1h\":-0.281219561257,\"percent_change_24h\":-1.416648594429,\"percent_change_7d\":0.913170525668,\"percent_change_30d\":-9.237607582276,\"volume_24h\":64533278211.55,\"market_cap\":1838886059658.22920373575,\"circulating_supply\":19957665,\"total_supply\":19957665,\"timestamp\":\"2025-12-05T00:00:00.000Z\"}}},{\"timestamp\":\"2025-12-06T00:00:00.000Z\",\"quote\":{\"USD\":{\"price\":89360.83654707215,\"percent_change_1h\":0.087560596206,\"per"
+    },
+    {
+      "purpose": "Community posts latest",
+      "endpoint": "/v1/content/posts/latest",
+      "params": {
+        "id": "1"
+      },
+      "http_status": 403,
+      "error_code": 1006,
+      "error_message": "Your API Key subscription plan doesn't support this endpoint.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:22:48.320Z",
+      "sha256": "4ad82ac24cd65eb6cb8fbabaac76096ea6dd50e45926b04f9a2ff3a981fda246",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:22:48.320Z\",\"error_code\":1006,\"error_message\":\"Your API Key subscription plan doesn't support this endpoint.\",\"elapsed\":0,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "Community posts top",
+      "endpoint": "/v1/content/posts/top",
+      "params": {
+        "id": "1"
+      },
+      "http_status": 403,
+      "error_code": 1006,
+      "error_message": "Your API Key subscription plan doesn't support this endpoint.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:22:49.641Z",
+      "sha256": "31ed58372069769a71763638b31125d08f96ddba0485271b5ef62e119be73b26",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:22:49.641Z\",\"error_code\":1006,\"error_message\":\"Your API Key subscription plan doesn't support this endpoint.\",\"elapsed\":1,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "Latest quote USD",
+      "endpoint": "/v3/cryptocurrency/quotes/latest",
+      "params": {
+        "id": "1027",
+        "convert": "USD"
+      },
+      "http_status": 200,
+      "error_code": "0",
+      "error_message": "",
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:22:50.964Z",
+      "sha256": "d2db548729351d0bb56b554ba49a9c855a731fd6b3c0933591ba8a0ce89c128f",
+      "response_preview": "{\"data\":[{\"tags\":[{\"slug\":\"pos\",\"name\":\"PoS\",\"category\":\"ALGORITHM\"},{\"slug\":\"smart-contracts\",\"name\":\"Smart Contracts\",\"category\":\"CATEGORY\"},{\"slug\":\"ethereum-ecosystem\",\"name\":\"Ethereum Ecosystem\",\"category\":\"PLATFORM\"},{\"slug\":\"coinbase-ventures-portfolio\",\"name\":\"Coinbase Ventures Portfolio\",\"category\":\"CATEGORY\"},{\"slug\":\"three-arrows-capital-portfolio\",\"name\":\"Three Arrows Capital Portfolio\",\"category\":\"CATEGORY\"},{\"slug\":\"polychain-capital-portfolio\",\"name\":\"Polychain Capital Portfolio\",\"category\":\"CATEGORY\"},{\"slug\":\"binance-labs-portfolio\",\"name\":\"YZi Labs Portfolio\",\"category\":\"CATE"
+    },
+    {
+      "purpose": "Latest quote IDR",
+      "endpoint": "/v3/cryptocurrency/quotes/latest",
+      "params": {
+        "id": "1027",
+        "convert": "IDR"
+      },
+      "http_status": 200,
+      "error_code": "0",
+      "error_message": "",
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:22:52.292Z",
+      "sha256": "16f86d99430a5041ebb2e8817ff81e0b5c78cdcbf52562fa3f5939a5978d3d53",
+      "response_preview": "{\"data\":[{\"tags\":[{\"slug\":\"pos\",\"name\":\"PoS\",\"category\":\"ALGORITHM\"},{\"slug\":\"smart-contracts\",\"name\":\"Smart Contracts\",\"category\":\"CATEGORY\"},{\"slug\":\"ethereum-ecosystem\",\"name\":\"Ethereum Ecosystem\",\"category\":\"PLATFORM\"},{\"slug\":\"coinbase-ventures-portfolio\",\"name\":\"Coinbase Ventures Portfolio\",\"category\":\"CATEGORY\"},{\"slug\":\"three-arrows-capital-portfolio\",\"name\":\"Three Arrows Capital Portfolio\",\"category\":\"CATEGORY\"},{\"slug\":\"polychain-capital-portfolio\",\"name\":\"Polychain Capital Portfolio\",\"category\":\"CATEGORY\"},{\"slug\":\"binance-labs-portfolio\",\"name\":\"YZi Labs Portfolio\",\"category\":\"CATE"
+    },
+    {
+      "purpose": "Metadata",
+      "endpoint": "/v2/cryptocurrency/info",
+      "params": {
+        "id": "1027"
+      },
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:22:53.707Z",
+      "sha256": "ce9e3aa810a5c469ad00f5aefac5130f0e9dcb525eb14b20d0a9dcae8ed78343",
+      "response_preview": "{\"data\":{\"1027\":{\"id\":1027,\"name\":\"Ethereum\",\"symbol\":\"ETH\",\"category\":\"coin\",\"description\":\"Ethereum (ETH) is a cryptocurrency . Ethereum has a current supply of 122,271,469.78186398. The last known price of Ethereum is 1,668.8938815 USD and is down -0.57 over the last 24 hours. It is currently trading on 14505 active market(s) with $8,278,760,227.48 traded over the last 24 hours. More information can be found at https://www.ethereum.org/.\",\"slug\":\"ethereum\",\"logo\":\"https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png\",\"subreddit\":\"ethereum\",\"notice\":\"\",\"tags\":[\"pos\",\"smart-contracts\""
+    },
+    {
+      "purpose": "Categories of a coin",
+      "endpoint": "/v1/cryptocurrency/categories",
+      "params": {
+        "id": "1027"
+      },
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:22:55.030Z",
+      "sha256": "b9769f1da48e49fb825b556a7a1164f2e3dd16a00ea4e61b2665796dbe3e709a",
+      "response_preview": "{\"data\":[{\"id\":\"618c0beeb7dd913155b462f9\",\"name\":\"Ethereum Ecosystem\",\"title\":\"Ethereum Ecosystem\",\"description\":\"The Ethereum Ecosystem category covers the broad range of tokens and protocols built on Ethereum, the world's leading smart contract platform and the foundation of most DeFi, NFT, and Web3 activity.\",\"volume\":16706124175.76753499,\"num_tokens\":3845,\"avg_price_change\":0.854251139428521077,\"market_cap\":6206307764723.933029671811053399,\"market_cap_change\":-0.033954865483,\"volume_change\":-24.41624831045,\"last_updated\":\"2023-08-09T13:57:19.587Z\"},{\"id\":\"67b6817017a8ef1e5d982227\",\"name\":\""
+    },
+    {
+      "purpose": "12-month daily history",
+      "endpoint": "/v3/cryptocurrency/quotes/historical",
+      "params": {
+        "id": "1027",
+        "time_start": "2025-12-04T00:00:00.000Z",
+        "time_end": "2026-12-02T00:00:00.000Z",
+        "interval": "daily",
+        "convert": "USD"
+      },
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 4,
+      "cmc_timestamp": "2026-12-02T18:22:56.395Z",
+      "sha256": "f4d2ff5e08e9c0faceb439603d93d0116fada056dc4cb933603d516d3f6a3ce2",
+      "response_preview": "{\"data\":{\"1027\":{\"id\":1027,\"name\":\"Ethereum\",\"symbol\":\"ETH\",\"is_active\":1,\"is_fiat\":0,\"quotes\":[{\"timestamp\":\"2025-12-05T00:00:00.000Z\",\"quote\":{\"USD\":{\"price\":3134.1826269400367,\"percent_change_1h\":-0.340026004656,\"percent_change_24h\":-1.726818627748,\"percent_change_7d\":3.952596296485,\"percent_change_30d\":-4.706243165687,\"volume_24h\":27116265402.4,\"market_cap\":378281521392.806800922898983,\"circulating_supply\":120695430.49,\"total_supply\":120695430.49,\"timestamp\":\"2025-12-05T00:00:00.000Z\"}}},{\"timestamp\":\"2025-12-06T00:00:00.000Z\",\"quote\":{\"USD\":{\"price\":3023.2399329848167,\"percent_change_1h\":"
+    },
+    {
+      "purpose": "Community posts latest",
+      "endpoint": "/v1/content/posts/latest",
+      "params": {
+        "id": "1027"
+      },
+      "http_status": 403,
+      "error_code": 1006,
+      "error_message": "Your API Key subscription plan doesn't support this endpoint.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:22:57.729Z",
+      "sha256": "166cb09b4fd45b39ec4a16a07115cb73fd9575f9a30169a4c3bda3c786e1125f",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:22:57.729Z\",\"error_code\":1006,\"error_message\":\"Your API Key subscription plan doesn't support this endpoint.\",\"elapsed\":0,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "Community posts top",
+      "endpoint": "/v1/content/posts/top",
+      "params": {
+        "id": "1027"
+      },
+      "http_status": 403,
+      "error_code": 1006,
+      "error_message": "Your API Key subscription plan doesn't support this endpoint.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:22:59.059Z",
+      "sha256": "fa978426eecabf3473b311d2e36d93ae86dddfc2653c7328deba6bd0b743ed37",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:22:59.059Z\",\"error_code\":1006,\"error_message\":\"Your API Key subscription plan doesn't support this endpoint.\",\"elapsed\":0,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "Converter 2 BTC to IDR",
+      "endpoint": "/v2/tools/price-conversion",
+      "params": {
+        "amount": "2",
+        "id": "1",
+        "convert": "IDR"
+      },
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:23:00.386Z",
+      "sha256": "e2134d5741bbbb2ef4c5e864ea6d50f0dc99f0aa9df487a617a4717882e99243",
+      "response_preview": "{\"data\":{\"id\":1,\"symbol\":\"BTC\",\"name\":\"Bitcoin\",\"amount\":2,\"quote\":{\"IDR\":{\"price\":2191322857.042543964094689276676428,\"last_updated\":\"2026-12-02T18:22:02.000Z\"}},\"last_updated\":\"2026-12-02T18:22:42.053Z\"},\"status\":{\"timestamp\":\"2026-12-02T18:23:00.386Z\",\"error_code\":0,\"error_message\":null,\"elapsed\":5,\"credit_count\":1,\"notice\":null}}"
+    },
+    {
+      "purpose": "Converter 1 BTC to IDR",
+      "endpoint": "/v2/tools/price-conversion",
+      "params": {
+        "amount": "1",
+        "id": "1",
+        "convert": "IDR"
+      },
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:23:01.709Z",
+      "sha256": "6a9b62da93660bf6c7ef8e61f71f0ba1ae3ae0bf65a2bcdf25b2f99dfb84aed0",
+      "response_preview": "{\"data\":{\"id\":1,\"symbol\":\"BTC\",\"name\":\"Bitcoin\",\"amount\":1,\"quote\":{\"IDR\":{\"price\":1095427433.888466958274039606917964,\"last_updated\":\"2026-12-02T18:22:02.000Z\"}},\"last_updated\":\"2026-12-02T18:22:57.035Z\"},\"status\":{\"timestamp\":\"2026-12-02T18:23:01.709Z\",\"error_code\":0,\"error_message\":null,\"elapsed\":3,\"credit_count\":1,\"notice\":null}}"
+    },
+    {
+      "purpose": "Converter 1 ETH to IDR",
+      "endpoint": "/v2/tools/price-conversion",
+      "params": {
+        "amount": "1",
+        "id": "1027",
+        "convert": "IDR"
+      },
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:23:03.029Z",
+      "sha256": "8197be789b67335db6a0172265a6fd7aff4c5ace81f8fc5b40da15edc1c6e3b4",
+      "response_preview": "{\"data\":{\"id\":1027,\"symbol\":\"ETH\",\"name\":\"Ethereum\",\"amount\":1,\"quote\":{\"IDR\":{\"price\":30715188.446424856800474884724866,\"last_updated\":\"2026-12-02T18:22:02.000Z\"}},\"last_updated\":\"2026-12-02T18:22:52.102Z\"},\"status\":{\"timestamp\":\"2026-12-02T18:23:03.029Z\",\"error_code\":0,\"error_message\":null,\"elapsed\":3,\"credit_count\":1,\"notice\":null}}"
+    },
+    {
+      "purpose": "Converter 1jt IDR to ETH",
+      "endpoint": "/v2/tools/price-conversion",
+      "params": {
+        "amount": "1000000",
+        "id": "2794",
+        "convert_id": "1027"
+      },
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:23:04.351Z",
+      "sha256": "27dc8ace904c3377359dc2e9ed319a8d90029ca1a4803514dbfa352a220caa0d",
+      "response_preview": "{\"data\":{\"id\":2794,\"symbol\":\"IDR\",\"name\":\"Indonesian Rupiah\",\"amount\":1000000,\"quote\":{\"1027\":{\"price\":0.032557182637647029969718,\"last_updated\":\"2026-12-02T18:22:52.102Z\"}},\"last_updated\":\"2026-12-02T18:22:02.000Z\"},\"status\":{\"timestamp\":\"2026-12-02T18:23:04.351Z\",\"error_code\":0,\"error_message\":null,\"elapsed\":5,\"credit_count\":1,\"notice\":null}}"
+    },
+    {
+      "purpose": "Converter 10 SOL to BTC",
+      "endpoint": "/v2/tools/price-conversion",
+      "params": {
+        "amount": "10",
+        "id": "5426",
+        "convert_id": "1"
+      },
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:23:05.679Z",
+      "sha256": "4b6587acc8870eb0f1ca73d219d372b5fb68b0ff44bbf36662f93fdd4ec9ecd0",
+      "response_preview": "{\"data\":{\"id\":5426,\"symbol\":\"SOL\",\"name\":\"Solana\",\"amount\":10,\"quote\":{\"1\":{\"price\":0.012111125389544824010185,\"last_updated\":\"2026-12-02T18:22:57.035Z\"}},\"last_updated\":\"2026-12-02T18:22:57.172Z\"},\"status\":{\"timestamp\":\"2026-12-02T18:23:05.679Z\",\"error_code\":0,\"error_message\":null,\"elapsed\":6,\"credit_count\":1,\"notice\":null}}"
+    },
+    {
+      "purpose": "Converter 500 USD to IDR",
+      "endpoint": "/v2/tools/price-conversion",
+      "params": {
+        "amount": "500",
+        "id": "2781",
+        "convert": "IDR"
+      },
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:23:07.003Z",
+      "sha256": "79de2f636620d248db466e85ea6d1cad2c1a732c7cb3d57cfc4d0da5c7ace756",
+      "response_preview": "{\"data\":{\"id\":2781,\"symbol\":\"USD\",\"name\":\"United States Dollar\",\"amount\":500,\"quote\":{\"IDR\":{\"price\":9200439.342691650375057703890497,\"last_updated\":\"2026-12-02T18:22:02.000Z\"}},\"last_updated\":\"2026-12-02T18:22:02.000Z\"},\"status\":{\"timestamp\":\"2026-12-02T18:23:07.003Z\",\"error_code\":0,\"error_message\":null,\"elapsed\":4,\"credit_count\":1,\"notice\":null}}"
+    },
+    {
+      "purpose": "Key plan and credits",
+      "endpoint": "/v1/key/info",
+      "params": {},
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:23:08.325Z",
+      "sha256": "4d5e7b1476ee217173a349de3b98a007c64579e10a11e9f127298defadd81b7b",
+      "response_preview": "{\"data\":{\"plan\":{\"credit_limit_monthly\":15000,\"credit_limit_monthly_reset\":\"In 29 days, 5 hours, 36 minutes\",\"credit_limit_monthly_reset_timestamp\":\"2027-01-01T00:00:00.000Z\",\"rate_limit_minute\":50},\"usage\":{\"current_minute\":{\"requests_made\":6,\"requests_left\":44},\"current_day\":{\"credits_used\":243},\"current_month\":{\"credits_used\":243,\"credits_left\":14757}}},\"status\":{\"timestamp\":\"2026-12-02T18:23:08.325Z\",\"error_code\":0,\"error_message\":null,\"elapsed\":5,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "Fear and Greed latest",
+      "endpoint": "/v3/fear-and-greed/latest",
+      "params": {},
+      "http_status": 200,
+      "error_code": "0",
+      "error_message": "",
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:23:09.650Z",
+      "sha256": "e44dfb4944dcdd1a6d2a1efe57ca88f57949a83710ee6b028bd68d8dc23f5536",
+      "response_preview": "{\"data\":{\"value\":11,\"update_time\":\"2026-12-02T18:08:10.026Z\",\"value_classification\":\"Extreme fear\"},\"status\":{\"timestamp\":\"2026-12-02T18:23:09.650Z\",\"error_code\":\"0\",\"error_message\":\"\",\"elapsed\":3,\"credit_count\":1}}"
+    },
+    {
+      "purpose": "Global metrics in IDR",
+      "endpoint": "/v1/global-metrics/quotes/latest",
+      "params": {
+        "convert": "IDR"
+      },
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:23:11.018Z",
+      "sha256": "59306427df16af92856b1b870e4855313e3b5315e575e9ec66886bd94d9f33f8",
+      "response_preview": "{\"data\":{\"quote\":{\"IDR\":{\"total_market_cap\":37699381242087547.4117155213,\"total_volume_24h\":1078715636451473.4598831868,\"total_volume_24h_reported\":8560235359838203.7234459553,\"altcoin_volume_24h\":637474645895564.9095379636,\"altcoin_volume_24h_reported\":5815993656546782.3383070605,\"altcoin_market_cap\":15658897702427111.8723198873,\"defi_volume_24h\":167673387661776.6359161579,\"defi_market_cap\":1123213408176960.0211386350,\"defi_volume_24h_reported\":3110552989097270.5289373152,\"defi_24h_percentage_change\":-350275.6440952169,\"stablecoin_volume_24h\":1119503568040349.2112500613,\"stablecoin_volume_24h"
+    },
+    {
+      "purpose": "Listings latest",
+      "endpoint": "/v3/cryptocurrency/listings/latest",
+      "params": {
+        "limit": "5",
+        "convert": "USD"
+      },
+      "http_status": 200,
+      "error_code": "0",
+      "error_message": "",
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:23:12.564Z",
+      "sha256": "70782ab83b015645234fcd6f04de4539a1c899992f42f55948ba2d6b87fafe34",
+      "response_preview": "{\"data\":[{\"tags\":[\"mineable\",\"pow\",\"sha-256\",\"store-of-value\",\"state-channel\",\"coinbase-ventures-portfolio\",\"three-arrows-capital-portfolio\",\"polychain-capital-portfolio\",\"binance-labs-portfolio\",\"blockchain-capital-portfolio\",\"boostvc-portfolio\",\"cms-holdings-portfolio\",\"dcg-portfolio\",\"dragonfly-capital-portfolio\",\"electric-capital-portfolio\",\"fabric-ventures-portfolio\",\"framework-ventures-portfolio\",\"galaxy-digital-portfolio\",\"huobi-capital-portfolio\",\"alameda-research-portfolio\",\"a16z-portfolio\",\"1confirmation-portfolio\",\"winklevoss-capital-portfolio\",\"usv-portfolio\",\"placeholder-ventures-"
+    },
+    {
+      "purpose": "Fiat map (IDR id)",
+      "endpoint": "/v1/fiat/map",
+      "params": {
+        "limit": "200"
+      },
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:23:13.888Z",
+      "sha256": "679f4c586df6f24154a62e4640a59e8721ea18215cc6a5dfd89ecc900f3c7040",
+      "response_preview": "{\"data\":[{\"id\":2781,\"name\":\"United States Dollar\",\"sign\":\"$\",\"symbol\":\"USD\"},{\"id\":2782,\"name\":\"Australian Dollar\",\"sign\":\"$\",\"symbol\":\"AUD\"},{\"id\":2783,\"name\":\"Brazilian Real\",\"sign\":\"R$\",\"symbol\":\"BRL\"},{\"id\":2784,\"name\":\"Canadian Dollar\",\"sign\":\"$\",\"symbol\":\"CAD\"},{\"id\":2785,\"name\":\"Swiss Franc\",\"sign\":\"Fr\",\"symbol\":\"CHF\"},{\"id\":2786,\"name\":\"Chilean Peso\",\"sign\":\"$\",\"symbol\":\"CLP\"},{\"id\":2787,\"name\":\"Chinese Yuan\",\"sign\":\"¥\",\"symbol\":\"CNY\"},{\"id\":2788,\"name\":\"Czech Koruna\",\"sign\":\"Kč\",\"symbol\":\"CZK\"},{\"id\":2789,\"name\":\"Danish Krone\",\"sign\":\"kr\",\"symbol\":\"DKK\"},{\"id\":2790,\"name\":\"Euro\",\"sign"
+    },
+    {
+      "purpose": "Map by symbol",
+      "endpoint": "/v1/cryptocurrency/map",
+      "params": {
+        "symbol": "PEPE"
+      },
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:23:15.207Z",
+      "sha256": "2e0653f5f33280448916385d5bc8d09008ec859356e68810296f319d8f3fb708",
+      "response_preview": "{\"data\":[{\"id\":24478,\"name\":\"Pepe\",\"symbol\":\"PEPE\",\"slug\":\"pepe\",\"rank\":44,\"is_active\":1,\"first_historical_data\":\"2023-04-14T17:35:00.000Z\",\"last_historical_data\":\"2026-12-02T18:20:00.000Z\",\"platform\":{\"id\":1,\"name\":\"Ethereum\",\"symbol\":\"ETH\",\"slug\":\"ethereum\",\"token_address\":\"0x6982508145454ce325ddbe47a25d4ec3d2311933\"}},{\"id\":22454,\"name\":\"PepePAD\",\"symbol\":\"PEPE\",\"slug\":\"pepepad-vip\",\"rank\":3995,\"is_active\":1,\"first_historical_data\":\"2023-05-10T21:50:00.000Z\",\"last_historical_data\":\"2026-12-02T18:20:00.000Z\",\"platform\":{\"id\":14,\"name\":\"BNB Smart Chain (BEP20)\",\"symbol\":\"BNB\",\"slug\":\"bnb\",\"to"
+    },
+    {
+      "purpose": "History older than 12 months",
+      "endpoint": "/v3/cryptocurrency/quotes/historical",
+      "params": {
+        "id": "1",
+        "time_start": "2013-04-28T00:00:00Z",
+        "time_end": "2013-05-10T00:00:00Z",
+        "interval": "daily"
+      },
+      "http_status": 400,
+      "error_code": 400,
+      "error_message": "Your plan allows 12 months of historical access. Please upgrade your plan or choose a startDate that is newer than 2025-12-01T18:23:16.530908007Z.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:23:16.531Z",
+      "sha256": "691673ce9b92e0b3c8a09d87cc773ae7eacc0cec9a7898331da3ebb9472f782b",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:23:16.531Z\",\"error_code\":400,\"error_message\":\"Your plan allows 12 months of historical access. Please upgrade your plan or choose a startDate that is newer than 2025-12-01T18:23:16.530908007Z.\",\"elapsed\":1,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "Monthly interval",
+      "endpoint": "/v3/cryptocurrency/quotes/historical",
+      "params": {
+        "id": "1",
+        "time_start": "2025-12-04T00:00:00.000Z",
+        "time_end": "2026-12-02T00:00:00.000Z",
+        "interval": "monthly"
+      },
+      "http_status": 400,
+      "error_code": 400,
+      "error_message": "Your plan allows 1 months of historical access. Please upgrade your plan or choose a startDate that is newer than 2026-11-01T18:23:17.850688833Z.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:23:17.851Z",
+      "sha256": "99554608efdd73d83a7c4dbaa4b950bdfe2162d609e07857fce8d6c3f1eec321",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:23:17.851Z\",\"error_code\":400,\"error_message\":\"Your plan allows 1 months of historical access. Please upgrade your plan or choose a startDate that is newer than 2026-11-01T18:23:17.850688833Z.\",\"elapsed\":1,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "Historical in IDR (supply bug)",
+      "endpoint": "/v3/cryptocurrency/quotes/historical",
+      "params": {
+        "id": "1",
+        "time_start": "2026-11-29T00:00:00.000Z",
+        "time_end": "2026-12-02T00:00:00.000Z",
+        "interval": "daily",
+        "convert": "IDR"
+      },
+      "http_status": 200,
+      "error_code": 0,
+      "error_message": null,
+      "credit_count": 1,
+      "cmc_timestamp": "2026-12-02T18:23:19.189Z",
+      "sha256": "dbba67311dede7e16fcafad767745dbc3e938d2b80c87a5a108f3e51ac8f04ae",
+      "response_preview": "{\"data\":{\"1\":{\"id\":1,\"name\":\"Bitcoin\",\"symbol\":\"BTC\",\"is_active\":1,\"is_fiat\":0,\"quotes\":[{\"timestamp\":\"2026-11-30T00:00:00.000Z\",\"quote\":{\"IDR\":{\"price\":1100949994.388145328664943213,\"percent_change_1h\":19827.850834458486706895,\"percent_change_24h\":19538.971961004005428986,\"percent_change_7d\":-36285.162880761553573782,\"percent_change_30d\":-410278.33110152949779173,\"volume_24h\":411215687333920.277665430087606339,\"market_cap\":22148829415851128.61118167769093803,\"circulating_supply\":369432500485.906180383036191454,\"total_supply\":369432500485.906180383036191454,\"timestamp\":\"2026-11-30T00:00:00.000"
+    },
+    {
+      "purpose": "Two converts in one call",
+      "endpoint": "/v2/cryptocurrency/quotes/latest",
+      "params": {
+        "id": "1",
+        "convert": "USD,IDR"
+      },
+      "http_status": 400,
+      "error_code": 400,
+      "error_message": "Your plan is limited to 1 convert options",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:23:20.516Z",
+      "sha256": "54d7828071f0e1337d0c36094d39d8b43210d396e139250a70900ffa0b57f3ab",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:23:20.516Z\",\"error_code\":400,\"error_message\":\"Your plan is limited to 1 convert options\",\"elapsed\":1,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "OHLCV historical v2",
+      "endpoint": "/v2/cryptocurrency/ohlcv/historical",
+      "params": {
+        "id": "1",
+        "time_period": "daily",
+        "time_start": "2026-11-25",
+        "time_end": "2026-12-02"
+      },
+      "http_status": 403,
+      "error_code": 1006,
+      "error_message": "Your API Key subscription plan doesn't support this endpoint.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:23:21.834Z",
+      "sha256": "9262a9af6e24446b72b9843bb84d323a1c0e1d3f6c397b615bfbe7cc36641830",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:23:21.834Z\",\"error_code\":1006,\"error_message\":\"Your API Key subscription plan doesn't support this endpoint.\",\"elapsed\":0,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "OHLCV latest v2",
+      "endpoint": "/v2/cryptocurrency/ohlcv/latest",
+      "params": {
+        "id": "1"
+      },
+      "http_status": 403,
+      "error_code": 1006,
+      "error_message": "Your API Key subscription plan doesn't support this endpoint.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:23:23.153Z",
+      "sha256": "aa5d0d54411c26a47927bc2b6ca6432a273ae7597664a88fb755be4f77a656ae",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:23:23.153Z\",\"error_code\":1006,\"error_message\":\"Your API Key subscription plan doesn't support this endpoint.\",\"elapsed\":1,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "Listings historical (old date)",
+      "endpoint": "/v1/cryptocurrency/listings/historical",
+      "params": {
+        "date": "2013-12-31",
+        "limit": "10"
+      },
+      "http_status": 400,
+      "error_code": 400,
+      "error_message": "Invalid value for \"date\": \"Your plan allows 12 months of historical access. Please upgrade your plan or choose a startDate that is newer than 2025-12-01.\"",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:23:24.474Z",
+      "sha256": "ff7980f633c344f168d1a308ff8ac6ab6de0f566d3fac2a35741e59fd59b4a53",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:23:24.474Z\",\"error_code\":400,\"error_message\":\"Invalid value for \\\"date\\\": \\\"Your plan allows 12 months of historical access. Please upgrade your plan or choose a startDate that is newer than 2025-12-01.\\\"\",\"elapsed\":1,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "Trending latest",
+      "endpoint": "/v1/cryptocurrency/trending/latest",
+      "params": {
+        "limit": "10"
+      },
+      "http_status": 403,
+      "error_code": 1006,
+      "error_message": "Your API Key subscription plan doesn't support this endpoint.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:23:25.799Z",
+      "sha256": "73375785647512bd99831f34b26997e4368c03e4e0d09689ce58e0fb92f69082",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:23:25.799Z\",\"error_code\":1006,\"error_message\":\"Your API Key subscription plan doesn't support this endpoint.\",\"elapsed\":0,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "Trending most visited",
+      "endpoint": "/v1/cryptocurrency/trending/most-visited",
+      "params": {
+        "limit": "10"
+      },
+      "http_status": 403,
+      "error_code": 1006,
+      "error_message": "Your API Key subscription plan doesn't support this endpoint.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:23:27.118Z",
+      "sha256": "eb3ce9e5bbac191b2516993a4438df3de43b7764f85cb055b38787cc9b5fedda",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:23:27.118Z\",\"error_code\":1006,\"error_message\":\"Your API Key subscription plan doesn't support this endpoint.\",\"elapsed\":1,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "Trending gainers/losers",
+      "endpoint": "/v1/cryptocurrency/trending/gainers-losers",
+      "params": {
+        "limit": "10"
+      },
+      "http_status": 403,
+      "error_code": 1006,
+      "error_message": "Your API Key subscription plan doesn't support this endpoint.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:23:28.436Z",
+      "sha256": "21f2bf376fa56b7b96d7ce7e3df2d7dfc6ba0825846ea01e333a4fef03228ece",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:23:28.436Z\",\"error_code\":1006,\"error_message\":\"Your API Key subscription plan doesn't support this endpoint.\",\"elapsed\":0,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "Airdrops",
+      "endpoint": "/v1/cryptocurrency/airdrops",
+      "params": {
+        "limit": "5"
+      },
+      "http_status": 403,
+      "error_code": 1006,
+      "error_message": "Your API Key subscription plan doesn't support this endpoint.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:23:29.756Z",
+      "sha256": "941411a097bf024be35227a2b3864f826cadf397d9a333016cee35a99b5323ee",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:23:29.756Z\",\"error_code\":1006,\"error_message\":\"Your API Key subscription plan doesn't support this endpoint.\",\"elapsed\":0,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "Content latest (news)",
+      "endpoint": "/v1/content/latest",
+      "params": {
+        "id": "1"
+      },
+      "http_status": 403,
+      "error_code": 1006,
+      "error_message": "Your API Key subscription plan doesn't support this endpoint.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:23:31.077Z",
+      "sha256": "98653aa817f0ed18f23afedd6ae45857bda2ce4537c1f5823254bc7e317772c9",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:23:31.077Z\",\"error_code\":1006,\"error_message\":\"Your API Key subscription plan doesn't support this endpoint.\",\"elapsed\":0,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "Community trending token",
+      "endpoint": "/v1/community/trending/token",
+      "params": {
+        "limit": "5"
+      },
+      "http_status": 403,
+      "error_code": 1006,
+      "error_message": "Your API Key subscription plan doesn't support this endpoint.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:23:32.397Z",
+      "sha256": "c7bc6158b50ead9d625a6d63275c7e51f46e4b5841f21f5c5608ea5c2e0ad89f",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:23:32.397Z\",\"error_code\":1006,\"error_message\":\"Your API Key subscription plan doesn't support this endpoint.\",\"elapsed\":0,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "OHLCV historical v1",
+      "endpoint": "/v1/cryptocurrency/ohlcv/historical",
+      "params": {
+        "id": "1",
+        "time_start": "2026-11-25",
+        "time_end": "2026-12-02"
+      },
+      "http_status": 403,
+      "error_code": 1006,
+      "error_message": "Your API Key subscription plan doesn't support this endpoint.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:30:34.320Z",
+      "sha256": "4476fa413c0d390263eb716532672f82b4156a6487d685aec8881b75553ea037",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:30:34.320Z\",\"error_code\":1006,\"error_message\":\"Your API Key subscription plan doesn't support this endpoint.\",\"elapsed\":1,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "History older than 12 months (v2)",
+      "endpoint": "/v2/cryptocurrency/quotes/historical",
+      "params": {
+        "id": "1",
+        "time_start": "2013-04-28T00:00:00Z",
+        "time_end": "2013-05-10T00:00:00Z",
+        "interval": "daily"
+      },
+      "http_status": 400,
+      "error_code": 400,
+      "error_message": "Your plan allows 12 months of historical access. Please upgrade your plan or choose a startDate that is newer than 2025-12-01T18:30:35.651121143Z.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:30:35.652Z",
+      "sha256": "e523597b02ffa3b344c9d420441ed8e653043626e4fa775f9930c24331efc162",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:30:35.652Z\",\"error_code\":400,\"error_message\":\"Your plan allows 12 months of historical access. Please upgrade your plan or choose a startDate that is newer than 2025-12-01T18:30:35.651121143Z.\",\"elapsed\":2,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "Global metrics history (old)",
+      "endpoint": "/v1/global-metrics/quotes/historical",
+      "params": {
+        "time_start": "2014-01-01T00:00:00Z",
+        "time_end": "2014-01-05T00:00:00Z",
+        "interval": "daily"
+      },
+      "http_status": 400,
+      "error_code": 400,
+      "error_message": "Your plan allows 12 months of historical access. Please upgrade your plan or choose a startDate that is newer than 2025-12-01T18:30:36.972Z.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:30:36.972Z",
+      "sha256": "97b4e743f200af22a24ef7cef8ba7ad80aa1ffd132aafa93ce21ff26c9989260",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:30:36.972Z\",\"error_code\":400,\"error_message\":\"Your plan allows 12 months of historical access. Please upgrade your plan or choose a startDate that is newer than 2025-12-01T18:30:36.972Z.\",\"elapsed\":0,\"credit_count\":0,\"notice\":null}}"
+    },
+    {
+      "purpose": "Community post comments",
+      "endpoint": "/v1/content/posts/comments",
+      "params": {
+        "post_id": "1"
+      },
+      "http_status": 403,
+      "error_code": 1006,
+      "error_message": "Your API Key subscription plan doesn't support this endpoint.",
+      "credit_count": 0,
+      "cmc_timestamp": "2026-12-02T18:30:38.292Z",
+      "sha256": "be525803ae0ec9a4ebc80c32020857aa87e17969b80250b8764e8196b870461b",
+      "response_preview": "{\"status\":{\"timestamp\":\"2026-12-02T18:30:38.292Z\",\"error_code\":1006,\"error_message\":\"Your API Key subscription plan doesn't support this endpoint.\",\"elapsed\":0,\"credit_count\":0,\"notice\":null}}"
+    }
+  ]
+}

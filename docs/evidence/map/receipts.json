@@ -1,0 +1,40 @@
+[
+  {
+    "method": "GET",
+    "endpoint": "/v1/cryptocurrency/map",
+    "params": {
+      "listing_status": "active",
+      "start": 1,
+      "limit": 5000,
+      "sort": "cmc_rank"
+    },
+    "url": "https://pro-api.coinmarketcap.com/v1/cryptocurrency/map?listing_status=active&start=1&limit=5000&sort=cmc_rank",
+    "curl": "curl -H \"X-CMC_PRO_API_KEY: $CMC_API_KEY\" \"https://pro-api.coinmarketcap.com/v1/cryptocurrency/map?listing_status=active&start=1&limit=5000&sort=cmc_rank\"",
+    "http_status": 200,
+    "error_code": 0,
+    "error_message": null,
+    "credit_count": 0,
+    "cmc_timestamp": "2026-12-02T18:13:58.355Z",
+    "fetched_at": "2026-12-02T18:13:58.383Z",
+    "sha256": "959e76e69948822bc81bb6953fb02861ab3f810f4c77b7690f84fb3b05f760a4"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/v1/cryptocurrency/map",
+    "params": {
+      "listing_status": "active",
+      "start": 5001,
+      "limit": 5000,
+      "sort": "cmc_rank"
+    },
+    "url": "https://pro-api.coinmarketcap.com/v1/cryptocurrency/map?listing_status=active&start=5001&limit=5000&sort=cmc_rank",
+    "curl": "curl -H \"X-CMC_PRO_API_KEY: $CMC_API_KEY\" \"https://pro-api.coinmarketcap.com/v1/cryptocurrency/map?listing_status=active&start=5001&limit=5000&sort=cmc_rank\"",
+    "http_status": 200,
+    "error_code": 0,
+    "error_message": null,
+    "credit_count": 0,
+    "cmc_timestamp": "2026-12-02T18:13:59.966Z",
+    "fetched_at": "2026-12-02T18:13:59.962Z",
+    "sha256": "5955300d184d49327d869578dc605d1ad9941e5350a62006958224670ef800d6"
+  }
+]

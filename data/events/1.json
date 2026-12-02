@@ -1,0 +1,150 @@
+{
+ "coin_id": 1,
+ "symbol": "BTC",
+ "curated_by": "Check The Market maintainers",
+ "verified_at": "2026-12-03",
+ "method": "Each date is the timestamp of the named block read from mempool.space (block explorer). The meaning of each block comes from Bitcoin Core source or the BIP text linked in `source_2`.",
+ "events": [
+  {
+   "date": "2009-01-03",
+   "time_utc": "18:15:05",
+   "type": "launch",
+   "title": {
+    "en": "Genesis block mined",
+    "id": "Blok genesis ditambang"
+   },
+   "desc": {
+    "en": "Block 0, the first Bitcoin block.",
+    "id": "Blok 0, blok Bitcoin pertama."
+   },
+   "block": 0,
+   "source": "https://mempool.space/block/000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+   "status": "confirmed"
+  },
+  {
+   "date": "2012-11-28",
+   "time_utc": "15:24:38",
+   "type": "halving",
+   "title": {
+    "en": "1st halving",
+    "id": "Halving ke-1"
+   },
+   "desc": {
+    "en": "Block 210,000. Block reward 50 → 25 BTC.",
+    "id": "Blok 210.000. Reward blok 50 → 25 BTC."
+   },
+   "block": 210000,
+   "source": "https://mempool.space/block/210000",
+   "source_2": "https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp#L114",
+   "status": "confirmed"
+  },
+  {
+   "date": "2016-07-09",
+   "time_utc": "16:46:13",
+   "type": "halving",
+   "title": {
+    "en": "2nd halving",
+    "id": "Halving ke-2"
+   },
+   "desc": {
+    "en": "Block 420,000. Block reward 25 → 12.5 BTC.",
+    "id": "Blok 420.000. Reward blok 25 → 12,5 BTC."
+   },
+   "block": 420000,
+   "source": "https://mempool.space/block/420000",
+   "source_2": "https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp#L114",
+   "status": "confirmed"
+  },
+  {
+   "date": "2017-08-24",
+   "time_utc": "01:57:37",
+   "type": "upgrade",
+   "title": {
+    "en": "SegWit activates",
+    "id": "SegWit aktif"
+   },
+   "desc": {
+    "en": "Segregated Witness (BIP 141) enforced from block 481,824.",
+    "id": "Segregated Witness (BIP 141) berlaku mulai blok 481.824."
+   },
+   "block": 481824,
+   "source": "https://mempool.space/block/0000000000000000001c8018d9cb3b742ef25114f27563e3fc4a1902167f9893",
+   "source_2": "https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp#L124",
+   "status": "confirmed"
+  },
+  {
+   "date": "2020-05-11",
+   "time_utc": "19:23:43",
+   "type": "halving",
+   "title": {
+    "en": "3rd halving",
+    "id": "Halving ke-3"
+   },
+   "desc": {
+    "en": "Block 630,000. Block reward 12.5 → 6.25 BTC.",
+    "id": "Blok 630.000. Reward blok 12,5 → 6,25 BTC."
+   },
+   "block": 630000,
+   "source": "https://mempool.space/block/630000",
+   "source_2": "https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp#L114",
+   "status": "confirmed"
+  },
+  {
+   "date": "2021-11-14",
+   "time_utc": "05:15:27",
+   "type": "upgrade",
+   "title": {
+    "en": "Taproot activates",
+    "id": "Taproot aktif"
+   },
+   "desc": {
+    "en": "Schnorr/Taproot (BIPs 340–342) active from block 709,632.",
+    "id": "Schnorr/Taproot (BIP 340–342) aktif mulai blok 709.632."
+   },
+   "block": 709632,
+   "source": "https://mempool.space/block/0000000000000000000687bca986194dc2c1f949318629b44bb54ec0a94d8244",
+   "source_2": "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki#deployment",
+   "status": "confirmed"
+  },
+  {
+   "date": "2024-04-20",
+   "time_utc": "00:09:27",
+   "type": "halving",
+   "title": {
+    "en": "4th halving",
+    "id": "Halving ke-4"
+   },
+   "desc": {
+    "en": "Block 840,000. Block reward 6.25 → 3.125 BTC.",
+    "id": "Blok 840.000. Reward blok 6,25 → 3,125 BTC."
+   },
+   "block": 840000,
+   "source": "https://mempool.space/block/840000",
+   "source_2": "https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp#L114",
+   "status": "confirmed"
+  }
+ ],
+ "upcoming": [
+  {
+   "type": "halving",
+   "title": {
+    "en": "5th halving",
+    "id": "Halving ke-5"
+   },
+   "desc": {
+    "en": "Block 1,050,000. Block reward 3.125 → 1.5625 BTC. The block height is fixed by the protocol; the DATE is only an estimate (10-minute target spacing).",
+    "id": "Blok 1.050.000. Reward blok 3,125 → 1,5625 BTC. Tinggi blok pasti (aturan protokol); TANGGAL hanya perkiraan (target 10 menit per blok)."
+   },
+   "target_block": 1050000,
+   "block_seconds": 600,
+   "tip_source": "https://mempool.space/api/blocks/tip/height",
+   "source": "https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp#L114",
+   "status": "estimate",
+   "tip_snapshot": {
+    "height": 978502,
+    "at": "2026-12-02T18:08:00Z",
+    "source": "https://mempool.space/api/blocks/tip/height"
+   }
+  }
+ ]
+}

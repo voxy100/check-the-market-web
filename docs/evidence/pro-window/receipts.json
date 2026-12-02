@@ -1,0 +1,82 @@
+[
+  {
+    "method": "GET",
+    "endpoint": "/v3/cryptocurrency/quotes/historical",
+    "params": {
+      "id": "1,1027,52",
+      "time_start": "2025-12-04T00:00:00.000Z",
+      "time_end": "2026-12-02T00:00:00.000Z",
+      "interval": "daily",
+      "convert": "USD"
+    },
+    "url": "https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/historical?id=1%2C1027%2C52&time_start=2025-12-04T00%3A00%3A00.000Z&time_end=2026-12-02T00%3A00%3A00.000Z&interval=daily&convert=USD",
+    "curl": "curl -H \"X-CMC_PRO_API_KEY: $CMC_API_KEY\" \"https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/historical?id=1%2C1027%2C52&time_start=2025-12-04T00%3A00%3A00.000Z&time_end=2026-12-02T00%3A00%3A00.000Z&interval=daily&convert=USD\"",
+    "http_status": 200,
+    "error_code": 0,
+    "error_message": null,
+    "credit_count": 11,
+    "cmc_timestamp": "2026-12-02T18:16:18.821Z",
+    "fetched_at": "2026-12-02T18:16:18.823Z",
+    "sha256": "cff2d44a1854c64718f96a2dc5978e88b67672cbf4202ecf91ad60d5edff7be9"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/v3/cryptocurrency/quotes/historical",
+    "params": {
+      "id": "1839,5426,74",
+      "time_start": "2025-12-04T00:00:00.000Z",
+      "time_end": "2026-12-02T00:00:00.000Z",
+      "interval": "daily",
+      "convert": "USD"
+    },
+    "url": "https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/historical?id=1839%2C5426%2C74&time_start=2025-12-04T00%3A00%3A00.000Z&time_end=2026-12-02T00%3A00%3A00.000Z&interval=daily&convert=USD",
+    "curl": "curl -H \"X-CMC_PRO_API_KEY: $CMC_API_KEY\" \"https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/historical?id=1839%2C5426%2C74&time_start=2025-12-04T00%3A00%3A00.000Z&time_end=2026-12-02T00%3A00%3A00.000Z&interval=daily&convert=USD\"",
+    "http_status": 200,
+    "error_code": 0,
+    "error_message": null,
+    "credit_count": 11,
+    "cmc_timestamp": "2026-12-02T18:16:20.473Z",
+    "fetched_at": "2026-12-02T18:16:20.465Z",
+    "sha256": "ab98664e45dd5802aa19e61423e4854d4061e384a64ce4c958484833be92bedd"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/v3/cryptocurrency/quotes/historical",
+    "params": {
+      "id": "2010,1958,2",
+      "time_start": "2025-12-04T00:00:00.000Z",
+      "time_end": "2026-12-02T00:00:00.000Z",
+      "interval": "daily",
+      "convert": "USD"
+    },
+    "url": "https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/historical?id=2010%2C1958%2C2&time_start=2025-12-04T00%3A00%3A00.000Z&time_end=2026-12-02T00%3A00%3A00.000Z&interval=daily&convert=USD",
+    "curl": "curl -H \"X-CMC_PRO_API_KEY: $CMC_API_KEY\" \"https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/historical?id=2010%2C1958%2C2&time_start=2025-12-04T00%3A00%3A00.000Z&time_end=2026-12-02T00%3A00%3A00.000Z&interval=daily&convert=USD\"",
+    "http_status": 200,
+    "error_code": 0,
+    "error_message": null,
+    "credit_count": 11,
+    "cmc_timestamp": "2026-12-02T18:16:22.103Z",
+    "fetched_at": "2026-12-02T18:16:22.093Z",
+    "sha256": "c74d7ed661a42ca27da384b8256a04062ddb372655a0d8d1ef6f46e390845fce"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/v3/cryptocurrency/quotes/historical",
+    "params": {
+      "id": "1975",
+      "time_start": "2025-12-04T00:00:00.000Z",
+      "time_end": "2026-12-02T00:00:00.000Z",
+      "interval": "daily",
+      "convert": "USD"
+    },
+    "url": "https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/historical?id=1975&time_start=2025-12-04T00%3A00%3A00.000Z&time_end=2026-12-02T00%3A00%3A00.000Z&interval=daily&convert=USD",
+    "curl": "curl -H \"X-CMC_PRO_API_KEY: $CMC_API_KEY\" \"https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/historical?id=1975&time_start=2025-12-04T00%3A00%3A00.000Z&time_end=2026-12-02T00%3A00%3A00.000Z&interval=daily&convert=USD\"",
+    "http_status": 200,
+    "error_code": 0,
+    "error_message": null,
+    "credit_count": 4,
+    "cmc_timestamp": "2026-12-02T18:16:23.709Z",
+    "fetched_at": "2026-12-02T18:16:23.677Z",
+    "sha256": "397f45f03018647f97859d2bb25c53aa19469dd1715097bdceb39dfd886d85f1"
+  }
+]

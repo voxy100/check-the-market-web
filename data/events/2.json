@@ -1,0 +1,31 @@
+{
+ "coin_id": 2,
+ "symbol": "LTC",
+ "curated_by": "Check The Market maintainers",
+ "verified_at": "2026-12-03",
+ "method": "Past Litecoin halving dates could not be read from a block explorer during curation (litecoinspace.org returned errors), so they are NOT listed. The halving interval is from Litecoin Core source.",
+ "events": [],
+ "upcoming": [
+  {
+   "type": "halving",
+   "title": {
+    "en": "4th halving",
+    "id": "Halving ke-4"
+   },
+   "desc": {
+    "en": "Block 3,360,000 (every 840,000 blocks). Block reward 6.25 → 3.125 LTC. Height fixed by protocol; DATE is an estimate (2.5-minute target spacing).",
+    "id": "Blok 3.360.000 (setiap 840.000 blok). Reward 6,25 → 3,125 LTC. Tinggi blok pasti; TANGGAL hanya perkiraan (target 2,5 menit per blok)."
+   },
+   "target_block": 3360000,
+   "block_seconds": 150,
+   "tip_source": "https://litecoinspace.org/api/blocks/tip/height",
+   "tip_snapshot": {
+    "height": 3223216,
+    "at": "2026-12-02T18:09:00Z",
+    "source": "https://api.blockchair.com/litecoin/stats"
+   },
+   "source": "https://github.com/litecoin-project/litecoin/blob/master/src/chainparams.cpp#L76",
+   "status": "estimate"
+  }
+ ]
+}

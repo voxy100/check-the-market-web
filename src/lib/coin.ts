@@ -1,0 +1,149 @@
+import "server-only";
+import { cmcGet, isPlanRefusal, type CmcResult, type Receipt } from "./cmc";
+import { loadArchive, loadEvents, type CuratedEvent } from "./data";
+import type { DailyPoint } from "./returns";
+
+const DAY = 86400000;
+export const TTL = { quote: 300, info: 86400, history: 6 * 3600, convert: 300, community: 3600, key: 120, global: 600 };
+
+export interface Quote {
+  price: number; volume_24h: number; market_cap: number; fully_diluted_market_cap: number | null; market_cap_dominance: number | null;
+  percent_change_1h: number; percent_change_24h: number; percent_change_7d: number; percent_change_30d: number;
+  percent_change_60d?: number; percent_change_90d?: number; last_updated: string;
+}
+export interface Listing {
+  id: number; name: string; symbol: string; slug: string; cmc_rank: number | null; circulating_supply: number | null; total_supply: number | null;
+  max_supply: number | null; infinite_supply: boolean; date_added: string; num_market_pairs: number; platform: any; tags: { slug: string; name: string; category: string }[];
+  quote: Quote & { symbol: string };
+}
+
+/** GET /v3/cryptocurrency/quotes/latest — v3 returns data as an ARRAY and quote as an ARRAY (finding #6). One convert per call on Startup (finding #4). */
+export async function getLatest(id: number, convert: "USD" | "IDR"): Promise<CmcResult<any> & { listing: Listing | null }> {
+  const r = await cmcGet<any[]>("/v3/cryptocurrency/quotes/latest", { id, convert }, { ttlSeconds: TTL.quote, label: `Latest quote in ${convert}` });
+  const row = Array.isArray(r.data) ? r.data.find((d: any) => d.id === id) ?? r.data[0] : null;
+  const q = row ? (Array.isArray(row.quote) ? row.quote.find((x: any) => x.symbol === convert) ?? row.quote[0] : row.quote?.[convert]) : null;
+  return { ...r, listing: row && q ? { ...row, quote: q } : null };
+}
+
+export interface CoinInfo {
+  id: number; name: string; symbol: string; slug: string; category: string; description: string; logo: string; tags: string[] | null; "tag-names": string[] | null;
+  urls: Record<string, string[]>; platform: any; date_added: string | null; date_launched: string | null; notice: string; twitter_username?: string;
+}
+/** GET /v2/cryptocurrency/info — metadata (description, logo, links, tags, launch date). */
+export async function getInfo(id: number) {
+  const r = await cmcGet<Record<string, CoinInfo>>("/v2/cryptocurrency/info", { id }, { ttlSeconds: TTL.info, label: "Coin metadata" });
+  return { ...r, info: r.data?.[String(id)] ?? null };
+}
+
+/** GET /v1/cryptocurrency/categories?id= — categories the coin belongs to. */
+export async function getCategories(id: number) {
+  const r = await cmcGet<any[]>("/v1/cryptocurrency/categories", { id }, { ttlSeconds: TTL.info, label: "Categories" });
+  return { ...r, categories: (r.data ?? []).map((c: any) => ({ id: c.id, name: String(c.name).trim(), num_tokens: c.num_tokens, market_cap: c.market_cap, avg_price_change: c.avg_price_change })) };
+}
+
+/**
+ * GET /v3/cryptocurrency/quotes/historical, interval=daily, the full 12-month window the Startup plan allows (finding #1).
+ * Each 00:00 UTC snapshot is used as the close of the previous UTC day.
+ */
+export async function getProWindow(id: number) {
+  const now = Date.now();
+  // Align to the day so the URL (and therefore the cache key) is stable for a whole UTC day.
+  const end = Math.floor(now / DAY) * DAY;
+  const start = end - 363 * DAY;
+  const r = await cmcGet<any>("/v3/cryptocurrency/quotes/historical", {
+    id, time_start: new Date(start).toISOString(), time_end: new Date(end).toISOString(), interval: "daily", convert: "USD",
+  }, { ttlSeconds: TTL.history, label: "Daily price history (12-month window)" });
+  const quotes: any[] = r.data?.[String(id)]?.quotes ?? (r.data?.quotes ?? []);
+  const points: DailyPoint[] = [];
+  for (const q of quotes) {
+    const ts = Date.parse(q.timestamp);
+    if (new Date(ts).getUTCHours() !== 0) continue;
+    const price = q.quote?.USD?.price ?? (Array.isArray(q.quote) ? q.quote[0]?.price : undefined);
+    if (typeof price === "number" && price > 0) points.push([new Date(ts - DAY).toISOString().slice(0, 10), price, "p"]);
+  }
+  return { ...r, points };
+}
+
+/** History = committed archive (curated coins) merged with the live Pro window. Pro values win on overlapping days. */
+export async function getHistory(id: number) {
+  const pro = await getProWindow(id);
+  const archive = loadArchive(id);
+  const map = new Map<string, DailyPoint>();
+  for (const p of archive?.points ?? []) map.set(p[0], p as DailyPoint);
+  for (const p of pro.points) map.set(p[0], p);
+  const points = [...map.values()].sort((a, b) => a[0].localeCompare(b[0]));
+  return { points, pro, archive: archive ? { generated_at: archive.generated_at, pro_refreshed_at: archive.pro_refreshed_at, webDays: archive.points.filter((p) => p[2] === "w").length, first: archive.points[0]?.[0] } : null };
+}
+
+/** GET /v2/tools/price-conversion — amount from a coin or fiat id into one target (symbol for fiat, convert_id for coins). */
+export async function convert(amount: number, fromId: number, to: { symbol?: string; id?: number }) {
+  const params: Record<string, string | number> = { amount, id: fromId };
+  if (to.id) params.convert_id = to.id; else params.convert = to.symbol!;
+  const r = await cmcGet<any>("/v2/tools/price-conversion", params, { ttlSeconds: TTL.convert, label: "Price conversion" });
+  const q = r.data?.quote ? (Object.values(r.data.quote)[0] as any) : null;
+  return { ...r, result: q?.price as number | undefined, lastUpdated: q?.last_updated as string | undefined };
+}
+
+export async function getKeyInfo() {
+  return cmcGet<any>("/v1/key/info", {}, { ttlSeconds: TTL.key, label: "API key plan and credits" });
+}
+export async function getFearGreed() {
+  return cmcGet<any>("/v3/fear-and-greed/latest", {}, { ttlSeconds: TTL.global, label: "Fear & Greed (latest)" });
+}
+
+export interface CommunityPost { id: string; author: string; authorHandle?: string; time: string | null; tag: "Bullish" | "Bearish" | null; text: string; likes: number | null; comments: number | null; url: string }
+export interface CommunityResult { status: "ok" | "plan" | "error"; posts: CommunityPost[]; receipt: Receipt }
+
+export function normalizePost(p: any): CommunityPost {
+  const id = String(p.post_id ?? p.id ?? "");
+  const num = (v: any) => (v === undefined || v === null || v === "" ? null : Number(v));
+  const sentiment = p.bullish === true || p.sentiment === "BULLISH" || Number(p.sentiment) > 0 ? "Bullish" : p.bullish === false || p.sentiment === "BEARISH" || Number(p.sentiment) < 0 ? "Bearish" : null;
+  let time: string | null = null;
+  if (p.post_time) { const n = Number(p.post_time); time = new Date(Number.isFinite(n) ? (n < 1e12 ? n * 1000 : n) : Date.parse(p.post_time)).toISOString(); }
+  return { id, author: p.owner?.nickname ?? "unknown", time, tag: sentiment, text: String(p.text_content ?? p.textContent ?? "").slice(0, 280), likes: num(p.like_count), comments: num(p.comment_count), url: `https://coinmarketcap.com/community/post/${id}/` };
+}
+
+/**
+ * GET /v1/content/posts/latest and /v1/content/posts/top (CMC Community).
+ * On the Startup plan both answer HTTP 403 / error 1006 (finding #2); we return status "plan" and the UI says so.
+ * We do NOT scrape community pages: coinmarketcap.com/robots.txt disallows /community/post/* and /community/coins/*.
+ */
+export async function getCommunity(id: number, kind: "latest" | "top"): Promise<CommunityResult> {
+  const r = await cmcGet<any>(`/v1/content/posts/${kind}`, { id }, { ttlSeconds: TTL.community, label: kind === "latest" ? "Community posts, latest" : "Community posts, top" });
+  if (isPlanRefusal(r)) return { status: "plan", posts: [], receipt: r.receipt };
+  if (!r.ok) return { status: "error", posts: [], receipt: r.receipt };
+  const list: any[] = Array.isArray(r.data) ? r.data : r.data?.list ?? [];
+  return { status: "ok", posts: list.map(normalizePost).filter((p) => p.id), receipt: r.receipt };
+}
+
+export interface TimelineItem extends CuratedEvent { origin: "curated" | "cmc"; }
+
+/** Events = curated verified events + events read directly from CMC metadata (date added to CMC, launch date). */
+export function buildTimeline(id: number, info: CoinInfo | null, firstPoint?: string) {
+  const file = loadEvents(id);
+  const items: TimelineItem[] = (file?.events ?? []).map((e) => ({ ...e, origin: "curated" as const }));
+  const cmcSrc = `https://coinmarketcap.com/currencies/${info?.slug ?? ""}/`;
+  if (info?.date_launched) items.push({ origin: "cmc", date: info.date_launched.slice(0, 10), type: "launch", status: "confirmed", source: cmcSrc,
+    title: { en: "Launch date (per CMC)", id: "Tanggal peluncuran (menurut CMC)" }, desc: { en: "date_launched field in /v2/cryptocurrency/info.", id: "Kolom date_launched di /v2/cryptocurrency/info." } });
+  if (info?.date_added) items.push({ origin: "cmc", date: info.date_added.slice(0, 10), type: "listing", status: "confirmed", source: cmcSrc,
+    title: { en: "Added to CoinMarketCap", id: "Masuk CoinMarketCap" }, desc: { en: "date_added field in /v2/cryptocurrency/info.", id: "Kolom date_added di /v2/cryptocurrency/info." } });
+  items.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  return { items, upcoming: file?.upcoming ?? [], method: file?.method ?? null, verifiedAt: file?.verified_at ?? null, curated: Boolean(file && (file.events.length || file.upcoming.length)) };
+}
+
+/** Block-height countdown for halvings. Tip height comes from a public block explorer (not CMC) and is labelled as such. */
+export async function halvingEstimate(e: CuratedEvent) {
+  if (!e.target_block || !e.block_seconds) return null;
+  let height = e.tip_snapshot?.height ?? null; let at = e.tip_snapshot?.at ?? null; let source = e.tip_snapshot?.source ?? null; let live = false;
+  if (e.tip_source) {
+    try {
+      const ctl = AbortSignal.timeout(4000);
+      const res = await fetch(e.tip_source, { signal: ctl, next: { revalidate: 600 } } as RequestInit);
+      if (res.ok) { const n = Number((await res.text()).trim()); if (Number.isFinite(n) && n > 0) { height = n; at = new Date().toISOString(); source = e.tip_source; live = true; } }
+    } catch { /* fall back to the committed snapshot */ }
+  }
+  if (height == null || at == null) return null;
+  const blocksLeft = e.target_block - height;
+  const etaMs = Date.parse(at) + blocksLeft * e.block_seconds * 1000;
+  return { height, at, source, live, blocksLeft, eta: new Date(etaMs).toISOString() };
+}

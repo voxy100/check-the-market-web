@@ -1,0 +1,44 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Build (fixture mode, no key)
+        run: npm run build
+      - name: Smoke test the built app without a key
+        run: |
+          npx next start -p 3000 & sleep 5
+          curl -fsS localhost:3000/ > /dev/null
+          curl -fsS localhost:3000/coin/1 | grep -q "Monthly returns"
+          curl -fsS "localhost:3000/api/convert?q=2%20BTC%20to%20IDR" | grep -q '"ok":true'
+          curl -fsS localhost:3000/judge > /dev/null
+      - name: Scan history for secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  live-api:
+    # One real CoinMarketCap call (0 credits) per push; the key never reaches the log.
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    steps:
+      - name: GET /v1/key/info
+        env:
+          CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
+        run: |
+          if [ -z "$CMC_API_KEY" ]; then echo "CMC_API_KEY secret not set; skipping." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          code=$(curl -sS -o body.json -w '%{http_code}' -H "X-CMC_PRO_API_KEY: $CMC_API_KEY" https://pro-api.coinmarketcap.com/v1/key/info)
+          left=$(node -e 'console.log(require("./body.json").data.usage.current_month.credits_left)')
+          echo "GET /v1/key/info -> HTTP $code, credits left this month: $left" >> "$GITHUB_STEP_SUMMARY"
+          test "$code" = "200"

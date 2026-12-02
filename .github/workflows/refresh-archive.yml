@@ -1,0 +1,29 @@
+name: Refresh Pro API window
+# Optional. Re-reads the last 12 months for the 10 archived coins (~37 credits) and commits the archive,
+# so history keeps growing past the plan's rolling 12-month window. Enable by adding the CMC_API_KEY secret.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 0 1 * *" # 00:20 UTC on the 1st of each month, right after a month closes
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Refresh
+        env:
+          CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
+        run: |
+          if [ -z "$CMC_API_KEY" ]; then echo "no key; skipping"; exit 0; fi
+          node scripts/refresh-pro-window.mjs
+          node scripts/crosscheck.mjs
+      - name: Commit
+        run: |
+          git config user.name "ctm-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/archive docs/crosscheck.md docs/evidence/pro-window
+          git diff --cached --quiet || git commit -m "data: monthly Pro API window refresh"
+          git push
