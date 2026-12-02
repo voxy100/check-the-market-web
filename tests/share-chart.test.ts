@@ -122,3 +122,132 @@ function insideRoundRect(x: number, y: number, w: number, h: number, r: number) 
   const dx = x - cx, dy = y - cy;
   return dx * dx + dy * dy <= (rr + 0.5) * (rr + 0.5);
 }
+
+describe("bundled Inter labels (no system font)", () => {
+  const btc = loadArchive(1)!.points.filter((p) => p[1] > 0).slice(-180).map((p) => p[1]);
+
+  it("emits SVG paths instead of <text>, and keeps a readable <title>", () => {
+    const m = buildShareChart(btc, { days: 180 });
+    const svg = shareChartSvg(m);
+    expect(svg).not.toMatch(/<text[\s>]/);
+    expect(svg).toContain("<path d=");
+    expect(svg).toContain("Price (180 days)");
+    expect(shareChartSvg(buildShareChart([], {}))).toContain("Not enough price history");
+  });
+
+  it("rasterizes glyph ink for title, range and price labels, with no tofu boxes", async () => {
+    const m = buildShareChart(btc, { days: 180 });
+    const buf = await rasterizeShareChart(m);
+    const { default: sharp } = await import("sharp");
+    const { data, info } = await sharp(buf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    expect(findTofuBoxes(data, info)).toEqual([]);
+    const titleInk = countInk(data, info, SHARE_CARD.muted, { x: 10, y: 8, w: 280, h: 30 }, 56);
+    expect(titleInk).toBeGreaterThan(120);
+    if (m.rangeLabel) {
+      const rangeInk = countInk(data, info, m.color, { x: info.width - 160, y: 8, w: 144, h: 30 }, 56);
+      expect(rangeInk).toBeGreaterThan(40);
+    }
+    for (const l of m.labels) {
+      const tw = Math.max(40, l.text.length * 8);
+      const box = {
+        x: Math.max(0, Math.round(l.anchor === "end" ? l.x - tw : l.anchor === "start" ? l.x : l.x - tw / 2) - 4),
+        y: Math.max(0, Math.round(l.y - 16)),
+        w: Math.round(tw + 8),
+        h: 22,
+      };
+      const ink = countInk(data, info, l.fill, box, 56);
+      expect(ink, `${l.kind} ${l.text}`).toBeGreaterThan(20);
+    }
+  }, 15000);
+
+  it("still has label ink when fontconfig can see no system fonts", async () => {
+    const { spawnSync } = await import("node:child_process");
+    const { mkdtempSync, writeFileSync, readFileSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
+    const { pathToFileURL } = await import("node:url");
+    const dir = mkdtempSync(join(tmpdir(), "ctm-nofont-"));
+    const conf = join(dir, "fonts.conf");
+    writeFileSync(conf, `<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+<fontconfig>
+  <dir>${dir}/empty-fonts</dir>
+  <cachedir>${dir}/fc-cache</cachedir>
+</fontconfig>
+`);
+    const m = buildShareChart(btc, { days: 180 });
+    const svg = shareChartSvg(m);
+    const svgPath = join(dir, "chart.svg");
+    const outPng = join(dir, "chart.png");
+    writeFileSync(svgPath, svg);
+    const runner = join(dir, "raster.mjs");
+    const sharpHref = pathToFileURL(join(process.cwd(), "node_modules/sharp/dist/index.mjs")).href;
+    writeFileSync(runner, [
+      `import sharp from ${JSON.stringify(sharpHref)};`,
+      `import { readFileSync, writeFileSync } from "node:fs";`,
+      `const svg = readFileSync(${JSON.stringify(svgPath)});`,
+      `const buf = await sharp(svg, { density: 144 }).resize(${m.width}, ${m.height}).png().toBuffer();`,
+      `writeFileSync(${JSON.stringify(outPng)}, buf);`,
+    ].join("\n"));
+    const r = spawnSync(process.execPath, [runner], {
+      cwd: process.cwd(),
+      env: {
+        ...process.env,
+        FONTCONFIG_FILE: conf,
+        FONTCONFIG_PATH: dir,
+        HOME: dir,
+      },
+      encoding: "utf8",
+    });
+    expect(r.status, r.stderr || r.stdout).toBe(0);
+    const buf = readFileSync(outPng);
+    const { default: sharp } = await import("sharp");
+    const { data, info } = await sharp(buf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    expect(findTofuBoxes(data, info)).toEqual([]);
+    expect(countInk(data, info, SHARE_CARD.muted, { x: 10, y: 8, w: 280, h: 30 }, 56)).toBeGreaterThan(120);
+  }, 20000);
+});
+
+function countInk(
+  data: Buffer, info: { width: number; channels: number },
+  color: string, box: { x: number; y: number; w: number; h: number }, tol: number,
+) {
+  const [r2, g2, b2] = hex(color);
+  let n = 0;
+  const x1 = Math.min(info.width, box.x + box.w);
+  for (let y = box.y; y < box.y + box.h; y++) {
+    for (let x = box.x; x < x1; x++) {
+      const i = (y * info.width + x) * info.channels;
+      if (close(data[i], data[i + 1], data[i + 2], r2, g2, b2, tol) && data[i + 3] > 80) n++;
+    }
+  }
+  return n;
+}
+
+/** Near-white solid rectangles (.notdef tofu) on the dark chart background. */
+function findTofuBoxes(data: Buffer, info: { width: number; height: number; channels: number }) {
+  const light = (x: number, y: number) => {
+    const i = (y * info.width + x) * info.channels;
+    return data[i + 3] > 200 && data[i] > 210 && data[i + 1] > 210 && data[i + 2] > 210;
+  };
+  const hits: { x: number; y: number; w: number; h: number }[] = [];
+  for (let y = 0; y < info.height - 10; y++) {
+    for (let x = 0; x < info.width - 8; x++) {
+      if (!light(x, y)) continue;
+      let w = 0;
+      while (x + w < info.width && light(x + w, y)) w++;
+      if (w < 8) { x += Math.max(0, w - 1); continue; }
+      let h = 1, ok = true;
+      while (y + h < info.height && ok) {
+        for (let xx = x; xx < x + w; xx++) {
+          if (!light(xx, y + h)) { ok = false; break; }
+        }
+        if (ok) h++;
+      }
+      if (h >= 10) hits.push({ x, y, w, h });
+      x += w;
+    }
+    if (hits.length > 4) break;
+  }
+  return hits;
+}

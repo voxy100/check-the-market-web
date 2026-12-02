@@ -1,4 +1,5 @@
 import { fmtMoney, fmtPct, type Lang } from "./format";
+import { textToSvgPath, textWidth } from "./share-chart-font";
 
 /** Pixel layout of the 1200×675 share card. Used by the OG route and by render tests. */
 export const SHARE_CARD = {
@@ -135,7 +136,7 @@ export function buildShareChart(valuesIn: number[], opts: { lang?: Lang; days?: 
   const rangeLabel = values.length >= 2 && startV > 0 ? fmtPct(((endV / startV) - 1) * 100, lang, 1) : null;
 
   const labels: ChartLabel[] = [];
-  const estW = (t: string) => Math.max(36, t.length * 7.4);
+  const estW = (t: string) => Math.max(36, textWidth(t, 13));
   const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
   const boxL = SHARE_CARD.chartBoxPad;
   const boxR = width - SHARE_CARD.chartBoxPad;
@@ -212,18 +213,21 @@ export function chartFitsInBox(model: ShareChartModel, pad = SHARE_CARD.stroke /
 
 export function shareChartSvg(model: ShareChartModel): string {
   const { width, height, color, title, rangeLabel, linePath, areaPath, labels, start, end, empty } = model;
-  const font = "DejaVu Sans, Liberation Sans, Arial, sans-serif";
   const gid = "ctmArea";
   const cid = "ctmClip";
   const emptyText = title.startsWith("Harga") ? "Riwayat harga belum cukup" : "Not enough price history";
+  // Labels are converted to paths with the vendored Inter Bold so Sharp
+  // does not depend on DejaVu/Liberation being installed (they are not on Vercel).
+  const titlePath = textToSvgPath(title, SHARE_CARD.chartBoxPad, SHARE_CARD.chartBoxPad + 16, 14, "start", SHARE_CARD.muted);
   const titleRange = rangeLabel
-    ? `<text x="${width - SHARE_CARD.chartBoxPad}" y="${SHARE_CARD.chartBoxPad + 16}" text-anchor="end" fill="${color}" font-size="15" font-weight="700" font-family="${font}">${escapeXml(rangeLabel)}</text>`
+    ? textToSvgPath(rangeLabel, width - SHARE_CARD.chartBoxPad, SHARE_CARD.chartBoxPad + 16, 15, "end", color)
     : "";
   if (empty || !start || !end) {
-    const body = `<text x="${width / 2}" y="${height / 2}" text-anchor="middle" fill="${SHARE_CARD.muted}" font-size="16" font-family="${font}">${escapeXml(emptyText)}</text>`;
-    return wrap(body);
+    const body = textToSvgPath(emptyText, width / 2, height / 2, 16, "middle", SHARE_CARD.muted);
+    return wrap(body, emptyText);
   }
   const s = start, e = end;
+  const labelPaths = labels.map((l) => textToSvgPath(l.text, l.x, l.y, 13, l.anchor, l.fill)).join("\n        ");
   const body = `
       <defs>
         <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
@@ -237,15 +241,16 @@ export function shareChartSvg(model: ShareChartModel): string {
         ${linePath ? `<path d="${linePath}" fill="none" stroke="${color}" stroke-width="${SHARE_CARD.stroke}" stroke-linejoin="round" stroke-linecap="round"/>` : ""}
         <circle cx="${s.x.toFixed(2)}" cy="${s.y.toFixed(2)}" r="${SHARE_CARD.dotR}" fill="${color}" stroke="${SHARE_CARD.box}" stroke-width="2"/>
         <circle cx="${e.x.toFixed(2)}" cy="${e.y.toFixed(2)}" r="${SHARE_CARD.dotR}" fill="${color}" stroke="${SHARE_CARD.box}" stroke-width="2"/>
-        ${labels.map((l) => `<text x="${l.x.toFixed(2)}" y="${l.y.toFixed(2)}" text-anchor="${l.anchor}" fill="${l.fill}" font-size="13" font-weight="700" font-family="${font}">${escapeXml(l.text)}</text>`).join("\n        ")}
+        ${labelPaths}
       </g>`;
-  return wrap(body);
+  return wrap(body, [title, rangeLabel, ...labels.map((l) => l.text)].filter(Boolean).join(" · "));
 
-  function wrap(bodyInner: string): string {
+  function wrap(bodyInner: string, readable: string): string {
     return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+  <title>${escapeXml(readable)}</title>
   <rect width="${width}" height="${height}" rx="20" ry="20" fill="${SHARE_CARD.box}"/>
-  <text x="${SHARE_CARD.chartBoxPad}" y="${SHARE_CARD.chartBoxPad + 16}" fill="${SHARE_CARD.muted}" font-size="14" font-weight="700" font-family="${font}">${escapeXml(title)}</text>
+  ${titlePath}
   ${titleRange}
   ${bodyInner}
 </svg>`;
