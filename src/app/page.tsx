@@ -6,7 +6,9 @@ import { Converter } from "@/components/Converter";
 import { Sparkline } from "@/components/Sparkline";
 import { CURATED_IDS, loadArchive, loadEvents, loadMap } from "@/lib/data";
 import { computeMonthlyReturns } from "@/lib/returns";
-import { getKeyInfo } from "@/lib/coin";
+import { getKeyInfo, getFearGreed, getGlobalMetrics, getListings } from "@/lib/coin";
+import { parseFearGreed, parseGlobalMetrics, parseListings } from "@/lib/market";
+import { MarketOverview } from "@/components/MarketOverview";
 import { fmtNum, fmtPct } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -25,9 +27,16 @@ export default async function Home() {
   }).filter(Boolean) as { id: number; symbol: string; months: number; chg: number | null; spark: number[]; since: string }[];
   const verified = CURATED_IDS.reduce((n, id) => n + (loadEvents(id)?.events.length ?? 0), 0);
   const monthsTotal = tiles.reduce((n, x) => n + x.months, 0);
-  const key = await getKeyInfo();
+  const [key, fgRaw, globUsd, globIdr, listUsd, listIdr] = await Promise.all([
+    getKeyInfo(), getFearGreed(), getGlobalMetrics("USD"), getGlobalMetrics("IDR"),
+    getListings("USD", 8), getListings("IDR", 8),
+  ]);
   const used = key.data?.usage?.current_month?.credits_used;
   const L = (en: string, id: string) => (lang === "id" ? id : en);
+  const overviewUsd = parseGlobalMetrics(globUsd.data, "USD");
+  const overviewIdr = parseGlobalMetrics(globIdr.data, "IDR");
+  const fearGreed = parseFearGreed(fgRaw.data);
+  const topCoins = parseListings(listUsd.data, listIdr.data);
   return (
     <>
       <section className="hero">
@@ -45,6 +54,8 @@ export default async function Home() {
           <div className="stat"><b>{used != null ? fmtNum(used, lang, 0) : "—"}</b><span>{L("CMC credits used this month", "kredit CMC terpakai bulan ini")} · <Link href="/evidence">{t(lang, "seeEvidence")}</Link></span></div>
         </div>
       </section>
+
+      <MarketOverview lang={lang} usd={overviewUsd} idr={overviewIdr} fg={fearGreed} coins={topCoins} receipts={[fgRaw.receipt, globUsd.receipt, globIdr.receipt, listUsd.receipt, listIdr.receipt]} />
 
       <section className="section">
         <div className="section-head"><h2>{L("Deep history: tap a coin", "Riwayat panjang: pilih koin")}</h2><span className="muted small">{L("Any other coin works too, with the 12 months the API allows.", "Koin lain juga bisa, dengan 12 bulan yang diizinkan API.")}</span></div>
@@ -68,6 +79,9 @@ export default async function Home() {
           <h2 style={{ marginBottom: 10 }}>{L("What one search gives you", "Apa yang kamu dapat dari satu pencarian")}</h2>
           <ul className="small" style={{ paddingLeft: 18, margin: 0, lineHeight: 1.8 }}>
             <li>{L("Live price in USD and Rupiah, market cap, volume, supply, rank", "Harga live dalam USD dan Rupiah, market cap, volume, suplai, peringkat")}</li>
+            <li>{L("Token safety check from CMC DEX security, or “native coin, no contract to scan”", "Cek keamanan token dari keamanan DEX CMC, atau “koin native, tidak ada kontrak untuk dipindai”")}</li>
+            <li>{L("DEX price, liquidity, volume and pairs (chain and pool), labelled as CMC DEX API", "Harga, likuiditas, volume, dan pasangan DEX (rantai dan pool), dilabeli sebagai API DEX CMC")}</li>
+            <li>{L("Share card (1200×675): copy link, download PNG, or a prefilled X draft you post yourself", "Kartu bagikan (1200×675): salin tautan, unduh PNG, atau draf X yang kamu posting sendiri")}</li>
             <li>{L("Price chart with halvings and network upgrades marked on it", "Grafik harga dengan halving dan upgrade jaringan ditandai")}</li>
             <li>{L("Monthly returns heatmap: every month, every year, average and median", "Heatmap return bulanan: tiap bulan, tiap tahun, rata-rata dan median")}</li>
             <li>{L("Upcoming: halving countdown and next upgrade, marked confirmed or not", "Akan datang: hitung mundur halving dan upgrade berikutnya, ditandai pasti atau belum")}</li>

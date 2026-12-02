@@ -5,12 +5,13 @@ import { getLang } from "@/lib/lang";
 import { Toggles } from "@/components/Toggles";
 import { t } from "@/lib/i18n";
 import { hasKey } from "@/lib/cmc";
+import { SITE_URL } from "@/lib/site";
 
 const siteTitle = "Check The Market — every coin's price, monthly returns and history (USD + IDR)";
 const siteDescription = "Search any CoinMarketCap-listed coin: live price in USD and Rupiah, monthly returns heatmap, halvings and network upgrades on the chart, and a converter. Every number links to its CoinMarketCap API request.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   title: siteTitle,
   description: siteDescription,
   icons: {

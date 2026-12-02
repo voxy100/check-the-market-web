@@ -21,12 +21,14 @@ git log -p | grep -E "[0-9a-f]{32}" | grep -v sha256 || echo "clean"
 
 1. https://vercel.com/new → *Import Git Repository* → pick the repo.
 2. Framework preset: **Next.js** (auto-detected). Build command `next build`, output default. Node 20 or 22.
-3. **Environment variables** → add `CMC_API_KEY` = your CoinMarketCap key, for *Production* (and *Preview* if you want previews to be live; otherwise previews run in fixture mode). Also set `NEXT_PUBLIC_SITE_URL` to the public https URL (for Open Graph / Twitter image links).
+3. **Environment variables** → add `CMC_API_KEY` = your CoinMarketCap key, for *Production* (and *Preview* if you want previews to be live; otherwise previews run in fixture mode). Also set `NEXT_PUBLIC_SITE_URL=https://www.checkthemarket.xyz` (used for Open Graph / Twitter image links, sitemap, and `metadataBase`). The app already defaults to that origin if the env is unset, so share images no longer point at localhost.
 4. Deploy.
 
 ## 3. Check it
 
-- `https://<app>.vercel.app/api/health` → `"mode":"live"` and your credit usage.
+The production site is **https://www.checkthemarket.xyz**. The Vercel alias **https://check-the-market-web.vercel.app** remains as a fallback.
+
+- `https://www.checkthemarket.xyz/api/health` (fallback: `https://check-the-market-web.vercel.app/api/health`) → `"mode":"live"` and your credit usage.
 - `/coin/1` → price, chart since 2010, heatmap, halving countdown.
 - `/convert` → "2 BTC to IDR" returns a result with a receipt.
 - `/judge` and `/evidence` load without login.

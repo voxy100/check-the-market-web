@@ -8,7 +8,7 @@ Search any of the 7,775 active coins on CoinMarketCap and get one page with ever
 and Indonesian Rupiah, market stats, a price chart with halvings and network upgrades marked on it, a monthly
 returns heatmap, a timeline of verified events, an "upcoming" panel that says whether each date is confirmed, a
 converter ("2 BTC to IDR", "1jt IDR ke ETH"), CoinMarketCap's metadata and categories, and CMC Community mentions where
-the plan allows. Every section has a **"See the evidence"** drawer with the exact CoinMarketCap request behind it.
+the plan allows. The home page opens with a live **market overview** (global cap and volume in USD and Rupiah, BTC/ETH dominance, Fear & Greed, and the top coins). Every section has a **"See the evidence"** drawer with the exact CoinMarketCap request behind it.
 
 **Check The Market** (short: **CTM**) is the companion web app to the Check The Market Telegram bot ([@checkthemarketbot](https://t.me/checkthemarketbot), repo [voxy100/check-the-market](https://github.com/voxy100/check-the-market)). This repository is the web version only: a separate codebase and a separate hackathon entry, in the Data and Visualisation track. English and Bahasa Indonesia UI, light and dark, mobile first.
 
@@ -18,13 +18,19 @@ Entry for **Build with CMC: API Hackathon, Round 2**, track **Data and Visualisa
 
 | | |
 |---|---|
-| Live app | *(add the Vercel URL after deploying, see [docs/DEPLOY.md](docs/DEPLOY.md))* |
+| Live app | https://www.checkthemarket.xyz (fallback: [https://check-the-market-web.vercel.app](https://check-the-market-web.vercel.app)) |
 | Judge walkthrough | `/judge`: no login, 7 steps, plus a published check of our own numbers |
 | Evidence | `/evidence`: every live CMC request this server made, and the endpoint matrix |
 | API feedback | [FEEDBACK.md](FEEDBACK.md) |
 | Telegram companion | [@checkthemarketbot](https://t.me/checkthemarketbot) ([voxy100/check-the-market](https://github.com/voxy100/check-the-market)) — separate repo and entry |
 
 ![Bitcoin page](docs/screenshots/02-btc-desktop.png)
+
+![PEPE token safety check](docs/screenshots/09-token-safety-pepe.png)
+
+![PEPE DEX data](docs/screenshots/10-dex-pepe.png)
+
+![Bitcoin share card](docs/screenshots/11-share-card-btc.png)
 
 ## Why
 
@@ -35,15 +41,19 @@ one page for **any** listed coin and shows where every number comes from.
 
 ## What it does
 
-1. **Search any coin** by name, symbol, `$TICKER` or CMC ID, with autocomplete over the full CMC map (zero credits per keystroke).
-2. **Live price in USD and IDR**, market cap, volume, FDV, dominance, supply, rank, 1h to 90d change. IDR comes from `convert=IDR`, not from multiplying USD.
-3. **Price chart** (1Y, 3Y, 5Y, All; linear or log) with verified events drawn on it and the Pro API window shaded.
-4. **Monthly returns heatmap**: every month of every year, plus average, median and "up months" per calendar month. Tap a cell to see the two closes, the formula and the source of each close. Bitcoin goes back to **July 2010**; ten major coins have full history; any other coin gets the 11 complete months the API window allows.
-5. **History and network upgrades**: Bitcoin halvings, SegWit and Taproot (each linked to the block on mempool.space and the Bitcoin Core rule), 17 Ethereum forks and milestones from ethereum.org, and CMC's own `date_added` and `date_launched` for every coin. Coins with no curated events say so.
-6. **Upcoming**: the next Bitcoin and Litecoin halvings as **estimates** from the live block height, and Ethereum's next upgrade (Glamsterdam) marked **Unconfirmed** because no mainnet date exists. No invented dates.
-7. **Converter**: coin to fiat, fiat to coin, coin to coin. Rupiah shorthand (`1jt`, `500rb`, `Rp 1.000.000`) works.
-8. **About, links, tags and categories** from `/v2/cryptocurrency/info` and `/v1/cryptocurrency/categories`.
-9. **CMC Community "Latest" and "Popular"** from `/v1/content/posts/latest` and `/top`. On the Startup plan both answer 403 / 1006, and `robots.txt` disallows the community pages, so the section states that and links to CoinMarketCap rather than showing anything made up. The code lights up on a plan that includes the endpoints.
+1. **Market overview** on the home page: total market cap and 24h volume in USD and IDR, BTC and ETH dominance, CMC Fear & Greed (label shown as returned), and the top 8 coins with both prices. Five API requests, 1 credit each, cached 10 minutes.
+2. **Search any coin** by name, symbol, `$TICKER` or CMC ID, with autocomplete over the full CMC map (zero credits per keystroke).
+3. **Live price in USD and IDR**, market cap, volume, FDV, dominance, supply, rank, 1h to 90d change. IDR comes from `convert=IDR`, not from multiplying USD.
+4. **Token safety check** for tokens with a contract address from `/v2/cryptocurrency/info`: CMC DEX security verdict (as returned), raw flags, taxes, and lookalike warnings from DEX search. Native coins (BTC, ETH, …) say "Native coin, no contract to scan." No invented verdict when the API returns nothing. NFA / DYOR on the section.
+5. **DEX data** for contract tokens: price, liquidity, 24h volume and pairs (chain, pool, DEX name) from `/v1/dex/token` and `/v1/dex/token/pools`, labelled as CoinMarketCap DEX API. Native coins are not queried. Empty responses stay empty.
+6. **Share card**: one click generates a 1200×675 PNG (X landscape) with the coin logo, USD + IDR price, 24h/7d change, a mini chart, best and worst complete month, the CTM logo and checkthemarket.xyz. Copy link, Download, and a prefilled X draft — you press Post; the app never posts.
+7. **Price chart** (1Y, 3Y, 5Y, All; linear or log) with verified events drawn on it and the Pro API window shaded.
+8. **Monthly returns heatmap**: every month of every year, plus average, median and "up months" per calendar month. Tap a cell to see the two closes, the formula and the source of each close. Bitcoin goes back to **July 2010**; ten major coins have full history; any other coin gets the 11 complete months the API window allows.
+9. **History and network upgrades**: Bitcoin halvings, SegWit and Taproot (each linked to the block on mempool.space and the Bitcoin Core rule), 17 Ethereum forks and milestones from ethereum.org, and CMC's own `date_added` and `date_launched` for every coin. Coins with no curated events say so.
+10. **Upcoming**: the next Bitcoin and Litecoin halvings as **estimates** from the live block height, and Ethereum's next upgrade (Glamsterdam) marked **Unconfirmed** because no mainnet date exists. No invented dates.
+11. **Converter**: coin to fiat, fiat to coin, coin to coin. Rupiah shorthand (`1jt`, `500rb`, `Rp 1.000.000`) works.
+12. **About, links, tags and categories** from `/v2/cryptocurrency/info` and `/v1/cryptocurrency/categories`.
+13. **CMC Community "Latest" and "Popular"** from `/v1/content/posts/latest` and `/top`. On the Startup plan both answer 403 / 1006, and `robots.txt` disallows the community pages, so the section states that and links to CoinMarketCap rather than showing anything made up. The code lights up on a plan that includes the endpoints.
 
 ## CoinMarketCap endpoints used
 
@@ -59,9 +69,16 @@ All requests go server-side with the key in the `X-CMC_PRO_API_KEY` header. Resu
 | `GET /v1/cryptocurrency/map` | Search index (`data/map.json`, `npm run map`) | 0 reported | build time |
 | `GET /v1/content/posts/latest`, `/v1/content/posts/top` | Community Latest / Popular | 0 (403 on Startup) | 1 h |
 | `GET /v1/key/info` | Credits used, shown on the home page and `/evidence` | 0 | 2 min |
+| `GET /v3/fear-and-greed/latest` | Home market overview: Fear & Greed | 1 | 10 min |
+| `GET /v1/global-metrics/quotes/latest?convert=USD` and `?convert=IDR` | Home: total cap, volume, dominance | 1 + 1 | 10 min |
+| `GET /v3/cryptocurrency/listings/latest?limit=8` (USD and IDR) | Home: top coins table | 1 + 1 | 10 min |
 | `GET /v1/fiat/map` | IDR fiat id (2794) for fiat-source conversions | 1 | build time |
+| `GET /v1/dex/security/detail` | Token safety verdict and flags (contract tokens) | 1 | 1 h |
+| `GET /v1/dex/search` | Lookalike tokens for the same symbol | 1 | 10 min |
+| `GET /v1/dex/token` | DEX price, liquidity, 24h volume | 1 | 5 min |
+| `GET /v1/dex/token/pools` | DEX pairs, pool, chain, liquidity, volume | 1 | 5 min |
 
-An uncached coin page costs about **8 credits**; a cached one costs 0. Probed and refused on this plan (raw responses in
+An uncached home page costs **5 credits** (Fear & Greed, two global-metric calls, two listings calls). An uncached coin page costs about **8 credits** (native coins) or **12 credits** (tokens: + security, DEX search, DEX token and pools); a cached load of either costs 0. Probed and refused on this plan (raw responses in
 [`docs/evidence/endpoint-matrix.md`](docs/evidence/endpoint-matrix.md)): OHLCV v1/v2, trending (3 endpoints), airdrops,
 all Content/Community endpoints, and any history older than 12 months.
 

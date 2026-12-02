@@ -23,6 +23,10 @@ Search any of the 7,775 active coins on CoinMarketCap and Check The Market build
 - A **monthly returns heatmap**: every month of every year (Bitcoin since July 2010), with average, median and up-months per calendar month. Tap a cell to see the two closes, the formula and where each close came from.
 - A **timeline of verified events**, each with an official source (block explorer, client source, ethereum.org), and an **Upcoming** panel that marks every date Confirmed, Unconfirmed or Estimate. The next Bitcoin halving is an estimate from the live block height; Glamsterdam has no mainnet date, so it says so.
 - A **converter** that understands how Indonesians type money: "2 BTC ke IDR", "1jt IDR ke ETH", "Rp 500.000 ke SOL".
+- A one-click **Share card** (1200×675 PNG for X) with Copy link, Download, and a prefilled X draft the user posts themselves.
+- **DEX data** (price, liquidity, volume, pairs with chain and pool) from the working CMC DEX token/pools endpoints, labelled by source.
+- A **token safety check** from the CMC DEX security endpoint (verdict as returned, raw flags, lookalike warnings from DEX search; native coins are not scanned; no invented verdict).
+- A live **market overview** on the home page: global cap and volume in USD + IDR, BTC/ETH dominance, Fear & Greed, and the top coins, each with a receipt.
 - CoinMarketCap **metadata, links, tags and categories**, and a CMC Community Latest/Popular section that states plainly when the plan refuses it.
 - English and Bahasa Indonesia, light and dark, mobile first.
 
@@ -34,7 +38,7 @@ Search any of the 7,775 active coins on CoinMarketCap and Check The Market build
 
 **Where it got in the way** (full list with raw responses in FEEDBACK.md): history capped at 12 months, so multi-year seasonality needed a labelled archive from CMC's website data; `convert=IDR` on historical quotes also converts circulating supply and percent changes; one convert per call; OHLCV, trending, airdrops and all Community endpoints refused (403/1006), and robots.txt closes the community pages too.
 
-**Links:** GitHub `<repo URL>` · Live `<vercel URL>` · Demo video `<YouTube URL>` · X post `<post URL>`
+**Links:** GitHub https://github.com/voxy100/check-the-market-web · Live https://www.checkthemarket.xyz (fallback https://check-the-market-web.vercel.app) · Judge https://www.checkthemarket.xyz/judge · Evidence https://www.checkthemarket.xyz/evidence · Demo video `<YouTube URL>` · X post `<post URL>`
 
 **Team:** Voxy (@0xVoxy), Indonesia.
 
@@ -49,7 +53,7 @@ Main (275 characters with the live URL counted as 23 by X):
 > Every number shows its CMC API receipt.
 >
 > #BuildwithCMC
-> <link>
+> https://www.checkthemarket.xyz
 
 Reply/thread ideas:
 1. Screenshot of the BTC heatmap: "Bitcoin's every month since July 2010. Tap a cell, see the two closes and the formula."

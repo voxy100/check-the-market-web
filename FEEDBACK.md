@@ -60,3 +60,19 @@ Dates are UTC.
 export CMC_API_KEY=...        # never commit it
 npm run evidence              # ~27 credits; rewrites docs/evidence/endpoint-matrix.{json,md} and fixtures/live/
 ```
+
+
+14. **Home market overview uses three endpoints that work on Startup, at 1 credit each.** (live, 2026-12-03)
+    `/v3/fear-and-greed/latest`, `/v1/global-metrics/quotes/latest` and `/v3/cryptocurrency/listings/latest` all answered HTTP 200. Two converts in one listings call (`convert=USD,IDR`) answered HTTP 400: *"Your plan is limited to 1 convert options"* — the same limit as quotes. The home page therefore makes five requests (F&G, global USD, global IDR, listings USD, listings IDR), cached for 10 minutes. Fear & Greed is shown with CMC's own `value_classification` (e.g. "Extreme fear"); we do not invent a reading when the call is empty.
+
+
+15. **DEX security detail works on Startup at 1 credit, but only with `platformName` + lowercase `address`.** (live, 2026-12-03)
+    `GET /v1/dex/security/detail?platformName=ethereum&address=0x6982508145454ce325ddbe47a25d4ec3d2311933` (PEPE) answered HTTP 200, `credit_count` 1, `securityLevel: "safe"`, with `evmDisplay` flags, taxes and a `securityItems` list. The same path with `network_slug` + `contract_address` answered HTTP 400. A checksummed address is documented to return an empty record rather than an error — we lowercase the address from `/v2/cryptocurrency/info`. When `data` is empty or has no `securityLevel`, the UI shows no verdict. Native coins (BTC; ETH with the `0xeee…` sentinel) are not sent to this endpoint.
+
+
+16. **DEX token and token/pools work on Startup at 1 credit each with `platform` + lowercase `address`.** (live, 2026-12-03)
+    `GET /v1/dex/token?platform=ethereum&address=0x6982…` and `GET /v1/dex/token/pools?platform=ethereum&address=0x6982…&limit=8` answered HTTP 200. The v4 `spot-pairs/latest` path asked for a dex id/slug or a network id/slug and was not used. Alternate parameter names (`network_slug` + `contract_address`) on `/v1/dex/token` answered HTTP 500 ("The system is busy") in our probe; we stick to the working `platform` + `address` pair. 24h price change arrives as a fraction (`-0.0277` = −2.77%).
+
+
+17. **Share cards reuse the same quote and history calls already cached on the coin page.** (2026-12-03)
+    `/api/card/[id]` is a 1200×675 PNG from `next/og`. It calls `/v3/cryptocurrency/quotes/latest` (USD + IDR), `/v2/cryptocurrency/info` and `/v3/cryptocurrency/quotes/historical` only when those keys are not already in the in-memory cache (the same 7 credits as a cold coin-page history+quotes+info; 0 when the user just opened the coin). Best/worst month uses complete months only, never the current partial month.

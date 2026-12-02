@@ -4,7 +4,13 @@ import { getLang } from "@/lib/lang";
 import { t } from "@/lib/i18n";
 import { loadMap } from "@/lib/data";
 import { resolveCoin } from "@/lib/search";
-import { getLatest, getInfo, getCategories, getHistory, getCommunity, buildTimeline, halvingEstimate } from "@/lib/coin";
+import { getLatest, getInfo, getCategories, getHistory, getCommunity, buildTimeline, halvingEstimate, getDexSecurity, getDexSearch, getDexToken, getDexPools } from "@/lib/coin";
+import { isNativeCoin, parseSecurity, primaryContract, securityEndpointParams } from "@/lib/safety";
+import { TokenSafety } from "@/components/TokenSafety";
+import { parseDexPools, parseDexToken } from "@/lib/dexdata";
+import { DexData } from "@/components/DexData";
+import { ShareCard } from "@/components/ShareCard";
+import { bestAndWorstMonths, buildShareText, coinPageUrl } from "@/lib/share";
 import { computeMonthlyReturns, downsample } from "@/lib/returns";
 import { fmtMoney, fmtNum, fmtPct, fmtDate } from "@/lib/format";
 import { Evidence } from "@/components/Evidence";
@@ -41,6 +47,21 @@ export default async function CoinPage({ params }: { params: Promise<{ id: strin
   ]);
   const l = usd.listing, q = l?.quote, qi = idr.listing?.quote;
   const ci = info.info;
+  const native = isNativeCoin(ci);
+  const contract = native ? null : primaryContract(ci);
+  const [secRaw, searchRaw, dexTokRaw, dexPoolRaw] = contract
+    ? await Promise.all([
+        getDexSecurity(securityEndpointParams(contract).platformName, securityEndpointParams(contract).address),
+        getDexSearch(symbol),
+        getDexToken(contract.platformSlug, contract.address),
+        getDexPools(contract.platformSlug, contract.address, 8),
+      ])
+    : [null, null, null, null];
+  const safety = native
+    ? { status: "native" as const, verdict: null, categoryLevel: null, flags: [], hits: [], items: [], tags: [], lookalikes: [], warnings: [], source: null, buyTax: null, sellTax: null, contract: null }
+    : parseSecurity(secRaw?.data, contract, searchRaw?.data);
+  const dexToken = parseDexToken(dexTokRaw?.data);
+  const dexPairs = parseDexPools(dexPoolRaw?.data, dexToken?.chain ?? contract?.platformName ?? "");
   const table = computeMonthlyReturns(hist.points);
   const timeline = buildTimeline(id, ci, hist.points[0]?.[0]);
   const upcoming = await Promise.all(timeline.upcoming.map(async (u) => ({ u, est: await halvingEstimate(u) })));
@@ -50,6 +71,14 @@ export default async function CoinPage({ params }: { params: Promise<{ id: strin
   const urlGroups: [string, string][] = [["website", "Website"], ["technical_doc", "Whitepaper"], ["source_code", "GitHub"], ["explorer", "Explorer"], ["twitter", "X"], ["reddit", "Reddit"], ["message_board", "Forum"], ["chat", "Chat"], ["announcement", "Announcements"]];
   const hasPro = hist.pro.points.length > 0;
   const firstProDay = hist.pro.points[0]?.[0];
+  const monthHi = bestAndWorstMonths(table, lang);
+  const pageUrl = coinPageUrl(slug);
+  const shareText = buildShareText({
+    lang, name, symbol, url: pageUrl,
+    priceUsd: q?.price ?? null, priceIdr: qi?.price ?? null,
+    change24h: q?.percent_change_24h ?? null, change7d: q?.percent_change_7d ?? null,
+    best: monthHi.best, worst: monthHi.worst,
+  });
 
   return (
     <>
@@ -68,11 +97,12 @@ export default async function CoinPage({ params }: { params: Promise<{ id: strin
           <div className="price-usd">{fmtMoney(q?.price, "USD", lang)}</div>
           <div className="price-idr">{fmtMoney(qi?.price, "IDR", lang)}</div>
           <div className="small">{chg(q?.percent_change_24h)} <span className="muted">24h</span> · <span className="muted">{L("updated", "diperbarui")} {fmtDate(q?.last_updated, lang, true)}</span></div>
+          <ShareCard lang={lang} id={id} name={name} symbol={symbol} pageUrl={pageUrl} shareText={shareText} best={monthHi.best} worst={monthHi.worst} />
         </div>
       </div>
 
       <nav className="subnav" aria-label="sections">
-        <a href="#stats">{L("Market", "Pasar")}</a><a href="#chart">{t(lang, "chart")}</a><a href="#returns">{t(lang, "returns")}</a><a href="#events">{t(lang, "timeline")}</a><a href="#upcoming">{t(lang, "upcoming")}</a><a href="#convert">{t(lang, "convertTitle")}</a><a href="#about">{t(lang, "about")}</a><a href="#community">Community</a>
+        <a href="#stats">{L("Market", "Pasar")}</a><a href="#safety">{L("Safety", "Keamanan")}</a><a href="#dex">DEX</a><a href="#chart">{t(lang, "chart")}</a><a href="#returns">{t(lang, "returns")}</a><a href="#events">{t(lang, "timeline")}</a><a href="#upcoming">{t(lang, "upcoming")}</a><a href="#convert">{t(lang, "convertTitle")}</a><a href="#about">{t(lang, "about")}</a><a href="#community">Community</a>
       </nav>
 
       <section id="stats" className="section card">
@@ -98,6 +128,10 @@ export default async function CoinPage({ params }: { params: Promise<{ id: strin
         )}
         <Evidence lang={lang} receipts={[usd.receipt, idr.receipt]} note={L("Two calls because the Startup plan allows one convert currency per request. IDR figures come from convert=IDR, not from multiplying USD.", "Dua request karena paket Startup hanya mengizinkan satu mata uang convert per request. Angka IDR dari convert=IDR, bukan hasil kali USD.")} />
       </section>
+
+      <TokenSafety lang={lang} report={safety} receipts={secRaw && searchRaw ? [secRaw.receipt, searchRaw.receipt, info.receipt] : [info.receipt]} />
+
+      <DexData lang={lang} native={native} token={dexToken} pairs={dexPairs} receipts={dexTokRaw && dexPoolRaw ? [dexTokRaw.receipt, dexPoolRaw.receipt] : []} />
 
       <section id="chart" className="section card">
         <div className="section-head"><h2>{t(lang, "chart")} (USD)</h2>

@@ -90,6 +90,32 @@ export async function getKeyInfo() {
 export async function getFearGreed() {
   return cmcGet<any>("/v3/fear-and-greed/latest", {}, { ttlSeconds: TTL.global, label: "Fear & Greed (latest)" });
 }
+/** GET /v1/global-metrics/quotes/latest — one convert per call on Startup (same 400 as quotes/listings). */
+export async function getGlobalMetrics(convert: "USD" | "IDR") {
+  return cmcGet<any>("/v1/global-metrics/quotes/latest", { convert }, { ttlSeconds: TTL.global, label: `Global market metrics in ${convert}` });
+}
+/** GET /v3/cryptocurrency/listings/latest — data is an array and quote is an array (same v3 shape as quotes/latest). */
+export async function getListings(convert: "USD" | "IDR", limit = 8) {
+  return cmcGet<any[]>("/v3/cryptocurrency/listings/latest", { convert, limit }, { ttlSeconds: TTL.global, label: `Top listings in ${convert}` });
+}
+
+/** GET /v1/dex/security/detail?platformName=&address= (address must be lowercase; Startup, 1 credit). */
+export async function getDexSecurity(platformName: string, address: string) {
+  return cmcGet<any[]>("/v1/dex/security/detail", { platformName, address: address.toLowerCase() }, { ttlSeconds: 3600, label: "DEX token security" });
+}
+/** GET /v1/dex/search — used for lookalike warnings (other tokens CMC returns for the same symbol). */
+export async function getDexSearch(q: string, limit = 8) {
+  return cmcGet<any>("/v1/dex/search", { q, limit }, { ttlSeconds: TTL.global, label: `DEX search (${q})` });
+}
+
+/** GET /v1/dex/token?platform=&address= — price, liquidity, volume and top pools. */
+export async function getDexToken(platform: string, address: string) {
+  return cmcGet<any>("/v1/dex/token", { platform, address: address.toLowerCase() }, { ttlSeconds: TTL.quote, label: "DEX token (price, liquidity, volume)" });
+}
+/** GET /v1/dex/token/pools?platform=&address= — pairs with chain, pool, liquidity and volume. */
+export async function getDexPools(platform: string, address: string, limit = 8) {
+  return cmcGet<any>("/v1/dex/token/pools", { platform, address: address.toLowerCase(), limit }, { ttlSeconds: TTL.quote, label: "DEX token pools" });
+}
 
 export interface CommunityPost { id: string; author: string; authorHandle?: string; time: string | null; tag: "Bullish" | "Bearish" | null; text: string; likes: number | null; comments: number | null; url: string }
 export interface CommunityResult { status: "ok" | "plan" | "error"; posts: CommunityPost[]; receipt: Receipt }
