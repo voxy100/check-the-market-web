@@ -5,6 +5,7 @@ import { fearGreedLabel, type FearGreed } from "@/lib/market";
 import type { Receipt } from "@/lib/cmc";
 import { loadArchive } from "@/lib/data";
 import { getAltSeason, getCmc20, getEtf, getMcapHistory, getOpenInterest, getTop10, getVolmex } from "@/lib/overview";
+import { getMcapRange } from "@/lib/intraday";
 import { altSeasonLabel, compactUsd, dominanceSplit, gaugeAngle, type McapPoint } from "@/lib/overview-map";
 import { Evidence } from "./Evidence";
 import { LiveMiniCards, LiveStamp, LiveTop10, Sparkline2 } from "./Live";
@@ -94,7 +95,7 @@ function MiniLine({ values, color }: { values: number[]; color: string }) {
 
 export async function MarketPulse({ lang, usd, idr, fg, receipts }: { lang: Lang; usd: Glob; idr: Glob; fg: FearGreed | null; receipts: { fg: Receipt[]; global: Receipt[] } }) {
   const L = (en: string, id: string) => (lang === "id" ? id : en);
-  const [alt, c20, mcap, oi, etf, vol, live] = await Promise.all([getAltSeason(), getCmc20(), getMcapHistory(), getOpenInterest(), getEtf(), getVolmex(), getTop10().catch(() => null)]);
+  const [alt, c20, mcap, oi, etf, vol, live, m1] = await Promise.all([getAltSeason(), getCmc20(), getMcapHistory(), getOpenInterest(), getEtf(), getVolmex(), getTop10().catch(() => null), getMcapRange("1m").catch(() => null)]);
 
   // 30 daily closes per mini card from our committed archive (labelled 30d). No live fabrication.
   const spark: Record<number, number[]> = {};
@@ -152,8 +153,8 @@ export async function MarketPulse({ lang, usd, idr, fg, receipts }: { lang: Lang
         <div className="pulse-col-b">
           {series.length > 1 ? (
             <div className="pcard-chart">
-              <McapChart points={series} lang={lang} capNow={usd?.marketCap ?? null} volNow={usd?.volume24h ?? null} capChg24h={usd?.marketCapChange24h ?? null} />
-              <div className="glass pcard pcard-flat"><Evidence receipts={[...receipts.global.slice(0, 1), ...mcap.receipts]} lang={lang} note={L("Chart: /v1/global-metrics/quotes/historical, 365 daily points (4 credits, cached 12 h). Header numbers: global-metrics latest (keyless). Today's point is appended from the latest snapshot.", "Grafik: /v1/global-metrics/quotes/historical, 365 titik harian (4 kredit, cache 12 jam). Angka header: global-metrics latest (tanpa key). Titik hari ini ditambahkan dari snapshot terbaru.")} /></div>
+              <McapChart points={series} initial1m={m1 && !m1.unavailable ? { points: m1.points, fetchedAt: m1.fetchedAt } : null} lang={lang} capNow={usd?.marketCap ?? null} volNow={usd?.volume24h ?? null} capChg24h={usd?.marketCapChange24h ?? null} />
+              <div className="glass pcard pcard-flat"><Evidence receipts={[...receipts.global.slice(0, 1), ...(m1?.receipt ? [m1.receipt] : []), ...mcap.receipts]} lang={lang} note={L("Chart: /v1/global-metrics/quotes/historical. 1M = 4-hour points (2 credits, cached 4 h), 24H = 15-minute points (1 credit, cached 15 min), 1W = hourly (2 credits, cached 1 h), loaded when you open the tab. 90D and 1Y = 365 daily points (4 credits, cached 12 h). Header numbers: global-metrics latest (keyless). Today's point is appended from the latest snapshot.", "Grafik: /v1/global-metrics/quotes/historical. 1M = 30 hari, titik per 4 jam (2 kredit, cache 4 jam), 24H = titik per 15 menit (1 kredit, cache 15 menit), 1W = per jam (2 kredit, cache 1 jam), dimuat saat tab dibuka. 90D dan 1Y = 365 titik harian (4 kredit, cache 12 jam). Angka header: global-metrics latest (tanpa key). Titik hari ini ditambahkan dari snapshot terbaru.")} /></div>
             </div>
           ) : <CardShell lang={lang} title={L("Crypto Market Cap", "Kapitalisasi Pasar Kripto")} receipts={mcap.receipts}><Unavailable lang={lang} reason={mcap.unavailable ?? "error"} what={L("the market cap chart", "grafik kapitalisasi")} /></CardShell>}
                 <CardShell lang={lang} title={L("Bitcoin Dominance", "Dominasi Bitcoin")} tag={L("global metrics", "metrik global")} receipts={receipts.global}>

@@ -32,3 +32,25 @@ Plan (from `GET /v1/key/info`, checked 3 Dec 2026): **15,000 credits per month**
 - Key-only: market cap history 2 x 4 = 8/day, open interest 12 x 2 = 24/day = 32/day.
 - Worst case total about 352/day = about **10,500/month**, below the 12,700 left at the time of writing, and the 3,000 reserve guard stops the fallbacks before the plan runs out.
 - Normal case (keyless works): only the key-only data, about **32/day = about 1,000/month**.
+
+## Short chart ranges: 24H, 1W, 1M (market cap chart and coin price charts)
+
+Verified with real calls on 3 Dec 2026 (key-only endpoints, no keyless route; the historical window of this plan is 12 months, so every short range is inside it):
+
+| Range | Interval | Points returned | Credits per refresh | Server cache |
+| --- | --- | --- | --- | --- |
+| 24H | 15m | 95 to 96 | 1 | 15 min |
+| 1W | 1h | 167 to 168 | 2 | 1 h |
+| 1M (30 days) | 4h | 179 to 180 | 2 | 4 h |
+| 90D / 1Y (market cap chart only) | daily | 365 | 4 (existing call) | 12 h |
+
+Rule on this plan: 1 credit per 100 data points. 5-minute points for 24H would be 288 points = 3 credits, so 15m is used (a new point only exists every 15 minutes anyway). Same endpoints for both charts: `/v1/global-metrics/quotes/historical` (market cap) and `/v3/cryptocurrency/quotes/historical` (coin price, USD).
+
+How spending is bounded:
+1. Tabs load on click (`/api/range/mcap?r=` and `/api/range/price?id=&r=`), except the market cap 1M view that replaces the old daily 30d slice on the home page (2 credits per 4 h).
+2. One shared server cache per range and per coin, equal to the point interval; the CDN also caches 15 min. Visitors never trigger a call by themselves.
+3. Daily budget for these calls: 250 credits per UTC day per server instance (`INTRADAY_DAILY_CREDITS`). When it is used up, the last good copy is served labelled stale, or the tab shows "paused until 00:00 UTC". No fake data.
+4. The monthly reserve guard also applies: nothing is spent when fewer than 3,000 credits are left.
+5. Only coin ids from the CMC map are accepted by the route.
+
+Worst case (constant traffic, every cache expiring on time, one coin): market cap 24H 96 x 1 + 1W 24 x 2 + 1M 6 x 2 = 156/day; each extra coin someone opens adds up to 96 + 48 + 12 = 156/day while it is being viewed. The 250/day budget caps the total at about 7,500/month; in practice only coins and ranges people actually open are fetched.

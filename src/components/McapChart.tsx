@@ -1,30 +1,63 @@
 "use client";
-import { useMemo, useRef, useState } from "react";
-import { lastDays, pctChange, compactUsd, type McapPoint } from "@/lib/overview-map";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lastDays, compactUsd, type McapPoint } from "@/lib/overview-map";
 import type { Lang } from "@/lib/format";
+import { RANGE_SPEC, rangeChange, readoutTime, timeTicks, isShortRange, type ShortRange } from "@/lib/ranges";
 
-type Range = "30d" | "90d" | "1y";
+type Range = ShortRange | "90d" | "1y";
+type Remote = { points: McapPoint[]; fetchedAt: string; stale: boolean } | { error: "plan" | "budget" | "reserve" | "error" } | "loading";
+const TABS: { k: Range; en: string; id: string }[] = [
+  { k: "24h", en: "24H", id: "24H" }, { k: "1w", en: "1W", id: "1W" }, { k: "1m", en: "1M", id: "1M" }, { k: "90d", en: "90D", id: "90D" }, { k: "1y", en: "1Y", id: "1Y" },
+];
+const TAB_TITLE: Record<Range, { en: string; id: string }> = {
+  "24h": { en: "Last 24 hours, 15-minute points", id: "24 jam terakhir, titik per 15 menit" }, "1w": { en: "Last 7 days, hourly points", id: "7 hari terakhir, titik per jam" },
+  "1m": { en: "Last 30 days, 4-hour points", id: "30 hari terakhir, titik per 4 jam" }, "90d": { en: "Last 90 days, daily points", id: "90 hari terakhir, titik harian" }, "1y": { en: "Last 12 months, daily points (the most this plan allows)", id: "12 bulan terakhir, titik harian (maksimum paket ini)" },
+};
 type Mode = "overview" | "breakdown";
-const DAYS: Record<Range, number> = { "30d": 30, "90d": 90, "1y": 365 };
-const W = 760, H = 300, PL = 10, PR = 58, PT = 14, PB = 24, VOLH = 54;
+const DAYS = { "30d": 30, "90d": 90, "1y": 365 } as const;
+const W = 760, H = 300, PL = 10, PR = 72, PT = 14, PB = 24, VOLH = 54;
 const UP = "#16d68a", DOWN = "#ff4d5e";
+const ERR_EN = { plan: "This range is not available on the current API plan.", budget: "This range is paused: today's data budget for short ranges is used up. It resets at 00:00 UTC.", reserve: "This range is paused to protect the monthly API credits.", error: "Could not load this range right now. Try again in a minute." };
+const ERR_ID = { plan: "Rentang ini tidak tersedia di paket API saat ini.", budget: "Rentang ini dijeda: jatah data harian untuk rentang pendek habis. Reset pukul 00:00 UTC.", reserve: "Rentang ini dijeda untuk menjaga kredit API bulanan.", error: "Rentang ini belum bisa dimuat. Coba lagi sebentar lagi." };
 
 function ticks(lo: number, hi: number, n = 4) { return Array.from({ length: n }, (_, i) => lo + ((hi - lo) * i) / (n - 1)); }
 
 /** Crypto Market Cap chart in the black chart box. Line is green when the selected range is up, red when down. */
-export function McapChart({ points, lang, capNow, volNow, capChg24h }: { points: McapPoint[]; lang: Lang; capNow: number | null; volNow: number | null; capChg24h: number | null }) {
+export function McapChart({ points, initial1m, lang, capNow, volNow, capChg24h }: { points: McapPoint[]; initial1m?: { points: McapPoint[]; fetchedAt: string } | null; lang: Lang; capNow: number | null; volNow: number | null; capChg24h: number | null }) {
   const L = (en: string, id: string) => (lang === "id" ? id : en);
-  const [range, setRange] = useState<Range>("30d");
+  const [range, setRange] = useState<Range>("1m");
+  const [remote, setRemote] = useState<Partial<Record<ShortRange, Remote>>>(() => (initial1m && initial1m.points.length > 1 ? { "1m": { points: initial1m.points, fetchedAt: initial1m.fetchedAt, stale: false } } : {}));
+  const load = useCallback((r: ShortRange) => {
+    setRemote((m) => ({ ...m, [r]: "loading" }));
+    fetch(`/api/range/mcap?r=${r}`).then(async (res) => {
+      const j = await res.json().catch(() => null);
+      if (res.ok && Array.isArray(j?.points) && j.points.length > 1) setRemote((m) => ({ ...m, [r]: { points: j.points, fetchedAt: j.fetchedAt, stale: !!j.stale } }));
+      else setRemote((m) => ({ ...m, [r]: { error: j?.unavailable ?? "error" } }));
+    }).catch(() => setRemote((m) => ({ ...m, [r]: { error: "error" } })));
+  }, []);
+  useEffect(() => {
+    if (!isShortRange(range)) return;
+    const cur = remote[range];
+    if (cur === undefined) load(range);
+    else if (typeof cur === "object" && "points" in cur && Date.now() - Date.parse(cur.fetchedAt) > RANGE_SPEC[range].ttlSeconds * 1000 && !cur.stale) load(range);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [range]);
+  const cur = isShortRange(range) ? remote[range] : undefined;
+  const loading = isShortRange(range) && (cur === undefined || cur === "loading") && !(typeof cur === "object" && "points" in cur);
+  const err = typeof cur === "object" && "error" in cur ? cur.error : null;
   const [mode, setMode] = useState<Mode>("overview");
   const [hover, setHover] = useState<number | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
-  const data = useMemo(() => lastDays(points, DAYS[range]), [points, range]);
+  const data = useMemo(() => {
+    if (isShortRange(range)) return typeof cur === "object" && "points" in cur ? cur.points : ([] as McapPoint[]);
+    return lastDays(points, DAYS[range]);
+  }, [points, range, cur]);
   const hasBreak = data.every((p) => p.btc != null && p.eth != null && p.others != null);
   const m: Mode = mode === "breakdown" && hasBreak ? "breakdown" : "overview";
   const first = data[0], last = data[data.length - 1];
-  const chg = pctChange(first?.cap, last?.cap);
+  const chg = rangeChange(data.map((d) => d.cap));
   const color = (chg ?? 0) >= 0 ? UP : DOWN;
-  const fmtDate = (t: number, long = false) => new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-US", { month: "short", day: "numeric", ...(long ? { year: "numeric" } : {}), timeZone: "UTC" }).format(t);
+  const fmtDate = (t: number) => readoutTime(t, range, lang);
 
   const geo = useMemo(() => {
     if (data.length < 2) return null;
@@ -69,7 +102,7 @@ export function McapChart({ points, lang, capNow, volNow, capChg24h }: { points:
             <button role="tab" aria-selected={m === "breakdown"} className={m === "breakdown" ? "on" : ""} disabled={!hasBreak} onClick={() => setMode("breakdown")}>{L("Breakdown", "Rincian")}</button>
           </div>
           <div className="cb-seg" role="tablist" aria-label={L("Range", "Rentang")}>
-            {(Object.keys(DAYS) as Range[]).map((r) => <button key={r} role="tab" aria-selected={range === r} className={range === r ? "on" : ""} onClick={() => setRange(r)}>{r}</button>)}
+            {TABS.map((tb) => { const dis = isShortRange(tb.k) && (() => { const c = remote[tb.k as ShortRange]; return typeof c === "object" && "error" in c && c.error === "plan"; })(); return <button key={tb.k} role="tab" aria-selected={range === tb.k} className={range === tb.k ? "on" : ""} disabled={dis} title={dis ? L("Not available on the current API plan", "Tidak tersedia di paket API saat ini") : L(TAB_TITLE[tb.k].en, TAB_TITLE[tb.k].id)} onClick={() => setRange(tb.k)}>{L(tb.en, tb.id)}</button>; })}
           </div>
         </div>
       </div>
@@ -77,7 +110,7 @@ export function McapChart({ points, lang, capNow, volNow, capChg24h }: { points:
         <div><span>{L("Market cap", "Kapitalisasi")}</span><b className="num">{compactUsd(hp?.cap ?? capNow, lang)}</b>{!hp && capChg24h != null && <i className={`num ${capChg24h >= 0 ? "up" : "down"}`}>{capChg24h >= 0 ? "▲" : "▼"} {Math.abs(capChg24h).toFixed(2)}% 24h</i>}</div>
         <div><span>{L("Volume (24h)", "Volume (24j)")}</span><b className="num">{compactUsd(hp?.vol ?? volNow, lang)}</b></div>
         {m === "breakdown" && hp && <div className="cb-bd"><span><i style={{ background: "#f7931a" }} />BTC <b className="num">{compactUsd(hp.btc, lang)}</b></span><span><i style={{ background: "#2e86ff" }} />ETH <b className="num">{compactUsd(hp.eth, lang)}</b></span><span><i style={{ background: "#7c8aa5" }} />{L("Others", "Lainnya")} <b className="num">{compactUsd(hp.others, lang)}</b></span></div>}
-        <div className="cb-range num"><span>{range}</span><b className={(chg ?? 0) >= 0 ? "up" : "down"}>{chg == null ? "—" : `${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`}</b></div>
+        <div className="cb-range num"><span>{L(TABS.find((x) => x.k === range)!.en, TABS.find((x) => x.k === range)!.id)}{range === "1m" ? L(" · 30 days", " · 30 hari") : ""}</span><b className={(chg ?? 0) >= 0 ? "up" : "down"}>{chg == null ? "—" : `${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`}</b></div>
       </div>
       {geo ? (
         <svg ref={svgRef} className="cb-svg" viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerLeave={() => setHover(null)} role="img" aria-label={L(`Total crypto market cap, last ${range}, ${chg == null ? "" : chg >= 0 ? "up" : "down"}`, `Total kapitalisasi pasar kripto, ${range} terakhir`)}>
@@ -96,11 +129,11 @@ export function McapChart({ points, lang, capNow, volNow, capChg24h }: { points:
             <path d={geo.stack("eth", (d) => d.btc ?? 0)} fill="#2e86ff" opacity="0.9" />
             <path d={geo.stack("others", (d) => (d.btc ?? 0) + (d.eth ?? 0))} fill="#7c8aa5" opacity="0.75" />
           </>)}
-          {ticks(geo.t0, geo.t1, 5).map((t, i) => <text key={i} className="cb-axis" textAnchor={i === 0 ? "start" : i === 4 ? "end" : "middle"} x={Math.min(W - PR, Math.max(PL, geo.x(t)))} y={H - 7}>{fmtDate(t)}</text>)}
-          {hp && <g><line className="cb-cross" x1={geo.x(hp.t)} x2={geo.x(hp.t)} y1={PT} y2={H - PB} /><circle cx={geo.x(hp.t)} cy={geo.y(hp.cap)} r="4" fill={color} stroke="#05080d" strokeWidth="2" /><text className="cb-date" x={Math.min(Math.max(geo.x(hp.t), 60), W - PR - 40)} y={PT + 4} textAnchor="middle">{fmtDate(hp.t, true)}</text></g>}
+          {timeTicks(geo.t0, geo.t1, range, lang).map((tk, i, arr) => <text key={i} className="cb-axis" textAnchor={isShortRange(range) ? (i === 0 && geo.x(tk.t) < PL + 24 ? "start" : "middle") : i === 0 ? "start" : i === arr.length - 1 ? "end" : "middle"} x={Math.min(W - PR, Math.max(PL, geo.x(tk.t)))} y={H - 7}>{tk.label}</text>)}
+          {hp && <g><line className="cb-cross" x1={geo.x(hp.t)} x2={geo.x(hp.t)} y1={PT} y2={H - PB} /><circle cx={geo.x(hp.t)} cy={geo.y(hp.cap)} r="4" fill={color} stroke="#05080d" strokeWidth="2" /><text className="cb-date" x={Math.min(Math.max(geo.x(hp.t), 60), W - PR - 40)} y={PT + 4} textAnchor="middle">{fmtDate(hp.t)}</text></g>}
         </svg>
-      ) : <div className="cb-empty">{L("Not enough history to draw this range.", "Riwayat belum cukup untuk rentang ini.")}</div>}
-      <div className="cb-note">{m === "breakdown" ? L("Derived: BTC / ETH / others = total market cap × the dominance % in the same CMC row.", "Turunan: BTC / ETH / lainnya = total kapitalisasi × persen dominasi pada baris CMC yang sama.") : L("Daily points. 1y is the most history this API plan allows.", "Titik harian. 1y adalah riwayat terpanjang yang diizinkan paket API ini.")}</div>
+      ) : <div className="cb-empty" role="status">{loading ? L("Loading…", "Memuat…") : err ? L(ERR_EN[err], ERR_ID[err]) : L("Not enough history to draw this range.", "Riwayat belum cukup untuk rentang ini.")}</div>}
+      <div className="cb-note">{isShortRange(range) && geo ? L(`${RANGE_SPEC[range].label.en}. Volume bars show CMC's rolling 24h volume at each point. Times in UTC. Updated ${new Date((cur as { fetchedAt: string }).fetchedAt).toISOString().slice(11, 16)} UTC.`, `${RANGE_SPEC[range].label.id}. Batang volume = volume 24 jam bergulir CMC di tiap titik. Waktu dalam UTC. Diperbarui ${new Date((cur as { fetchedAt: string }).fetchedAt).toISOString().slice(11, 16)} UTC.`) : m === "breakdown" ? L("Derived: BTC / ETH / others = total market cap × the dominance % in the same CMC row.", "Turunan: BTC / ETH / lainnya = total kapitalisasi × persen dominasi pada baris CMC yang sama.") : L("Daily points. 1Y is the most history this API plan allows.", "Titik harian. 1Y adalah riwayat terpanjang yang diizinkan paket API ini.")}</div>
     </div>
   );
 }
