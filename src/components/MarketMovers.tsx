@@ -12,15 +12,16 @@ export function MarketMovers({ lang, movers, receipts }: { lang: Lang; movers: M
   const has = movers.length > 0;
   const mv = (n: number) => (n >= 1e6 ? `$${n / 1e6}M` : `$${n}`);
   return (
-    <section className="section" id="movers">
-      <div className="section-head">
-        <h2>{L("Market Movers Today", "Pergerakan Pasar Hari Ini")}</h2>
-        <span className="muted small">{L("Derived from CMC listings/latest (top 200), ranked by 24h change", "Turunan dari CMC listings/latest (200 teratas), diurutkan menurut perubahan 24 jam")}</span>
+    <section className="glass pcard mv-panel" id="movers">
+      <div className="pcard-head">
+        <h3>{L("Market Movers Today", "Pergerakan Pasar Hari Ini")}</h3>
+        <span className="ptag">{L("derived · top 200", "turunan · 200 teratas")}</span>
       </div>
+      <p className="muted tiny mv-sub">{L("Derived from CMC listings/latest (top 200), ranked by 24h change", "Turunan dari CMC listings/latest (200 teratas), diurutkan menurut perubahan 24 jam")}</p>
       {has ? <MoversTables gainers={view.gainers} losers={view.losers} lang={lang} /> : (
         <div className="empty">{L("CoinMarketCap returned no listings just now, so there are no movers to rank. We do not guess; try again in a few minutes.", "CoinMarketCap tidak mengembalikan daftar koin barusan, jadi belum ada pergerakan untuk diurutkan. Kami tidak menebak; coba lagi beberapa menit lagi.")}</div>
       )}
-      <p className="small muted mv-note">
+      <p className="tiny muted mv-note">
         {L(
           `Top 200 coins by market cap, ranked by 24h change (7 gainers and 7 losers). The 7d change is shown beside it, from the same response. Stablecoins and coins under ${mv(MIN_VOLUME_USD)} daily volume or ${mv(MIN_MARKET_CAP_USD)} market cap are left out as noise. CMC's own gainers/losers endpoint needs a higher plan, so we rank the listings ourselves.`,
           `200 koin teratas berdasarkan kapitalisasi pasar, diurutkan menurut perubahan 24 jam (7 kenaikan dan 7 penurunan). Perubahan 7 hari ditampilkan di sampingnya, dari respons yang sama. Stablecoin serta koin dengan volume harian di bawah ${mv(MIN_VOLUME_USD)} atau kapitalisasi di bawah ${mv(MIN_MARKET_CAP_USD)} dikeluarkan sebagai noise. Endpoint gainers/losers milik CMC butuh paket lebih tinggi, jadi kami mengurutkan sendiri dari listing.`,

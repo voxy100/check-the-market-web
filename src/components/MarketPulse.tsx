@@ -22,9 +22,9 @@ function Unavailable({ lang, reason, what }: { lang: Lang; reason: "plan" | "err
   );
 }
 
-function CardShell({ title, tag, children, receipts, note, lang, className = "" }: { title: string; tag?: string; children: React.ReactNode; receipts: Receipt[]; note?: string; lang: Lang; className?: string }) {
+function CardShell({ title, tag, children, receipts, note, lang, className = "", id }: { title: string; tag?: string; children: React.ReactNode; receipts: Receipt[]; note?: string; lang: Lang; className?: string; id?: string }) {
   return (
-    <div className={`glass pcard ${className}`}>
+    <div className={`glass pcard ${className}`} id={id}>
       <div className="pcard-head"><h3>{title}</h3>{tag && <span className="ptag">{tag}</span>}</div>
       {children}
       <Evidence receipts={receipts} lang={lang} note={note} />
@@ -93,7 +93,22 @@ function MiniLine({ values, color }: { values: number[]; color: string }) {
   return <svg className="mini-spark" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden><path d={d} fill="none" stroke={color} strokeWidth="1.6" vectorEffect="non-scaling-stroke" /></svg>;
 }
 
-export async function MarketPulse({ lang, usd, idr, fg, receipts }: { lang: Lang; usd: Glob; idr: Glob; fg: FearGreed | null; receipts: { fg: Receipt[]; global: Receipt[] } }) {
+/** One KPI tile in the top dashboard row. Values are passed in from data already fetched above; nothing new is requested. */
+function Kpi({ label, value, sub, href, tone }: { label: string; value: React.ReactNode; sub?: React.ReactNode; href: string; tone?: "up" | "down" | "" }) {
+  return (
+    <a href={href} className="glass kpi-card">
+      <span className="kpi-label">{label}</span>
+      <b className={`kpi-value num ${tone ?? ""}`}>{value}</b>
+      <span className="kpi-sub">{sub ?? "\u00a0"}</span>
+    </a>
+  );
+}
+
+/**
+ * Home dashboard body. Renders a fragment of grid panels (span-* classes) that sit in the page's `.dash` grid.
+ * `movers` is slotted in beside the live top-10 so the dashboard rows line up; all data and receipts are unchanged.
+ */
+export async function MarketPulse({ lang, usd, idr, fg, receipts, movers }: { lang: Lang; usd: Glob; idr: Glob; fg: FearGreed | null; receipts: { fg: Receipt[]; global: Receipt[] }; movers?: React.ReactNode }) {
   const L = (en: string, id: string) => (lang === "id" ? id : en);
   const [alt, c20, mcap, oi, etf, vol, live, m1] = await Promise.all([getAltSeason(), getCmc20(), getMcapHistory(), getOpenInterest(), getEtf(), getVolmex(), getTop10().catch(() => null), getMcapRange("1m").catch(() => null)]);
 
@@ -113,8 +128,8 @@ export async function MarketPulse({ lang, usd, idr, fg, receipts }: { lang: Lang
   const a = alt.data?.now;
 
   return (
-    <section className="section pulse" id="overview">
-      <div className="pulse-head">
+    <>
+      <div className="span-12 dash-head" id="overview">
         <div>
           <span className="eyebrow">{L("From zero to on-chain", "Dari nol ke on-chain")}</span>
           <h2 className="pulse-title">{L("Market Overview", "Ringkasan Pasar")}</h2>
@@ -123,41 +138,25 @@ export async function MarketPulse({ lang, usd, idr, fg, receipts }: { lang: Lang
         <LiveStamp lang={lang} />
       </div>
 
-      <LiveMiniCards lang={lang} spark={spark} />
+      <div className="span-12 kpi-row" aria-label={L("Key market numbers", "Angka pasar utama")}>
+        <Kpi href="#overview-chart" label={L("Market cap", "Kapitalisasi")} value={compactUsd(usd?.marketCap ?? null, lang)} sub={<Chip v={usd?.marketCapChange24h} suffix=" 24h" />} />
+        <Kpi href="#overview-chart" label={L("Volume 24h", "Volume 24j")} value={compactUsd(usd?.volume24h ?? null, lang)} sub={<span className="muted">{L("global metrics", "metrik global")}</span>} />
+        <Kpi href="#dominance" label={L("BTC dominance", "Dominasi BTC")} value={usd?.btcDominance != null ? `${usd.btcDominance.toFixed(1)}%` : "—"} sub={<Chip v={usd?.btcDominanceChange24h} suffix=" 24h" />} />
+        <Kpi href="#fear-greed" label="Fear & Greed" value={fg ? fg.value : "—"} sub={<span className="muted">{fg ? fgLabel : L("unavailable", "tidak tersedia")}</span>} />
+        <Kpi href="#alt-season" label={L("Altcoin Season", "Altcoin Season")} value={a ? <>{a.index}<span className="kpi-unit">/100</span></> : "—"} sub={<span className="muted">{altLbl === "altcoin" ? L("Altcoin season", "Musim altcoin") : altLbl === "bitcoin" ? L("Bitcoin season", "Musim Bitcoin") : altLbl ? L("Neutral zone", "Zona netral") : L("unavailable", "tidak tersedia")}</span>} />
+        <Kpi href="#cmc20" label="CMC20" value={c20.data ? `$${c20.data.now.value.toFixed(2)}` : "—"} sub={c20.data ? <Chip v={c20.data.now.chg24h} suffix=" 24h" /> : <span className="muted">{L("unavailable", "tidak tersedia")}</span>} />
+      </div>
 
-      <div className="pulse-grid">
-        <div className="pulse-col-a">
-          <CardShell lang={lang} title={L("Fear & Greed", "Fear & Greed")} tag={L("CMC index", "Indeks CMC")} receipts={receipts.fg}>
-            {fg ? <Gauge value={fg.value} label={fgLabel} lang={lang} /> : <Unavailable lang={lang} reason="error" what="Fear & Greed" />}
-            {fg?.updated && <p className="muted tiny pcard-foot">{L("CMC classification, as returned · ", "Klasifikasi CMC, apa adanya · ")}{fmtDate(fg.updated, lang, true)}</p>}
-          </CardShell>
+      <div className="span-12"><LiveMiniCards lang={lang} spark={spark} /></div>
 
-          <CardShell lang={lang} title={L("Altcoin Season Index", "Indeks Altcoin Season")} tag={L("CMC index", "Indeks CMC")} receipts={alt.receipts}>
-            {a && altLbl ? (<>
-              <div className="big-row"><b className="num big">{a.index}</b><span className="muted">/100</span><span className={`pill ${altLbl === "altcoin" ? "ok" : altLbl === "bitcoin" ? "warn" : ""}`}>{altLbl === "altcoin" ? L("Altcoin season", "Musim altcoin") : altLbl === "bitcoin" ? L("Bitcoin season", "Musim Bitcoin") : L("Neutral zone", "Zona netral")}</span></div>
-              <div className="meter alt-meter" role="img" aria-label={`${a.index} / 100`}><span className="meter-dot" style={{ left: `${a.index}%` }} /></div>
-              <div className="meter-labels"><span>{L("Bitcoin Season", "Musim Bitcoin")}</span><span>{L("Altcoin Season", "Musim Altcoin")}</span></div>
-              <p className="muted tiny pcard-foot">{a.yearlyHigh != null && <>{L("1y high", "Tertinggi 1th")} <b className="num">{a.yearlyHigh}</b>{a.yearlyHighDate ? ` (${fmtDate(a.yearlyHighDate, lang)})` : ""} · </>}{a.yearlyLow != null && <>{L("low", "terendah")} <b className="num">{a.yearlyLow}</b>{a.yearlyLowDate ? ` (${fmtDate(a.yearlyLowDate, lang)})` : ""}</>}</p>
-            </>) : <Unavailable lang={lang} reason={alt.unavailable ?? "error"} what={L("the Altcoin Season Index", "Indeks Altcoin Season")} />}
-          </CardShell>
-
-          <CardShell lang={lang} title={L("CoinMarketCap 20 Index", "Indeks CoinMarketCap 20")} tag={L("CMC index", "Indeks CMC")} receipts={c20.receipts}>
-            {c20.data ? (<>
-              <div className="big-row"><b className="num big">${c20.data.now.value.toFixed(2)}</b><Chip v={c20.data.now.chg24h} suffix=" 24h" /></div>
-              <MiniLine values={c20.data.hist.map((h) => h.v)} color={(c20.data.hist.at(-1)?.v ?? 0) >= (c20.data.hist[0]?.v ?? 0) ? "var(--up)" : "var(--down)"} />
-              <p className="muted tiny pcard-foot">{L("Last 10 daily values · top weights: ", "10 nilai harian terakhir · bobot teratas: ")}{c20.data.now.constituents.slice(0, 3).map((c) => `${c.symbol} ${c.weight.toFixed(1)}%`).join(" · ")}</p>
-            </>) : <Unavailable lang={lang} reason={c20.unavailable ?? "error"} what={L("the CMC20 index", "indeks CMC20")} />}
-          </CardShell>
-        </div>
-
-        <div className="pulse-col-b">
+      <div className="span-8 dash-col dash-main">
           {series.length > 1 ? (
-            <div className="pcard-chart">
+            <div className="pcard-chart" id="overview-chart">
               <McapChart points={series} initial1m={m1 && !m1.unavailable ? { points: m1.points, fetchedAt: m1.fetchedAt } : null} lang={lang} capNow={usd?.marketCap ?? null} volNow={usd?.volume24h ?? null} capChg24h={usd?.marketCapChange24h ?? null} />
               <div className="glass pcard pcard-flat"><Evidence receipts={[...receipts.global.slice(0, 1), ...(m1?.receipt ? [m1.receipt] : []), ...mcap.receipts]} lang={lang} note={L("Chart: /v1/global-metrics/quotes/historical. 1M = 4-hour points (2 credits, cached 4 h), 24H = 15-minute points (1 credit, cached 15 min), 1W = hourly (2 credits, cached 1 h), loaded when you open the tab. 90D and 1Y = 365 daily points (4 credits, cached 12 h). Header numbers: global-metrics latest (keyless). Today's point is appended from the latest snapshot.", "Grafik: /v1/global-metrics/quotes/historical. 1M = 30 hari, titik per 4 jam (2 kredit, cache 4 jam), 24H = titik per 15 menit (1 kredit, cache 15 menit), 1W = per jam (2 kredit, cache 1 jam), dimuat saat tab dibuka. 90D dan 1Y = 365 titik harian (4 kredit, cache 12 jam). Angka header: global-metrics latest (tanpa key). Titik hari ini ditambahkan dari snapshot terbaru.")} /></div>
             </div>
           ) : <CardShell lang={lang} title={L("Crypto Market Cap", "Kapitalisasi Pasar Kripto")} receipts={mcap.receipts}><Unavailable lang={lang} reason={mcap.unavailable ?? "error"} what={L("the market cap chart", "grafik kapitalisasi")} /></CardShell>}
-                <CardShell lang={lang} title={L("Bitcoin Dominance", "Dominasi Bitcoin")} tag={L("global metrics", "metrik global")} receipts={receipts.global}>
+          <CardShell lang={lang} id="dominance" title={L("Bitcoin Dominance", "Dominasi Bitcoin")} tag={L("global metrics", "metrik global")} receipts={receipts.global}>
             {dom ? (<>
               <div className="dom-bar" role="img" aria-label={`BTC ${dom.btc.toFixed(1)}%, ETH ${dom.eth.toFixed(1)}%`}>
                 <span style={{ width: `${dom.btc}%`, background: "#f7931a" }} /><span style={{ width: `${dom.eth}%`, background: "#2e86ff" }} /><span style={{ width: `${dom.others}%`, background: "#7c8aa5" }} />
@@ -169,12 +168,41 @@ export async function MarketPulse({ lang, usd, idr, fg, receipts }: { lang: Lang
               </div>
             </>) : <Unavailable lang={lang} reason="error" what={L("dominance", "dominasi")} />}
           </CardShell>
-
-
-        </div>
       </div>
 
-      <div className="pulse-grid pulse-grid-2">
+      <div className="span-4 dash-col dash-side">
+          <CardShell lang={lang} id="fear-greed" title={L("Fear & Greed", "Fear & Greed")} tag={L("CMC index", "Indeks CMC")} receipts={receipts.fg}>
+            {fg ? <Gauge value={fg.value} label={fgLabel} lang={lang} /> : <Unavailable lang={lang} reason="error" what="Fear & Greed" />}
+            {fg?.updated && <p className="muted tiny pcard-foot">{L("CMC classification, as returned · ", "Klasifikasi CMC, apa adanya · ")}{fmtDate(fg.updated, lang, true)}</p>}
+          </CardShell>
+
+          <CardShell lang={lang} id="alt-season" title={L("Altcoin Season Index", "Indeks Altcoin Season")} tag={L("CMC index", "Indeks CMC")} receipts={alt.receipts}>
+            {a && altLbl ? (<>
+              <div className="big-row"><b className="num big">{a.index}</b><span className="muted">/100</span><span className={`pill ${altLbl === "altcoin" ? "ok" : altLbl === "bitcoin" ? "warn" : ""}`}>{altLbl === "altcoin" ? L("Altcoin season", "Musim altcoin") : altLbl === "bitcoin" ? L("Bitcoin season", "Musim Bitcoin") : L("Neutral zone", "Zona netral")}</span></div>
+              <div className="meter alt-meter" role="img" aria-label={`${a.index} / 100`}><span className="meter-dot" style={{ left: `${a.index}%` }} /></div>
+              <div className="meter-labels"><span>{L("Bitcoin Season", "Musim Bitcoin")}</span><span>{L("Altcoin Season", "Musim Altcoin")}</span></div>
+              <p className="muted tiny pcard-foot">{a.yearlyHigh != null && <>{L("1y high", "Tertinggi 1th")} <b className="num">{a.yearlyHigh}</b>{a.yearlyHighDate ? ` (${fmtDate(a.yearlyHighDate, lang)})` : ""} · </>}{a.yearlyLow != null && <>{L("low", "terendah")} <b className="num">{a.yearlyLow}</b>{a.yearlyLowDate ? ` (${fmtDate(a.yearlyLowDate, lang)})` : ""}</>}</p>
+            </>) : <Unavailable lang={lang} reason={alt.unavailable ?? "error"} what={L("the Altcoin Season Index", "Indeks Altcoin Season")} />}
+          </CardShell>
+
+          <CardShell lang={lang} id="cmc20" title={L("CoinMarketCap 20 Index", "Indeks CoinMarketCap 20")} tag={L("CMC index", "Indeks CMC")} receipts={c20.receipts}>
+            {c20.data ? (<>
+              <div className="big-row"><b className="num big">${c20.data.now.value.toFixed(2)}</b><Chip v={c20.data.now.chg24h} suffix=" 24h" /></div>
+              <MiniLine values={c20.data.hist.map((h) => h.v)} color={(c20.data.hist.at(-1)?.v ?? 0) >= (c20.data.hist[0]?.v ?? 0) ? "var(--up)" : "var(--down)"} />
+              <p className="muted tiny pcard-foot">{L("Last 10 daily values · top weights: ", "10 nilai harian terakhir · bobot teratas: ")}{c20.data.now.constituents.slice(0, 3).map((c) => `${c.symbol} ${c.weight.toFixed(1)}%`).join(" · ")}</p>
+            </>) : <Unavailable lang={lang} reason={c20.unavailable ?? "error"} what={L("the CMC20 index", "indeks CMC20")} />}
+          </CardShell>
+      </div>
+
+      <div className="span-7 glass pcard live-card" id="live">
+        <div className="pcard-head"><h3>{L("Live prices · Top 10", "Harga live · Top 10")}</h3><LiveStamp lang={lang} /></div>
+        <LiveTop10 lang={lang} />
+        <p className="muted tiny pcard-foot">{L("Near-live: one shared CoinMarketCap listings call, refreshed about once a minute (the data's own cadence) while this tab is open. Prices flash green/red when they change. IDR shown is derived at CMC's USD→IDR rate.", "Hampir live: satu panggilan listing CoinMarketCap bersama, diperbarui sekitar tiap menit (kadensi datanya) saat tab ini terbuka. Harga berkedip hijau/merah saat berubah. IDR adalah turunan dari kurs USD→IDR CMC.")}</p>
+        <Evidence receipts={[live?.receipt]} lang={lang} note={L("One shared server call per 45 s cache window (CDN s-maxage 30 s); keyless public API first, 0 credits. Browsers poll /api/live/top10 every 60 s while the tab is visible.", "Satu panggilan server bersama per jendela cache 45 dtk (CDN s-maxage 30 dtk); API publik tanpa key lebih dulu, 0 kredit. Browser melakukan polling /api/live/top10 tiap 60 dtk saat tab terlihat.")} />
+      </div>
+      {movers && <div className="span-5 dash-col">{movers}</div>}
+
+      <div className="span-7 dash-col">
         <CardShell lang={lang} className="etf-card" title={L("Crypto ETFs net flow", "Arus bersih ETF kripto")} tag={L("30 days · BTC + ETH", "30 hari · BTC + ETH")} receipts={etf.receipts} note={L("Source: CoinMarketCap's own website data-api (api.coinmarketcap.com/data-api/v3/etf/overview/netflow/chart). It is public and keyless but it is NOT the Pro API, so it is labelled separately.", "Sumber: data-api situs CoinMarketCap sendiri (api.coinmarketcap.com/data-api/v3/etf/overview/netflow/chart). Publik dan tanpa key tetapi BUKAN Pro API, jadi diberi label terpisah.")}>
           {etf.data ? (<>
             <div className="etf-top">
@@ -185,8 +213,9 @@ export async function MarketPulse({ lang, usd, idr, fg, receipts }: { lang: Lang
             <div className="etf-box"><EtfBars days={etf.data.days} lang={lang} /></div>
           </>) : <Unavailable lang={lang} reason={etf.unavailable ?? "error"} what={L("ETF net flow", "arus ETF")} />}
         </CardShell>
+      </div>
 
-        <div className="pulse-stack">
+        <div className="span-5 dash-col pulse-stack">
           <CardShell lang={lang} title={L("Open Interest", "Open Interest")} tag={L("derived · BTC + ETH", "turunan · BTC + ETH")} receipts={oi.receipts} note={L("DERIVED, not CMC's all-coins total: we sum open_interest (USD) over the BTC and ETH derivatives pairs CMC lists (/v5/cryptocurrency/derivatives/market-pairs/list/latest), keeping only pairs with no outlier flag and no data-quality exclusions. Cached 2 h.", "TURUNAN, bukan total semua koin dari CMC: kami menjumlahkan open_interest (USD) dari pasangan derivatif BTC dan ETH yang didaftar CMC (/v5/cryptocurrency/derivatives/market-pairs/list/latest), hanya pasangan tanpa tanda outlier dan tanpa pengecualian kualitas data. Cache 2 jam.")}>
             {oi.data ? (<>
               <div className="two-nums">
@@ -206,14 +235,6 @@ export async function MarketPulse({ lang, usd, idr, fg, receipts }: { lang: Lang
             </>) : <Unavailable lang={lang} reason={vol.unavailable ?? "error"} what={L("implied volatility", "volatilitas implisit")} />}
           </CardShell>
         </div>
-      </div>
-
-      <div className="glass pcard live-card" id="live">
-        <div className="pcard-head"><h3>{L("Live prices · Top 10", "Harga live · Top 10")}</h3><LiveStamp lang={lang} /></div>
-        <LiveTop10 lang={lang} />
-        <p className="muted tiny pcard-foot">{L("Near-live: one shared CoinMarketCap listings call, refreshed about once a minute (the data's own cadence) while this tab is open. Prices flash green/red when they change. IDR shown is derived at CMC's USD→IDR rate.", "Hampir live: satu panggilan listing CoinMarketCap bersama, diperbarui sekitar tiap menit (kadensi datanya) saat tab ini terbuka. Harga berkedip hijau/merah saat berubah. IDR adalah turunan dari kurs USD→IDR CMC.")}</p>
-        <Evidence receipts={[live?.receipt]} lang={lang} note={L("One shared server call per 45 s cache window (CDN s-maxage 30 s); keyless public API first, 0 credits. Browsers poll /api/live/top10 every 60 s while the tab is visible.", "Satu panggilan server bersama per jendela cache 45 dtk (CDN s-maxage 30 dtk); API publik tanpa key lebih dulu, 0 kredit. Browser melakukan polling /api/live/top10 tiap 60 dtk saat tab terlihat.")} />
-      </div>
-    </section>
+    </>
   );
 }

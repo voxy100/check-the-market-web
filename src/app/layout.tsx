@@ -1,13 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { getLang } from "@/lib/lang";
 import { Toggles } from "@/components/Toggles";
 import { t } from "@/lib/i18n";
 import { hasKey } from "@/lib/cmc";
 import { SITE_URL } from "@/lib/site";
 import { getLiveSnapshot } from "@/lib/overview";
-import { LiveProvider, LiveTicker } from "@/components/Live";
+import { LiveProvider, LiveTicker, StatusBar } from "@/components/Live";
+import { SearchBox } from "@/components/SearchBox";
+
+const sans = Inter({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "700"], display: "swap", variable: "--font-mono" });
 
 const siteTitle = "Check The Market — every coin's price, monthly returns and history (USD + IDR)";
 const siteDescription = "Search any CoinMarketCap-listed coin: live price in USD and Rupiah, monthly returns heatmap, halvings and network upgrades on the chart, and a converter. Every number links to its CoinMarketCap API request.";
@@ -38,29 +43,31 @@ export const metadata: Metadata = {
     images: ["/og.png"],
   },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#05080c" };
 
-// Default is LIGHT. Only an explicit saved choice (day/night toggle) switches to dark. Runs before first paint, so no flash.
-const themeScript = `var t='light';try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')t=s}catch(e){}document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;`;
+// Default is the DARK terminal theme. Only an explicit saved choice (day/night toggle) switches to light. Runs before first paint, so no flash.
+const themeScript = `var t='dark';try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')t=s}catch(e){}document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const lang = await getLang();
   const live = await getLiveSnapshot().catch(() => null);
   return (
-    <html lang={lang} data-theme="light" suppressHydrationWarning>
+    <html lang={lang} data-theme="dark" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
         <LiveProvider initial={live?.snap ?? null}>
+        <StatusBar lang={lang} />
         <header className="top">
           <div className="wrap top-in">
-            <Link href="/" className="brand"><img src="/logo-96.png" alt="Check The Market" width={36} height={36} /> <span className="brand-full">Check The Market</span><span className="brand-short">CTM</span></Link>
+            <Link href="/" className="brand"><img src="/logo-96.png" alt="Check The Market" width={32} height={32} /> <span className="brand-full">Check The Market</span><span className="brand-short">CTM</span></Link>
+            <div className="top-search"><SearchBox compact placeholder={lang === "id" ? "Cari koin: BTC, ethereum, 5426" : "Search coin: BTC, ethereum, 5426"} lang={lang} /></div>
             <nav>
               <Link href="/news">{t(lang, "news")}</Link>
-              <Link href="/convert">{t(lang, "convertTitle")}</Link>
               <Link href="/methodology">{t(lang, "methodology")}</Link>
               <Link href="/evidence">{t(lang, "evidence")}</Link>
               <Link href="/judge" className="judge-link">{t(lang, "judge")}</Link>
             </nav>
+            <Link href="/convert" className="conv-short" title={t(lang, "convertTitle")}><span aria-hidden="true">⇄</span><span className="conv-short-l">{t(lang, "convertTitle")}</span></Link>
             <Toggles lang={lang} />
           </div>
         </header>

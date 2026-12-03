@@ -82,7 +82,7 @@ export default async function CoinPage({ params }: { params: Promise<{ id: strin
 
   return (
     <>
-      <div className="coin-head">
+      <div className="coin-head glass">
         <img src={ci?.logo ?? `https://s2.coinmarketcap.com/static/img/coins/64x64/${id}.png`} alt="" width={52} height={52} />
         <div className="coin-title">
           <h1>{name} <span className="muted" style={{ fontSize: 20 }}>{symbol}</span></h1>
@@ -102,10 +102,20 @@ export default async function CoinPage({ params }: { params: Promise<{ id: strin
       </div>
 
       <nav className="subnav" aria-label="sections">
-        <a href="#stats">{L("Market", "Pasar")}</a><a href="#safety">{L("Safety", "Keamanan")}</a><a href="#dex">DEX</a><a href="#chart">{t(lang, "chart")}</a><a href="#returns">{t(lang, "returns")}</a><a href="#events">{t(lang, "timeline")}</a><a href="#upcoming">{t(lang, "upcoming")}</a><a href="#convert">{t(lang, "convertTitle")}</a><a href="#about">{t(lang, "about")}</a><a href="#community">Community</a>
+        <a href="#chart">{t(lang, "chart")}</a><a href="#stats">{L("Market", "Pasar")}</a><a href="#safety">{L("Safety", "Keamanan")}</a><a href="#dex">DEX</a><a href="#returns">{t(lang, "returns")}</a><a href="#events">{t(lang, "timeline")}</a><a href="#upcoming">{t(lang, "upcoming")}</a><a href="#convert">{t(lang, "convertTitle")}</a><a href="#about">{t(lang, "about")}</a><a href="#community">Community</a>
       </nav>
 
-      <section id="stats" className="section card">
+      <div className="coin-dash">
+      <section id="chart" className="section card c-chart">
+        <div className="section-head"><h2>{t(lang, "chart")} (USD)</h2>
+          <span className="muted small">{hist.archive ? L(`Daily closes ${hist.points[0]?.[0]} → ${hist.points.at(-1)?.[0]}`, `Penutupan harian ${hist.points[0]?.[0]} → ${hist.points.at(-1)?.[0]}`) : hasPro ? L(`Daily, last 12 months (the API plan's limit), from ${firstProDay}`, `Harian, 12 bulan terakhir (batas paket API), mulai ${firstProDay}`) : ""}</span></div>
+        <PriceChart points={chartPoints as any} events={chartEvents} lang={lang} coinId={id} />
+        <Evidence lang={lang} receipts={[hist.pro.receipt]} note={hist.archive
+          ? L(`Days from ${firstProDay} on come live from the Pro API (12-month limit). Earlier days come from the committed archive data/archive/${id}.json, built from CoinMarketCap's website chart data by scripts/fetch-archive.mjs (generated ${hist.archive.generated_at?.slice(0, 10)}). Pro and website closes agree within 0.17% on every overlapping month-end (docs/crosscheck.md).`, `Hari sejak ${firstProDay} diambil live dari Pro API (batas 12 bulan). Hari sebelumnya dari arsip data/archive/${id}.json, dibuat dari data grafik situs CoinMarketCap oleh scripts/fetch-archive.mjs (dibuat ${hist.archive.generated_at?.slice(0, 10)}). Penutupan Pro dan situs selisih maksimal 0,17% di setiap akhir bulan yang tumpang tindih (docs/crosscheck.md).`)
+          : L("Every point is a Pro API daily snapshot at 00:00 UTC, used as the previous day's close. Deeper history is pre-built for 10 major coins only.", "Setiap titik adalah snapshot harian Pro API pukul 00:00 UTC, dipakai sebagai penutupan hari sebelumnya. Riwayat lebih panjang hanya untuk 10 koin besar.")} />
+      </section>
+
+      <section id="stats" className="section card c-stats">
         <div className="section-head"><h2>{L("Market stats", "Statistik pasar")}</h2><span className="muted small">USD · IDR</span></div>
         {!l ? <div className="empty">{L("CoinMarketCap returned no latest quote for this coin.", "CoinMarketCap tidak mengembalikan kuotasi terbaru untuk koin ini.")}</div> : (
           <>
@@ -129,20 +139,11 @@ export default async function CoinPage({ params }: { params: Promise<{ id: strin
         <Evidence lang={lang} receipts={[usd.receipt, idr.receipt]} note={L("Two calls because the Startup plan allows one convert currency per request. IDR figures come from convert=IDR, not from multiplying USD.", "Dua request karena paket Startup hanya mengizinkan satu mata uang convert per request. Angka IDR dari convert=IDR, bukan hasil kali USD.")} />
       </section>
 
-      <TokenSafety lang={lang} report={safety} receipts={secRaw && searchRaw ? [secRaw.receipt, searchRaw.receipt, info.receipt] : [info.receipt]} />
+      <div className="c-half"><TokenSafety lang={lang} report={safety} receipts={secRaw && searchRaw ? [secRaw.receipt, searchRaw.receipt, info.receipt] : [info.receipt]} /></div>
 
-      <DexData lang={lang} native={native} token={dexToken} pairs={dexPairs} receipts={dexTokRaw && dexPoolRaw ? [dexTokRaw.receipt, dexPoolRaw.receipt] : []} />
+      <div className="c-half"><DexData lang={lang} native={native} token={dexToken} pairs={dexPairs} receipts={dexTokRaw && dexPoolRaw ? [dexTokRaw.receipt, dexPoolRaw.receipt] : []} /></div>
 
-      <section id="chart" className="section card">
-        <div className="section-head"><h2>{t(lang, "chart")} (USD)</h2>
-          <span className="muted small">{hist.archive ? L(`Daily closes ${hist.points[0]?.[0]} → ${hist.points.at(-1)?.[0]}`, `Penutupan harian ${hist.points[0]?.[0]} → ${hist.points.at(-1)?.[0]}`) : hasPro ? L(`Daily, last 12 months (the API plan's limit), from ${firstProDay}`, `Harian, 12 bulan terakhir (batas paket API), mulai ${firstProDay}`) : ""}</span></div>
-        <PriceChart points={chartPoints as any} events={chartEvents} lang={lang} coinId={id} />
-        <Evidence lang={lang} receipts={[hist.pro.receipt]} note={hist.archive
-          ? L(`Days from ${firstProDay} on come live from the Pro API (12-month limit). Earlier days come from the committed archive data/archive/${id}.json, built from CoinMarketCap's website chart data by scripts/fetch-archive.mjs (generated ${hist.archive.generated_at?.slice(0, 10)}). Pro and website closes agree within 0.17% on every overlapping month-end (docs/crosscheck.md).`, `Hari sejak ${firstProDay} diambil live dari Pro API (batas 12 bulan). Hari sebelumnya dari arsip data/archive/${id}.json, dibuat dari data grafik situs CoinMarketCap oleh scripts/fetch-archive.mjs (dibuat ${hist.archive.generated_at?.slice(0, 10)}). Penutupan Pro dan situs selisih maksimal 0,17% di setiap akhir bulan yang tumpang tindih (docs/crosscheck.md).`)
-          : L("Every point is a Pro API daily snapshot at 00:00 UTC, used as the previous day's close. Deeper history is pre-built for 10 major coins only.", "Setiap titik adalah snapshot harian Pro API pukul 00:00 UTC, dipakai sebagai penutupan hari sebelumnya. Riwayat lebih panjang hanya untuk 10 koin besar.")} />
-      </section>
-
-      <section id="returns" className="section card">
+      <section id="returns" className="section card c-full">
         <div className="section-head"><h2>{t(lang, "returns")}</h2><Link className="small" href="/methodology#returns">{L("How we compute this", "Cara menghitung")}</Link></div>
         <p className="muted small" style={{ marginTop: -6 }}>{L("Return of a month = last daily close of the month ÷ last daily close of the previous month − 1 (UTC, USD). Tap a cell for the two prices behind it.", "Return bulan = penutupan harian terakhir bulan itu ÷ penutupan terakhir bulan sebelumnya − 1 (UTC, USD). Ketuk sel untuk melihat dua harga di baliknya.")}</p>
         <ReturnsHeatmap table={table} lang={lang} symbol="" />
@@ -187,7 +188,7 @@ export default async function CoinPage({ params }: { params: Promise<{ id: strin
         </div>
       </section>
 
-      <section id="convert" className="section card">
+      <section id="convert" className="section card c-5">
         <div className="section-head"><h2>{t(lang, "convertTitle")}: {symbol}</h2></div>
         <Converter bare lang={lang} initial={lang === "id" ? `1 ${symbol} ke IDR` : `1 ${symbol} to IDR`} examples={lang === "id" ? [`1 ${symbol} ke IDR`, `1jt IDR ke ${symbol}`, `1 ${symbol} ke BTC`, `100 ${symbol} ke USD`] : [`1 ${symbol} to IDR`, `1jt IDR to ${symbol}`, `1 ${symbol} to BTC`, `100 ${symbol} to USD`]} />
       </section>
@@ -219,11 +220,12 @@ export default async function CoinPage({ params }: { params: Promise<{ id: strin
         </div>
       </section>
 
-      <section id="community" className="section card">
+      <section id="community" className="section card c-7">
         <div className="section-head"><h2>{t(lang, "community")}</h2></div>
         <Community latest={cLatest} top={cTop} lang={lang} slug={slug} symbol={symbol} />
         <Evidence lang={lang} receipts={[cLatest.receipt, cTop.receipt]} />
       </section>
+      </div>
     </>
   );
 }

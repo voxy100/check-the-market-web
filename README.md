@@ -46,7 +46,7 @@ one page for **any** listed coin and shows where every number comes from.
    - **Live top 10** table and a ticker under the header: one shared snapshot of `listings/latest`, refreshed about once a minute while the tab is visible (keyless first, key fallback, credit guard).
    - **Market Movers**: top 7 gainers and losers by 24h change, **derived by us** from `listings/latest` (top 200); CMC's own gainers-losers endpoint answers 403 on this key (details below).
    - **News feed** (`/news` and a block on the home page): posts from a hand-picked X list, saved as a **snapshot**. Not live and **not CoinMarketCap data**; the snapshot time is shown (details below).
-   - **Light (default) / night theme** toggle and English / Bahasa Indonesia, both remembered in the browser.
+   - **Crypto Terminal design**: dashboard grid with glass panels, monospace numbers and a live status bar. **Night (dark terminal, default) / day theme** toggle and English / Bahasa Indonesia, both remembered in the browser.
 2. **Search any coin** by name, symbol, `$TICKER` or CMC ID, with autocomplete over the full CMC map (zero credits per keystroke).
 3. **Live price in USD and IDR**, market cap, volume, FDV, dominance, supply, rank, 1h to 90d change. IDR comes from `convert=IDR`, not from multiplying USD.
 4. **Token safety check** for tokens with a contract address from `/v2/cryptocurrency/info`: CMC DEX security verdict (as returned), raw flags, taxes, and lookalike warnings from DEX search. Native coins (BTC, ETH, …) say "Native coin, no contract to scan." No invented verdict when the API returns nothing. NFA / DYOR on the section.

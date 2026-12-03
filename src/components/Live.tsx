@@ -97,6 +97,31 @@ export function LiveStamp({ lang, className = "" }: { lang: Lang; className?: st
   );
 }
 
+/** "10:36:12 UTC" (with seconds) for the terminal status bar. */
+function utcClockSec(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "" : `${d.toISOString().slice(11, 19)} UTC`;
+}
+
+/**
+ * Thin terminal status bar above the header: live dot, the snapshot's own fetch time (hh:mm:ss UTC) and age,
+ * and the polling policy as it really is (shared snapshot, ~60 s, keyless first, credit guard). Display only: no extra calls.
+ */
+export function StatusBar({ lang }: { lang: Lang }) {
+  const { snap, ageSec, error } = useLive();
+  const L = (en: string, id: string) => (lang === "id" ? id : en);
+  return (
+    <div className="statusbar" role="status" aria-live="off">
+      <div className="wrap sb-in">
+        <span className="sb-item sb-live"><i className={`live-dot${!snap || error ? " off" : ""}`} />{snap ? (error ? L("RETRYING", "MENCOBA LAGI") : "LIVE") : L("OFFLINE", "OFFLINE")}</span>
+        {snap && <span className="sb-item">{L("Updated", "Diperbarui")} <b className="num">{utcClockSec(snap.fetchedAt)}</b>{ageSec != null && <span className="sb-age"> · {fmtAgo(ageSec)} {L("ago", "lalu")}</span>}</span>}
+        {snap && <span className="sb-item sb-wide" title={L("One shared server snapshot per cache window; the browser polls only while this tab is visible. Keyless public API first (0 credits), key fallback behind a credit guard. See docs/CREDITS.md.", "Satu snapshot server bersama per jendela cache; browser polling hanya saat tab terlihat. API publik tanpa key lebih dulu (0 kredit), fallback key dengan pengaman kredit. Lihat docs/CREDITS.md.")}>{L("Poll", "Polling")} <b className="num">{snap.pollSeconds}s</b> · {snap.via === "key" ? L("key fallback, slower refresh", "fallback key, refresh lebih lambat") : snap.via === "fixture" ? L("fixture data", "data fixture") : L("keyless, 0 credits", "tanpa key, 0 kredit")} · {L("credit guard on", "pengaman kredit aktif")}</span>}
+        <span className="sb-item sb-right">CMC API · USD / IDR</span>
+      </div>
+    </div>
+  );
+}
+
 /** Running strip under the header. Pure CSS marquee; pauses on hover and for reduced-motion users. */
 export function LiveTicker({ lang }: { lang: Lang }) {
   const { snap, flashes } = useLive();
@@ -115,7 +140,6 @@ export function LiveTicker({ lang }: { lang: Lang }) {
         <div className="tk-set">{snap.coins.map((c) => item(c, c.symbol))}</div>
         <div className="tk-set" aria-hidden="true">{snap.coins.map((c) => item(c, `d-${c.symbol}`))}</div>
       </div>
-      <LiveStamp lang={lang} className="tk-stamp" />
     </div>
   );
 }

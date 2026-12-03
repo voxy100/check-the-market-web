@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 
 export function Toggles({ lang }: { lang: "en" | "id" }) {
   const router = useRouter();
-  const [theme, setTheme] = useState<string>("light");
-  useEffect(() => { setTheme(document.documentElement.dataset.theme || "light"); }, []);
+  const [theme, setTheme] = useState<string>("dark");
+  useEffect(() => { setTheme(document.documentElement.dataset.theme || "dark"); }, []);
   const flipTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;

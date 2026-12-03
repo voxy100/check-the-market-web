@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 interface Hit { id: number; name: string; symbol: string; slug: string; rank: number | null; platform: string | null }
 
-export function SearchBox({ placeholder, big = false, lang }: { placeholder: string; big?: boolean; lang: "en" | "id" }) {
+export function SearchBox({ placeholder, big = false, compact = false, lang }: { placeholder: string; big?: boolean; compact?: boolean; lang: "en" | "id" }) {
   const router = useRouter();
   const [q, setQ] = useState("");
   const [hits, setHits] = useState<Hit[]>([]);
@@ -30,7 +30,7 @@ export function SearchBox({ placeholder, big = false, lang }: { placeholder: str
   };
 
   return (
-    <div className={`search ${big ? "big" : ""}`} role="combobox" aria-expanded={open} aria-haspopup="listbox">
+    <div className={`search${big ? " big" : ""}${compact ? " compact" : ""}`} role="combobox" aria-expanded={open} aria-haspopup="listbox">
       <form onSubmit={(e) => { e.preventDefault(); go(); }}>
         <span className="search-icon" aria-hidden>⌕</span>
         <input
@@ -42,9 +42,9 @@ export function SearchBox({ placeholder, big = false, lang }: { placeholder: str
             if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
             if (e.key === "Escape") setOpen(false);
           }}
-          data-testid="search-input"
+          data-testid={compact ? "header-search-input" : "search-input"}
         />
-        <button type="submit" className="btn primary">{lang === "id" ? "Cari" : "Search"}</button>
+        <button type="submit" className="btn primary">{compact ? <span className="kbd" aria-hidden="true">↵</span> : null}<span className={compact ? "sr-only" : undefined}>{lang === "id" ? "Cari" : "Search"}</span></button>
       </form>
       {open && hits.length > 0 && (
         <ul className="hits" role="listbox">

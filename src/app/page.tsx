@@ -47,14 +47,16 @@ export default async function Home() {
   const newsPreview = previewPosts(newsFeed, 6, 2);
   const nowMs = Date.now();
   return (
-    <>
-      <section className="hero">
-        <span className="eyebrow">CoinMarketCap API · USD + IDR</span>
-        <h1>{t(lang, "tagline")}</h1>
-        <p className="sub">{t(lang, "sub").replace("{n}", fmtNum(map.rows.length, lang, 0))}</p>
-        <SearchBox placeholder={t(lang, "searchPh")} big lang={lang} />
-        <div className="chips" style={{ justifyContent: "center" }}>
-          {["BTC", "ETH", "SOL", "XRP", "DOGE", "PEPE", "HYPE"].map((s) => <Link key={s} className="chip" href={`/coin/${s.toLowerCase()}`}>${s}</Link>)}
+    <div className="dash">
+      <section className="span-12 glass hero hero-term">
+        <div className="hero-main">
+          <span className="eyebrow">CoinMarketCap API · USD + IDR</span>
+          <h1>{t(lang, "tagline")}</h1>
+          <p className="sub">{t(lang, "sub").replace("{n}", fmtNum(map.rows.length, lang, 0))}</p>
+          <div className="hero-search"><SearchBox placeholder={t(lang, "searchPh")} big lang={lang} /></div>
+          <div className="chips">
+            {["BTC", "ETH", "SOL", "XRP", "DOGE", "PEPE", "HYPE"].map((s) => <Link key={s} className="chip" href={`/coin/${s.toLowerCase()}`}>${s}</Link>)}
+          </div>
         </div>
         <div className="stats">
           <div className="stat"><b>{fmtNum(map.rows.length, lang, 0)}</b><span>{L("coins searchable (CMC map, snapshot ", "koin bisa dicari (peta CMC, snapshot ")}{fmtDate(map.generated_at, lang)})</span></div>
@@ -64,29 +66,34 @@ export default async function Home() {
         </div>
       </section>
 
-      <MarketPulse lang={lang} usd={overviewUsd} idr={overviewIdr} fg={fearGreed} receipts={{ fg: [fgRaw.receipt], global: [globUsd.receipt, globIdr.receipt] }} />
+      <MarketPulse lang={lang} usd={overviewUsd} idr={overviewIdr} fg={fearGreed} receipts={{ fg: [fgRaw.receipt], global: [globUsd.receipt, globIdr.receipt] }}
+        movers={<MarketMovers lang={lang} movers={movers} receipts={[movUsd.receipt, movIdr.receipt]} />} />
 
-      <section className="section">
-        <div className="section-head"><h2>{L("Deep history: tap a coin", "Riwayat panjang: pilih koin")}</h2><span className="muted small">{L("Any other coin works too, with the 12 months the API allows.", "Koin lain juga bisa, dengan 12 bulan yang diizinkan API.")}</span></div>
-        <div className="coins">
-          {tiles.map((c) => (
-            <Link key={c.id} href={`/coin/${c.id}`} className="coin-tile">
-              <div className="row"><img src={`https://s2.coinmarketcap.com/static/img/coins/64x64/${c.id}.png`} alt="" width={22} height={22} /> {c.symbol}<span className={`chg ${c.chg != null && c.chg >= 0 ? "up" : "down"}`} style={{ marginLeft: "auto", fontSize: 12 }}>1Y {fmtPct(c.chg, lang)}</span></div>
-              <Sparkline values={c.spark} />
-              <div className="yr muted">{L(`${c.months} months since ${c.since}`, `${c.months} bulan sejak ${c.since}`)}</div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      {newsPreview.length > 0 ? (
+        <section className="span-8 glass pcard news-panel" id="news">
+          <div className="pcard-head">
+            <h3>{t(lang, "newsLatest")}</h3>
+            <div className="seg panel-tabs" role="tablist" aria-label={L("News views", "Tampilan berita")}>
+              <Link href="/news" role="tab" aria-selected="true" className="on">{t(lang, "newsTabFeed")}</Link>
+              <Link href="/news?tab=trending" role="tab" aria-selected="false">{t(lang, "newsTabTrending")}</Link>
+            </div>
+          </div>
+          <p className="muted tiny news-panel-sub">{L("Snapshot", "Snapshot")} {fmtUtc(newsFeed.generated_at)} · <Link href="/news">{t(lang, "newsSeeAll")} →</Link></p>
+          <div className="news-grid news-preview">
+            {newsPreview.map((p) => <NewsCard key={p.id} post={p} lang={lang} now={nowMs} compact />)}
+          </div>
+          <p className="tiny muted news-disclosure">{t(lang, "newsDisclosure")}</p>
+        </section>
+      ) : null}
 
-      <section className="section grid2">
-        <div className="card">
-          <h2 style={{ marginBottom: 10 }}>{L("Converter: any coin, any direction", "Konverter: koin apa pun, arah mana pun")}</h2>
+      <section className={`${newsPreview.length > 0 ? "span-4" : "span-12"} dash-col`} id="convert-panel">
+        <div className="glass pcard">
+          <div className="pcard-head"><h3>{L("Converter: any coin, any direction", "Konverter: koin apa pun, arah mana pun")}</h3><Link href="/convert" className="ptag">{L("open", "buka")} ↗</Link></div>
           <Converter bare lang={lang} initial={lang === "id" ? "2 BTC ke IDR" : "2 BTC to IDR"} />
         </div>
-        <div className="card">
-          <h2 style={{ marginBottom: 10 }}>{L("What one search gives you", "Apa yang kamu dapat dari satu pencarian")}</h2>
-          <ul className="small" style={{ paddingLeft: 18, margin: 0, lineHeight: 1.8 }}>
+        <div className="glass pcard">
+          <div className="pcard-head"><h3>{L("What one search gives you", "Apa yang kamu dapat dari satu pencarian")}</h3></div>
+          <ul className="small feature-list">
             <li>{L("Live price in USD and Rupiah, market cap, volume, supply, rank", "Harga live dalam USD dan Rupiah, market cap, volume, suplai, peringkat")}</li>
             <li>{L("Token safety check from CMC DEX security, or “native coin, no contract to scan”", "Cek keamanan token dari keamanan DEX CMC, atau “koin native, tidak ada kontrak untuk dipindai”")}</li>
             <li>{L("DEX price, liquidity, volume and pairs (chain and pool), labelled as CMC DEX API", "Harga, likuiditas, volume, dan pasangan DEX (rantai dan pool), dilabeli sebagai API DEX CMC")}</li>
@@ -97,24 +104,22 @@ export default async function Home() {
             <li>{L("About, links, tags and categories straight from CoinMarketCap", "Deskripsi, tautan, tag, dan kategori langsung dari CoinMarketCap")}</li>
             <li>{L("A receipt on every section: the exact CMC request, status, credits and hash", "Bukti di setiap bagian: request CMC persis, status, kredit, dan hash")}</li>
           </ul>
-          <p className="small muted" style={{ marginTop: 12 }}><Link href="/judge">{L("Judging? Start with the 3-minute walkthrough →", "Juri? Mulai dari panduan 3 menit →")}</Link> · <a href={DEMO_VIDEO_URL} target="_blank" rel="noopener noreferrer">{L("Demo video ↗", "Video demo ↗")}</a></p>
+          <p className="small muted" style={{ marginTop: 12, marginBottom: 0 }}><Link href="/judge">{L("Judging? Start with the 3-minute walkthrough →", "Juri? Mulai dari panduan 3 menit →")}</Link> · <a href={DEMO_VIDEO_URL} target="_blank" rel="noopener noreferrer">{L("Demo video ↗", "Video demo ↗")}</a></p>
         </div>
       </section>
 
-      <MarketMovers lang={lang} movers={movers} receipts={[movUsd.receipt, movIdr.receipt]} />
-
-      {newsPreview.length > 0 && (
-        <section className="section" id="news">
-          <div className="section-head">
-            <h2>{t(lang, "newsLatest")}</h2>
-            <span className="muted small">{L("Snapshot", "Snapshot")} {fmtUtc(newsFeed.generated_at)} · <Link href="/news">{t(lang, "newsSeeAll")} →</Link></span>
-          </div>
-          <div className="news-grid news-preview">
-            {newsPreview.map((p) => <NewsCard key={p.id} post={p} lang={lang} now={nowMs} compact />)}
-          </div>
-          <p className="small muted news-disclosure">{t(lang, "newsDisclosure")}</p>
-        </section>
-      )}
-    </>
+      <section className="span-12 glass pcard" id="history">
+        <div className="pcard-head"><h3>{L("Deep history: tap a coin", "Riwayat panjang: pilih koin")}</h3><span className="muted tiny">{L("Any other coin works too, with the 12 months the API allows.", "Koin lain juga bisa, dengan 12 bulan yang diizinkan API.")}</span></div>
+        <div className="coins">
+          {tiles.map((c) => (
+            <Link key={c.id} href={`/coin/${c.id}`} className="coin-tile">
+              <div className="row"><img src={`https://s2.coinmarketcap.com/static/img/coins/64x64/${c.id}.png`} alt="" width={22} height={22} /> {c.symbol}<span className={`chg ${c.chg != null && c.chg >= 0 ? "up" : "down"}`} style={{ marginLeft: "auto", fontSize: 12 }}>1Y {fmtPct(c.chg, lang)}</span></div>
+              <Sparkline values={c.spark} />
+              <div className="yr muted">{L(`${c.months} months since ${c.since}`, `${c.months} bulan sejak ${c.since}`)}</div>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }
