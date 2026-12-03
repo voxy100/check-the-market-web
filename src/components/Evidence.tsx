@@ -17,6 +17,8 @@ export function Evidence({ receipts, lang, note }: { receipts: (Receipt | null |
           <div className="receipt-head">
             <code className="ep">GET {r.endpoint}</code>
             <span className={`pill ${r.httpStatus === 200 ? "ok" : "bad"}`}>HTTP {r.httpStatus || "—"}{r.errorCode !== 0 && r.errorCode !== "0" && r.errorCode != null ? ` · error ${r.errorCode}` : ""}</span>
+            {r.source === "keyless" && <span className="pill ok">{lang === "id" ? "API publik tanpa key · 0 kredit" : "keyless public API · 0 credits"}</span>}
+            {r.source === "web" && <span className="pill">{lang === "id" ? "data-api situs CMC (bukan Pro API) · 0 kredit" : "CMC website data-api (not Pro API) · 0 credits"}</span>}
             {r.cached && <span className="pill">{lang === "id" ? "dari cache" : "cached"}</span>}
             {r.fixture && <span className="pill warn">{lang === "id" ? "fixture (tanpa key)" : "fixture (no key)"}</span>}
           </div>

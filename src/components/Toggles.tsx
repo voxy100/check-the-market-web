@@ -9,6 +9,7 @@ export function Toggles({ lang }: { lang: "en" | "id" }) {
   const flipTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
+    document.documentElement.style.colorScheme = next;
     try { localStorage.setItem("theme", next); } catch {}
     setTheme(next);
   };
@@ -22,7 +23,10 @@ export function Toggles({ lang }: { lang: "en" | "id" }) {
         <button className={lang === "id" ? "on" : ""} onClick={() => setLang("id")} aria-pressed={lang === "id"}>ID</button>
         <button className={lang === "en" ? "on" : ""} onClick={() => setLang("en")} aria-pressed={lang === "en"}>EN</button>
       </div>
-      <button className="icon-btn" onClick={flipTheme} aria-label="Toggle dark mode" title="Light / dark">{theme === "dark" ? "☀" : "☾"}</button>
+      <button className="theme-toggle" onClick={flipTheme} role="switch" aria-checked={theme === "dark"} aria-label={theme === "dark" ? "Switch to day mode" : "Switch to night mode"} title={theme === "dark" ? "Day mode" : "Night mode"}>
+        <span className="tt-track"><span className="tt-knob" aria-hidden="true">{theme === "dark" ? "☾" : "☀"}</span></span>
+        <span className="tt-label">{theme === "dark" ? (lang === "id" ? "Malam" : "Night") : (lang === "id" ? "Siang" : "Day")}</span>
+      </button>
     </div>
   );
 }

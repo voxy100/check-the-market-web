@@ -6,11 +6,11 @@ import { Converter } from "@/components/Converter";
 import { Sparkline } from "@/components/Sparkline";
 import { CURATED_IDS, loadArchive, loadEvents, loadMap } from "@/lib/data";
 import { computeMonthlyReturns } from "@/lib/returns";
-import { getKeyInfo, getFearGreed, getGlobalMetrics, getListings, getMoversListings } from "@/lib/coin";
+import { getKeyInfo, getFearGreed, getGlobalMetrics, getMoversListings } from "@/lib/coin";
 import { parseMovers } from "@/lib/movers";
 import { MarketMovers } from "@/components/MarketMovers";
-import { parseFearGreed, parseGlobalMetrics, parseListings } from "@/lib/market";
-import { MarketOverview } from "@/components/MarketOverview";
+import { parseFearGreed, parseGlobalMetrics } from "@/lib/market";
+import { MarketPulse } from "@/components/MarketPulse";
 import { fmtNum, fmtPct } from "@/lib/format";
 import { loadNewsFeed } from "@/lib/news-data";
 import { previewPosts, fmtUtc } from "@/lib/news";
@@ -32,16 +32,15 @@ export default async function Home() {
   }).filter(Boolean) as { id: number; symbol: string; months: number; chg: number | null; spark: number[]; since: string }[];
   const verified = CURATED_IDS.reduce((n, id) => n + (loadEvents(id)?.events.length ?? 0), 0);
   const monthsTotal = tiles.reduce((n, x) => n + x.months, 0);
-  const [key, fgRaw, globUsd, globIdr, listUsd, listIdr, movUsd, movIdr] = await Promise.all([
+  const [key, fgRaw, globUsd, globIdr, movUsd, movIdr] = await Promise.all([
     getKeyInfo(), getFearGreed(), getGlobalMetrics("USD"), getGlobalMetrics("IDR"),
-    getListings("USD", 8), getListings("IDR", 8), getMoversListings("USD"), getMoversListings("IDR"),
+    getMoversListings("USD"), getMoversListings("IDR"),
   ]);
   const used = key.data?.usage?.current_month?.credits_used;
   const L = (en: string, id: string) => (lang === "id" ? id : en);
   const overviewUsd = parseGlobalMetrics(globUsd.data, "USD");
   const overviewIdr = parseGlobalMetrics(globIdr.data, "IDR");
   const fearGreed = parseFearGreed(fgRaw.data);
-  const topCoins = parseListings(listUsd.data, listIdr.data);
   const movers = parseMovers(movUsd.data, movIdr.data);
   const newsFeed = loadNewsFeed();
   const newsPreview = previewPosts(newsFeed, 6, 2);
@@ -64,7 +63,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <MarketOverview lang={lang} usd={overviewUsd} idr={overviewIdr} fg={fearGreed} coins={topCoins} receipts={[fgRaw.receipt, globUsd.receipt, globIdr.receipt, listUsd.receipt, listIdr.receipt]} />
+      <MarketPulse lang={lang} usd={overviewUsd} idr={overviewIdr} fg={fearGreed} receipts={{ fg: [fgRaw.receipt], global: [globUsd.receipt, globIdr.receipt] }} />
 
       <section className="section">
         <div className="section-head"><h2>{L("Deep history: tap a coin", "Riwayat panjang: pilih koin")}</h2><span className="muted small">{L("Any other coin works too, with the 12 months the API allows.", "Koin lain juga bisa, dengan 12 bulan yang diizinkan API.")}</span></div>

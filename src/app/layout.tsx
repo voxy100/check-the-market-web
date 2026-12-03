@@ -6,6 +6,8 @@ import { Toggles } from "@/components/Toggles";
 import { t } from "@/lib/i18n";
 import { hasKey } from "@/lib/cmc";
 import { SITE_URL } from "@/lib/site";
+import { getLiveSnapshot } from "@/lib/overview";
+import { LiveProvider, LiveTicker } from "@/components/Live";
 
 const siteTitle = "Check The Market — every coin's price, monthly returns and history (USD + IDR)";
 const siteDescription = "Search any CoinMarketCap-listed coin: live price in USD and Rupiah, monthly returns heatmap, halvings and network upgrades on the chart, and a converter. Every number links to its CoinMarketCap API request.";
@@ -36,16 +38,19 @@ export const metadata: Metadata = {
     images: ["/og.png"],
   },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#0b0e14" }, { color: "#ffffff" }] };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };
 
-const themeScript = `try{var t=localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}`;
+// Default is LIGHT. Only an explicit saved choice (day/night toggle) switches to dark. Runs before first paint, so no flash.
+const themeScript = `var t='light';try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')t=s}catch(e){}document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const lang = await getLang();
+  const live = await getLiveSnapshot().catch(() => null);
   return (
-    <html lang={lang} suppressHydrationWarning>
+    <html lang={lang} data-theme="light" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
+        <LiveProvider initial={live?.snap ?? null}>
         <header className="top">
           <div className="wrap top-in">
             <Link href="/" className="brand"><img src="/logo.png" alt="Check The Market" width={36} height={36} /> <span className="brand-full">Check The Market</span><span className="brand-short">CTM</span></Link>
@@ -59,14 +64,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Toggles lang={lang} />
           </div>
         </header>
+        <LiveTicker lang={lang} />
         {!hasKey() && <div className="banner">{lang === "id" ? "Mode fixture: tidak ada CMC_API_KEY. Angka berasal dari respons CoinMarketCap asli yang disimpan di fixtures/live/." : "Fixture mode: no CMC_API_KEY is set. Numbers come from real CoinMarketCap responses committed in fixtures/live/."}</div>}
         <main className="wrap">{children}</main>
         <footer className="foot">
           <div className="wrap">
             <p className="nfa"><b>NFA · DYOR.</b> {t(lang, "nfa")}</p>
             <p className="muted small">{lang === "id" ? "Data: CoinMarketCap API (Pro) dan arsip grafik situs CoinMarketCap untuk tahun sebelum jendela 12 bulan. Event: dataset kurasi dengan sumber resmi per item. Tidak berafiliasi dengan CoinMarketCap." : "Data: CoinMarketCap API (Pro), plus CoinMarketCap's website chart archive for years before the 12-month API window. Events: curated dataset with an official source per item. Not affiliated with CoinMarketCap."} · <Link href="/methodology">{t(lang, "methodology")}</Link> · <a href="https://coinmarketcap.com/api/" target="_blank" rel="noreferrer">Powered by CoinMarketCap API</a> · #BuildwithCMC</p>
+            <div className="foot-credit">
+              <span>Built by <a href="https://x.com/0xVoxy" target="_blank" rel="noopener noreferrer">0xVoxy</a></span>
+              <span className="muted small">{lang === "id" ? "Bukan nasihat keuangan" : "Not financial advice"} · © {new Date().getFullYear()} Check The Market</span>
+            </div>
           </div>
         </footer>
+        </LiveProvider>
       </body>
     </html>
   );

@@ -4,7 +4,7 @@ import { loadArchive, loadEvents, type CuratedEvent } from "./data";
 import type { DailyPoint } from "./returns";
 
 const DAY = 86400000;
-export const TTL = { quote: 300, info: 86400, history: 6 * 3600, convert: 300, community: 3600, key: 120, global: 600 };
+export const TTL = { quote: 300, info: 86400, history: 6 * 3600, convert: 300, community: 3600, key: 120, global: 600, fallback: 3600 };
 
 export interface Quote {
   price: number; volume_24h: number; market_cap: number; fully_diluted_market_cap: number | null; market_cap_dominance: number | null;
@@ -88,20 +88,20 @@ export async function getKeyInfo() {
   return cmcGet<any>("/v1/key/info", {}, { ttlSeconds: TTL.key, label: "API key plan and credits" });
 }
 export async function getFearGreed() {
-  return cmcGet<any>("/v3/fear-and-greed/latest", {}, { ttlSeconds: TTL.global, label: "Fear & Greed (latest)" });
+  return cmcGet<any>("/v3/fear-and-greed/latest", {}, { ttlSeconds: TTL.global, label: "Fear & Greed (latest)", keyless: true, fallbackTtlSeconds: TTL.fallback });
 }
 /** GET /v1/global-metrics/quotes/latest — one convert per call on Startup (same 400 as quotes/listings). */
 export async function getGlobalMetrics(convert: "USD" | "IDR") {
-  return cmcGet<any>("/v1/global-metrics/quotes/latest", { convert }, { ttlSeconds: TTL.global, label: `Global market metrics in ${convert}` });
+  return cmcGet<any>("/v1/global-metrics/quotes/latest", { convert }, { ttlSeconds: TTL.global, label: `Global market metrics in ${convert}`, keyless: true, fallbackTtlSeconds: TTL.fallback });
 }
 /** GET /v3/cryptocurrency/listings/latest — data is an array and quote is an array (same v3 shape as quotes/latest). */
 export async function getListings(convert: "USD" | "IDR", limit = 8) {
-  return cmcGet<any[]>("/v3/cryptocurrency/listings/latest", { convert, limit }, { ttlSeconds: TTL.global, label: `Top listings in ${convert}` });
+  return cmcGet<any[]>("/v3/cryptocurrency/listings/latest", { convert, limit }, { ttlSeconds: TTL.global, label: `Top listings in ${convert}`, keyless: true, fallbackTtlSeconds: TTL.fallback });
 }
 
 /** GET /v3/cryptocurrency/listings/latest?limit=200 — the page the Market Movers section ranks (the gainers/losers endpoint is 403 on this key). */
 export async function getMoversListings(convert: "USD" | "IDR") {
-  return cmcGet<any[]>("/v3/cryptocurrency/listings/latest", { convert, limit: 200 }, { ttlSeconds: TTL.global, label: `Top 200 listings in ${convert} (market movers)` });
+  return cmcGet<any[]>("/v3/cryptocurrency/listings/latest", { convert, limit: 200 }, { ttlSeconds: TTL.global, label: `Top 200 listings in ${convert} (market movers)`, keyless: true, fallbackTtlSeconds: TTL.fallback });
 }
 
 /** GET /v1/dex/security/detail?platformName=&address= (address must be lowercase; Startup, 1 credit). */

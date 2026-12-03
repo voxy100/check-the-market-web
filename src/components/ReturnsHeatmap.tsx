@@ -8,7 +8,7 @@ function alpha(r: number) { return Math.min(1, Math.abs(r) / 0.4) * 0.85 + 0.12;
 function bg(r: number | null): React.CSSProperties | undefined {
   if (r == null) return undefined;
   const a = alpha(r);
-  return { background: r >= 0 ? `rgba(22, 199, 132, ${a.toFixed(2)})` : `rgba(234, 57, 67, ${a.toFixed(2)})`, color: a < 0.5 ? "var(--text)" : "#fff", textShadow: a < 0.5 ? "none" : undefined };
+  return { background: r >= 0 ? `rgba(22, 199, 132, ${a.toFixed(2)})` : `rgba(234, 57, 67, ${a.toFixed(2)})`, color: a < 0.78 ? "var(--text)" : "#fff", textShadow: a < 0.78 ? "none" : undefined };
 }
 const pct = (r: number | null, lang: string) => r == null ? "" : `${r > 0 ? "+" : ""}${(r * 100).toLocaleString(lang === "id" ? "id-ID" : "en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 })}%`;
 const usd = (v: number) => v >= 1 ? `$${v.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : `$${v.toPrecision(4)}`;
