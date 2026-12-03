@@ -6,7 +6,9 @@ import { Converter } from "@/components/Converter";
 import { Sparkline } from "@/components/Sparkline";
 import { CURATED_IDS, loadArchive, loadEvents, loadMap } from "@/lib/data";
 import { computeMonthlyReturns } from "@/lib/returns";
-import { getKeyInfo, getFearGreed, getGlobalMetrics, getListings } from "@/lib/coin";
+import { getKeyInfo, getFearGreed, getGlobalMetrics, getListings, getMoversListings } from "@/lib/coin";
+import { parseMovers } from "@/lib/movers";
+import { MarketMovers } from "@/components/MarketMovers";
 import { parseFearGreed, parseGlobalMetrics, parseListings } from "@/lib/market";
 import { MarketOverview } from "@/components/MarketOverview";
 import { fmtNum, fmtPct } from "@/lib/format";
@@ -30,9 +32,9 @@ export default async function Home() {
   }).filter(Boolean) as { id: number; symbol: string; months: number; chg: number | null; spark: number[]; since: string }[];
   const verified = CURATED_IDS.reduce((n, id) => n + (loadEvents(id)?.events.length ?? 0), 0);
   const monthsTotal = tiles.reduce((n, x) => n + x.months, 0);
-  const [key, fgRaw, globUsd, globIdr, listUsd, listIdr] = await Promise.all([
+  const [key, fgRaw, globUsd, globIdr, listUsd, listIdr, movUsd, movIdr] = await Promise.all([
     getKeyInfo(), getFearGreed(), getGlobalMetrics("USD"), getGlobalMetrics("IDR"),
-    getListings("USD", 8), getListings("IDR", 8),
+    getListings("USD", 8), getListings("IDR", 8), getMoversListings("USD"), getMoversListings("IDR"),
   ]);
   const used = key.data?.usage?.current_month?.credits_used;
   const L = (en: string, id: string) => (lang === "id" ? id : en);
@@ -40,6 +42,7 @@ export default async function Home() {
   const overviewIdr = parseGlobalMetrics(globIdr.data, "IDR");
   const fearGreed = parseFearGreed(fgRaw.data);
   const topCoins = parseListings(listUsd.data, listIdr.data);
+  const movers = parseMovers(movUsd.data, movIdr.data);
   const newsFeed = loadNewsFeed();
   const newsPreview = previewPosts(newsFeed, 6, 2);
   const nowMs = Date.now();
@@ -97,6 +100,8 @@ export default async function Home() {
           <p className="small muted" style={{ marginTop: 12 }}><Link href="/judge">{L("Judging? Start with the 3-minute walkthrough →", "Juri? Mulai dari panduan 3 menit →")}</Link></p>
         </div>
       </section>
+
+      <MarketMovers lang={lang} movers={movers} receipts={[movUsd.receipt, movIdr.receipt]} />
 
       {newsPreview.length > 0 && (
         <section className="section" id="news">

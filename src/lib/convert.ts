@@ -29,6 +29,8 @@ export function parseAmount(raw: string, idr = false): number | null {
 }
 
 const SYM = "[a-z$][a-z0-9$.\\-]*";
+/** A symbol, or (only after whitespace) one that starts with a digit but contains a letter, e.g. "1inch". */
+const SYM2 = `(?:${SYM}|(?<=\\s)[a-z0-9.\\-]*[a-z][a-z0-9.\\-]*)`;
 /** Parses converter queries: "2 btc to idr", "1jt IDR ke ETH", "Rp 500.000 ke btc", "10 $SOL in $BTC". */
 export function parseConversion(q: string): ParsedConversion | null {
   const m = q.trim().toLowerCase().match(/^(.+?)\s+(?:to|in|ke|jadi|=|->)\s+(\$?[a-z0-9.\-]+)\s*$/);
@@ -37,9 +39,9 @@ export function parseConversion(q: string): ParsedConversion | null {
   const rp = /^rp\.?\s*/.test(left);
   left = left.replace(/^rp\.?\s*/, "");
   let num: string | null = null, sym: string | null = null;
-  const a = left.match(new RegExp(`^([\\d.,]+)\\s*(${MULT_RE})\\s+(${SYM})$`));
+  const a = left.match(new RegExp(`^([\\d.,]+)\\s*(${MULT_RE})\\s+(${SYM2})$`));
   const b = left.match(new RegExp(`^([\\d.,]+)\\s*(${MULT_RE})$`));
-  const c = left.match(new RegExp(`^([\\d.,]+)\\s*(${SYM})?$`));
+  const c = left.match(new RegExp(`^([\\d.,]+)\\s*(${SYM2})?$`));
   if (a) { num = a[1] + a[2]; sym = a[3]; }
   else if (b) { num = b[1] + b[2]; sym = "idr"; } // "1jt to eth": Rupiah shorthand implies IDR
   else if (c) { num = c[1]; sym = c[2] ?? null; }

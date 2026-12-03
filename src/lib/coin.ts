@@ -99,6 +99,11 @@ export async function getListings(convert: "USD" | "IDR", limit = 8) {
   return cmcGet<any[]>("/v3/cryptocurrency/listings/latest", { convert, limit }, { ttlSeconds: TTL.global, label: `Top listings in ${convert}` });
 }
 
+/** GET /v3/cryptocurrency/listings/latest?limit=200 — the page the Market Movers section ranks (the gainers/losers endpoint is 403 on this key). */
+export async function getMoversListings(convert: "USD" | "IDR") {
+  return cmcGet<any[]>("/v3/cryptocurrency/listings/latest", { convert, limit: 200 }, { ttlSeconds: TTL.global, label: `Top 200 listings in ${convert} (market movers)` });
+}
+
 /** GET /v1/dex/security/detail?platformName=&address= (address must be lowercase; Startup, 1 credit). */
 export async function getDexSecurity(platformName: string, address: string) {
   return cmcGet<any[]>("/v1/dex/security/detail", { platformName, address: address.toLowerCase() }, { ttlSeconds: 3600, label: "DEX token security" });

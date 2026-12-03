@@ -187,6 +187,20 @@ npm run crosscheck   # docs/crosscheck.md
 npm run evidence     # docs/evidence/endpoint-matrix.* and fixtures/live/ (~27 credits)
 ```
 
+## Market movers and converter picker
+
+The home page has **Market Movers Today** (below the converter): top 7 gainers and top 7 losers, ranked by 24h change, with the 7d
+change shown beside it. CoinMarketCap's own `/v1/cryptocurrency/trending/gainers-losers` returns HTTP 403 on this key, so the ranking
+is computed here from `GET /v3/cryptocurrency/listings/latest?limit=200` (USD and IDR, 1 credit each, cached 10 minutes) using
+`percent_change_24h` (the 7d chip uses `percent_change_7d` on the same response). Stablecoins (CMC tag, or a ~$1 price that barely
+moves) and coins under $1M daily volume or $10M market cap are left out as noise; the section says so, and its "See the evidence"
+drawer shows the exact requests. Without a key it replays the committed `fixtures/live/*limit=200.json` (refresh with
+`CMC_API_KEY=... node scripts/capture-movers.mjs`).
+
+The converter's From and To are searchable dropdowns (popular coins and IDR/USD first; typing searches the committed
+`data/map.json` by name, `$ticker` or CMC ID via `/api/assets`). The text box still works and stays the source of truth, including Rupiah
+shorthand such as `1jt` and `500rb`.
+
 ## News feed (X snapshot)
 
 `/news` (tabs **Feed** and **Trending**) and the "Latest from X" block at the bottom of the home page show posts from the
