@@ -1,0 +1,196 @@
+{
+  "_note": "Edit this list to change who appears in the News feed. Handles are case-insensitive; set enabled to false to hide one without deleting it, or add extra { \"handle\": \"...\" } entries. Source list: members of the X list below (46 members when pulled on 2026-12-03). After editing, pull fresh posts (README: News feed) and run npm run news:build.",
+  "list": {
+    "id": "1671050277225664514",
+    "name": "CRYPTO NEWS",
+    "url": "https://x.com/i/lists/1671050277225664514"
+  },
+  "windowHours": 48,
+  "perAccount": 10,
+  "accounts": [
+    {
+      "handle": "StepDevInsights",
+      "enabled": true
+    },
+    {
+      "handle": "realScamSniffer",
+      "enabled": true
+    },
+    {
+      "handle": "DegenerateNews",
+      "enabled": true
+    },
+    {
+      "handle": "TodayNFTNews",
+      "enabled": true
+    },
+    {
+      "handle": "gm_upside",
+      "enabled": true
+    },
+    {
+      "handle": "WatcherGuru",
+      "enabled": true
+    },
+    {
+      "handle": "bsc_daily",
+      "enabled": true
+    },
+    {
+      "handle": "nowmedia",
+      "enabled": true
+    },
+    {
+      "handle": "DocumentingBTC",
+      "enabled": true
+    },
+    {
+      "handle": "BSCNews",
+      "enabled": true
+    },
+    {
+      "handle": "SimplyBitcoin",
+      "enabled": true
+    },
+    {
+      "handle": "Coin98Analytics",
+      "enabled": true
+    },
+    {
+      "handle": "DefiantNews",
+      "enabled": true
+    },
+    {
+      "handle": "Bankless",
+      "enabled": true
+    },
+    {
+      "handle": "coinglass_com",
+      "enabled": true
+    },
+    {
+      "handle": "CryptoRank_io",
+      "enabled": true
+    },
+    {
+      "handle": "whale_alert",
+      "enabled": true
+    },
+    {
+      "handle": "glassnode",
+      "enabled": true
+    },
+    {
+      "handle": "beincrypto",
+      "enabled": true
+    },
+    {
+      "handle": "DecryptMedia",
+      "enabled": true
+    },
+    {
+      "handle": "Blockworks",
+      "enabled": true
+    },
+    {
+      "handle": "LunarCrush",
+      "enabled": true
+    },
+    {
+      "handle": "CryptoGlobeInfo",
+      "enabled": true
+    },
+    {
+      "handle": "coin360com",
+      "enabled": true
+    },
+    {
+      "handle": "BitcoinArchive",
+      "enabled": true
+    },
+    {
+      "handle": "TheBlockCo",
+      "enabled": true
+    },
+    {
+      "handle": "DappRadar",
+      "enabled": true
+    },
+    {
+      "handle": "AltcoinDaily",
+      "enabled": true
+    },
+    {
+      "handle": "CryptoAmb",
+      "enabled": true
+    },
+    {
+      "handle": "crypto",
+      "enabled": true
+    },
+    {
+      "handle": "kucoincom",
+      "enabled": true
+    },
+    {
+      "handle": "cz_binance",
+      "enabled": true
+    },
+    {
+      "handle": "ForbesCrypto",
+      "enabled": true
+    },
+    {
+      "handle": "NEOnewstoday",
+      "enabled": true
+    },
+    {
+      "handle": "BitcoinNews",
+      "enabled": true
+    },
+    {
+      "handle": "TheTerminal",
+      "enabled": true
+    },
+    {
+      "handle": "zycrypto",
+      "enabled": true
+    },
+    {
+      "handle": "CoinMarketCap",
+      "enabled": true
+    },
+    {
+      "handle": "Cointelegraph",
+      "enabled": true
+    },
+    {
+      "handle": "CoinDesk",
+      "enabled": true
+    },
+    {
+      "handle": "BlockworksData",
+      "enabled": true
+    },
+    {
+      "handle": "BitcoinMagazine",
+      "enabled": true
+    },
+    {
+      "handle": "Bitcoin",
+      "enabled": true
+    },
+    {
+      "handle": "pete_rizzo_",
+      "enabled": true
+    },
+    {
+      "handle": "saylor",
+      "enabled": true
+    },
+    {
+      "handle": "WuBlockchain",
+      "enabled": true
+    }
+  ]
+}

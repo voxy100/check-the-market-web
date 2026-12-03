@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return ["", "/convert", "/judge", "/evidence", "/methodology"].map((path) => ({
+  return ["", "/convert", "/news", "/judge", "/evidence", "/methodology"].map((path) => ({
     url: `${SITE_URL}${path || "/"}`,
     lastModified: now,
     changeFrequency: path === "" ? "hourly" : "weekly",

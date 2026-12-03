@@ -10,6 +10,9 @@ import { getKeyInfo, getFearGreed, getGlobalMetrics, getListings } from "@/lib/c
 import { parseFearGreed, parseGlobalMetrics, parseListings } from "@/lib/market";
 import { MarketOverview } from "@/components/MarketOverview";
 import { fmtNum, fmtPct } from "@/lib/format";
+import { loadNewsFeed } from "@/lib/news-data";
+import { previewPosts, fmtUtc } from "@/lib/news";
+import { NewsCard } from "@/components/NewsCard";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +40,9 @@ export default async function Home() {
   const overviewIdr = parseGlobalMetrics(globIdr.data, "IDR");
   const fearGreed = parseFearGreed(fgRaw.data);
   const topCoins = parseListings(listUsd.data, listIdr.data);
+  const newsFeed = loadNewsFeed();
+  const newsPreview = previewPosts(newsFeed, 6, 2);
+  const nowMs = Date.now();
   return (
     <>
       <section className="hero">
@@ -91,6 +97,19 @@ export default async function Home() {
           <p className="small muted" style={{ marginTop: 12 }}><Link href="/judge">{L("Judging? Start with the 3-minute walkthrough →", "Juri? Mulai dari panduan 3 menit →")}</Link></p>
         </div>
       </section>
+
+      {newsPreview.length > 0 && (
+        <section className="section" id="news">
+          <div className="section-head">
+            <h2>{t(lang, "newsLatest")}</h2>
+            <span className="muted small">{L("Snapshot", "Snapshot")} {fmtUtc(newsFeed.generated_at)} · <Link href="/news">{t(lang, "newsSeeAll")} →</Link></span>
+          </div>
+          <div className="news-grid news-preview">
+            {newsPreview.map((p) => <NewsCard key={p.id} post={p} lang={lang} now={nowMs} compact />)}
+          </div>
+          <p className="small muted news-disclosure">{t(lang, "newsDisclosure")}</p>
+        </section>
+      )}
     </>
   );
 }

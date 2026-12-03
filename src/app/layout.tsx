@@ -50,6 +50,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="wrap top-in">
             <Link href="/" className="brand"><img src="/logo.png" alt="Check The Market" width={36} height={36} /> <span className="brand-full">Check The Market</span><span className="brand-short">CTM</span></Link>
             <nav>
+              <Link href="/news">{t(lang, "news")}</Link>
               <Link href="/convert">{t(lang, "convertTitle")}</Link>
               <Link href="/methodology">{t(lang, "methodology")}</Link>
               <Link href="/evidence">{t(lang, "evidence")}</Link>

@@ -8,6 +8,8 @@
     "build": "next build",
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
+    "news:pack": "node scripts/pack-x-raw.mjs",
+    "news:build": "node scripts/build-news-feed.mjs",
     "test": "vitest run",
     "archive:web": "node scripts/fetch-archive.mjs",
     "archive:pro": "node scripts/refresh-pro-window.mjs",
