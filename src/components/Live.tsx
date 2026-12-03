@@ -76,6 +76,12 @@ function Price({ c, lang, flash }: { c: LiveCoin; lang: Lang; flash?: { dir: Fla
   return <span key={flash ? `${c.price}-${flash.n}` : c.price} className={`px num${flash ? ` flash-${flash.dir}` : ""}`}>{fmtMoney(c.price, "USD", lang)}</span>;
 }
 
+/** "10:36 UTC" from an ISO timestamp. Used for the server-rendered label (and before the client clock starts), so it is never just the bare word "Updated". */
+function utcClock(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "" : `${d.toISOString().slice(11, 16)} UTC`;
+}
+
 /** "Updated 12s ago" label. Says what it is: a shared snapshot refreshed about once a minute, not a tick stream. */
 export function LiveStamp({ lang, className = "" }: { lang: Lang; className?: string }) {
   const { ageSec, error, snap } = useLive();
@@ -84,7 +90,7 @@ export function LiveStamp({ lang, className = "" }: { lang: Lang; className?: st
   return (
     <span className={`live-stamp ${className}`} title={L(`Shared snapshot of CoinMarketCap listings, refreshed about every ${snap.pollSeconds}s while this tab is open. Not tick-by-tick.`, `Snapshot bersama dari listing CoinMarketCap, diperbarui sekitar tiap ${snap.pollSeconds} dtk saat tab ini terbuka. Bukan tick per tick.`)}>
       <i className={`live-dot${error ? " off" : ""}`} />
-      {ageSec == null ? L("Updated", "Diperbarui") : `${L("Updated", "Diperbarui")} ${fmtAgo(ageSec)} ${L("ago", "lalu")}`}
+      {ageSec == null ? `${L("Updated", "Diperbarui")} ${utcClock(snap.fetchedAt)}` : `${L("Updated", "Diperbarui")} ${fmtAgo(ageSec)} ${L("ago", "lalu")}`}
       {snap.via === "key" && <span className="live-slow"> · {L("slower refresh", "refresh lebih lambat")}</span>}
       {error && <span className="live-warn"> · {L("retrying, showing last values", "mencoba lagi, menampilkan nilai terakhir")}</span>}
     </span>

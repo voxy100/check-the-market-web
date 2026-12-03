@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DEMO_VIDEO_URL } from "@/lib/site";
 import { getLang } from "@/lib/lang";
 import { t } from "@/lib/i18n";
 import { SearchBox } from "@/components/SearchBox";
@@ -11,7 +12,7 @@ import { parseMovers } from "@/lib/movers";
 import { MarketMovers } from "@/components/MarketMovers";
 import { parseFearGreed, parseGlobalMetrics } from "@/lib/market";
 import { MarketPulse } from "@/components/MarketPulse";
-import { fmtNum, fmtPct } from "@/lib/format";
+import { fmtDate, fmtNum, fmtPct } from "@/lib/format";
 import { loadNewsFeed } from "@/lib/news-data";
 import { previewPosts, fmtUtc } from "@/lib/news";
 import { NewsCard } from "@/components/NewsCard";
@@ -50,13 +51,13 @@ export default async function Home() {
       <section className="hero">
         <span className="eyebrow">CoinMarketCap API · USD + IDR</span>
         <h1>{t(lang, "tagline")}</h1>
-        <p className="sub">{t(lang, "sub")}</p>
+        <p className="sub">{t(lang, "sub").replace("{n}", fmtNum(map.rows.length, lang, 0))}</p>
         <SearchBox placeholder={t(lang, "searchPh")} big lang={lang} />
         <div className="chips" style={{ justifyContent: "center" }}>
           {["BTC", "ETH", "SOL", "XRP", "DOGE", "PEPE", "HYPE"].map((s) => <Link key={s} className="chip" href={`/coin/${s.toLowerCase()}`}>${s}</Link>)}
         </div>
         <div className="stats">
-          <div className="stat"><b>{fmtNum(map.rows.length, lang, 0)}</b><span>{L("coins searchable (CMC map)", "koin bisa dicari (peta CMC)")}</span></div>
+          <div className="stat"><b>{fmtNum(map.rows.length, lang, 0)}</b><span>{L("coins searchable (CMC map, snapshot ", "koin bisa dicari (peta CMC, snapshot ")}{fmtDate(map.generated_at, lang)})</span></div>
           <div className="stat"><b>{fmtNum(monthsTotal, lang, 0)}</b><span>{L("monthly returns computed, 10 coins", "return bulanan dihitung, 10 koin")}</span></div>
           <div className="stat"><b>{verified}</b><span>{L("events, each with an official source", "event, masing-masing bersumber resmi")}</span></div>
           <div className="stat"><b>{used != null ? fmtNum(used, lang, 0) : "—"}</b><span>{L("CMC credits used this month", "kredit CMC terpakai bulan ini")} · <Link href="/evidence">{t(lang, "seeEvidence")}</Link></span></div>
@@ -96,7 +97,7 @@ export default async function Home() {
             <li>{L("About, links, tags and categories straight from CoinMarketCap", "Deskripsi, tautan, tag, dan kategori langsung dari CoinMarketCap")}</li>
             <li>{L("A receipt on every section: the exact CMC request, status, credits and hash", "Bukti di setiap bagian: request CMC persis, status, kredit, dan hash")}</li>
           </ul>
-          <p className="small muted" style={{ marginTop: 12 }}><Link href="/judge">{L("Judging? Start with the 3-minute walkthrough →", "Juri? Mulai dari panduan 3 menit →")}</Link></p>
+          <p className="small muted" style={{ marginTop: 12 }}><Link href="/judge">{L("Judging? Start with the 3-minute walkthrough →", "Juri? Mulai dari panduan 3 menit →")}</Link> · <a href={DEMO_VIDEO_URL} target="_blank" rel="noopener noreferrer">{L("Demo video ↗", "Video demo ↗")}</a></p>
         </div>
       </section>
 

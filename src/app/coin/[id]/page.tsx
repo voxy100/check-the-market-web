@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import { getLang } from "@/lib/lang";
 import { t } from "@/lib/i18n";
@@ -18,13 +20,18 @@ import { PriceChart } from "@/components/PriceChart";
 import { ReturnsHeatmap } from "@/components/ReturnsHeatmap";
 import { Community } from "@/components/Community";
 import { Converter } from "@/components/Converter";
-import { SearchBox } from "@/components/SearchBox";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-  const row = resolveCoin(loadMap().rows, (await params).id);
-  return { title: row ? `${row[1]} (${row[2]}) price, monthly returns and history — Check The Market` : "Coin not found — Check The Market" };
+  const seg = (await params).id;
+  const row = resolveCoin(loadMap().rows, seg);
+  const lang = await getLang();
+  if (!row) return pageMetadata({ title: "Coin not found — Check The Market", description: "This coin is not in the CoinMarketCap map.", path: `/coin/${encodeURIComponent(decodeURIComponent(seg))}`, noindex: true });
+  const [, name, symbol, slug] = row;
+  return pageMetadata(lang === "id"
+    ? { title: `${name} (${symbol}): harga, return bulanan dan sejarah — Check The Market`, description: `Harga ${name} (${symbol}) dalam USD dan Rupiah, statistik pasar, grafik harga 24 jam / 1 minggu / 1 bulan dan lebih panjang, heatmap return bulanan, serta event jaringan. Setiap angka terhubung ke request CoinMarketCap API.`, path: `/coin/${slug}` }
+    : { title: `${name} (${symbol}) price, monthly returns and history — Check The Market`, description: `${name} (${symbol}) price in USD and Rupiah, market stats, 24H/1W/1M and longer price charts, monthly returns heatmap and network events. Every number links to its CoinMarketCap API request.`, path: `/coin/${slug}` });
 }
 
 export default async function CoinPage({ params }: { params: Promise<{ id: string }> }) {
@@ -32,15 +39,8 @@ export default async function CoinPage({ params }: { params: Promise<{ id: strin
   const L = (en: string, id: string) => (lang === "id" ? id : en);
   const seg = (await params).id;
   const row = resolveCoin(loadMap().rows, seg);
-  if (!row) {
-    return (
-      <div className="section" style={{ padding: "40px 0" }}>
-        <h1>{t(lang, "notFound")}</h1>
-        <p className="muted">{L(`"${decodeURIComponent(seg)}" is not an active coin in the CoinMarketCap map (GET /v1/cryptocurrency/map).`, `"${decodeURIComponent(seg)}" bukan koin aktif di peta CoinMarketCap (GET /v1/cryptocurrency/map).`)}</p>
-        <SearchBox placeholder={t(lang, "searchPh")} lang={lang} />
-      </div>
-    );
-  }
+  // Unknown coin: real HTTP 404 before any CoinMarketCap call (no credits).
+  if (!row) notFound();
   const [id, name, symbol, slug] = row;
   const [usd, idr, info, cats, hist, cLatest, cTop] = await Promise.all([
     getLatest(id, "USD"), getLatest(id, "IDR"), getInfo(id), getCategories(id), getHistory(id), getCommunity(id, "latest"), getCommunity(id, "top"),

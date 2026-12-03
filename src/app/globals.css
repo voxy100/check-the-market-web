@@ -556,7 +556,11 @@ nav a { white-space: nowrap; }
 .tk-stamp { position: absolute; right: 0; top: 0; bottom: 0; padding: 0 14px 0 36px; background: linear-gradient(90deg, transparent, var(--bg2) 30%); }
 [data-theme="dark"] .tk-stamp { background: linear-gradient(90deg, transparent, #000 30%); }
 @keyframes tkscroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (max-width: 760px) { .tk-stamp { display: none; } }
+@media (max-width: 760px) {
+  /* Keep the freshness label on phones: smaller, tighter, and without the long secondary notes. */
+  .tk-stamp { font-size: 11px; padding: 0 8px 0 40px; }
+  .tk-stamp .live-slow, .tk-stamp .live-warn { display: none; }
+}
 @media (prefers-reduced-motion: reduce) { .ticker { overflow-x: auto; } .ticker-track { animation: none; } .tk-set[aria-hidden="true"] { display: none; } .live-dot, .flash-up, .flash-down { animation: none; } }
 
 /* mini coin cards */

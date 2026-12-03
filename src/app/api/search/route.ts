@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { loadMap } from "@/lib/data";
 import { searchRows } from "@/lib/search";
 
-/** Autocomplete over the committed CMC map (GET /v1/cryptocurrency/map, 7,700+ active coins). Zero credits per keystroke. */
+/** Autocomplete over the committed CMC map (GET /v1/cryptocurrency/map, active coins). Zero credits per keystroke. */
 export async function GET(req: Request) {
   const q = new URL(req.url).searchParams.get("q") ?? "";
   const map = loadMap();

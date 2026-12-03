@@ -27,7 +27,8 @@ export function searchRows(rows: MapRow[], qRaw: string, limit = 8): SearchHit[]
 
 /** Resolves a route segment ("1", "bitcoin", "btc") to one map row. */
 export function resolveCoin(rows: MapRow[], seg: string): MapRow | null {
-  const q = decodeURIComponent(seg).toLowerCase();
+  let q: string;
+  try { q = decodeURIComponent(seg).toLowerCase(); } catch { return null; } // malformed %-escape: treat as unknown coin
   if (/^\d+$/.test(q)) return rows.find((r) => r[0] === Number(q)) ?? null;
   return rows.find((r) => r[3] === q) ?? searchRows(rows, q, 1).map((h) => rows.find((r) => r[0] === h.id)!)[0] ?? null;
 }

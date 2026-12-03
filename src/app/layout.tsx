@@ -53,7 +53,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <LiveProvider initial={live?.snap ?? null}>
         <header className="top">
           <div className="wrap top-in">
-            <Link href="/" className="brand"><img src="/logo.png" alt="Check The Market" width={36} height={36} /> <span className="brand-full">Check The Market</span><span className="brand-short">CTM</span></Link>
+            <Link href="/" className="brand"><img src="/logo-96.png" alt="Check The Market" width={36} height={36} /> <span className="brand-full">Check The Market</span><span className="brand-short">CTM</span></Link>
             <nav>
               <Link href="/news">{t(lang, "news")}</Link>
               <Link href="/convert">{t(lang, "convertTitle")}</Link>

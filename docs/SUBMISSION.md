@@ -16,7 +16,7 @@ This web app is the companion web version of the same product as the Check The M
 
 Check The Market (CTM) is the companion web app to the Check The Market Telegram bot. This entry is the web version only: a separate repo and a separate submission.
 
-Search any of the 7,775 active coins on CoinMarketCap and Check The Market builds one page for it:
+Search any of the 7,775 active coins in the CoinMarketCap map (snapshot of 2 Dec 2026) and Check The Market builds one page for it:
 
 - Live price in **USD and Indonesian Rupiah**, market cap, volume, supply, rank and 1h–90d changes.
 - A **price chart** with Bitcoin halvings, SegWit, Taproot and 17 Ethereum forks drawn on it.
@@ -26,19 +26,22 @@ Search any of the 7,775 active coins on CoinMarketCap and Check The Market build
 - A one-click **Share card** (1200×675 PNG for X) with Copy link, Download, and a prefilled X draft the user posts themselves.
 - **DEX data** (price, liquidity, volume, pairs with chain and pool) from the working CMC DEX token/pools endpoints, labelled by source.
 - A **token safety check** from the CMC DEX security endpoint (verdict as returned, raw flags, lookalike warnings from DEX search; native coins are not scanned; no invented verdict).
-- A live **market overview** on the home page: global cap and volume in USD + IDR, BTC/ETH dominance, Fear & Greed, and the top coins, each with a receipt.
+- A **Market Overview** on the home page: Fear & Greed, Altcoin Season, CMC20, BTC dominance, global cap and volume in USD + IDR, and a market cap chart with **24H / 1W / 1M / 90D / 1Y** ranges, each with a receipt. ETF net flow and Volmex come from CoinMarketCap's website data-api and Open Interest is derived from BTC + ETH perpetuals; both are labelled as such.
+- A **live top 10** table and ticker (one shared `listings/latest` snapshot, about every 60 s, keyless first with a credit guard).
+- **Market Movers**: 7 gainers and 7 losers by 24h change, **derived** from `listings/latest` (top 200) because CMC's gainers-losers endpoint is 403 on this key.
+- A **News feed** from a hand-picked X list, shown as a **snapshot** (not live, not CoinMarketCap data) with its timestamp.
 - CoinMarketCap **metadata, links, tags and categories**, and a CMC Community Latest/Popular section that states plainly when the plan refuses it.
-- English and Bahasa Indonesia, light and dark, mobile first.
+- English and Bahasa Indonesia, light (default) and night theme, mobile first.
 
 **Show your work.** Every section has a "See the evidence" drawer: the curl line (key redacted), HTTP status, credit_count, CMC's timestamp, a SHA-256 of the body and the start of the raw response. `/evidence` lists every live request and an endpoint matrix of everything we probed on the hackathon key, refusals included. `/judge` is a no-login walkthrough plus a published check of our own numbers: Pro API vs website closes agree within 0.17%, and our Bitcoin December returns match CoinGlass within 0.1 pp for 2013–2025.
 
-**CoinMarketCap endpoints:** `/v3/cryptocurrency/quotes/latest` (USD and IDR), `/v3/cryptocurrency/quotes/historical`, `/v2/cryptocurrency/info`, `/v1/cryptocurrency/categories`, `/v2/tools/price-conversion`, `/v1/cryptocurrency/map`, `/v1/fiat/map`, `/v1/key/info`, `/v1/content/posts/latest` and `/top` (refused on Startup, handled).
+**CoinMarketCap endpoints:** `/v3/cryptocurrency/quotes/latest` (USD and IDR), `/v3/cryptocurrency/quotes/historical`, `/v2/cryptocurrency/info`, `/v1/cryptocurrency/categories`, `/v2/tools/price-conversion`, `/v1/cryptocurrency/map`, `/v1/fiat/map`, `/v1/key/info`, `/v3/cryptocurrency/listings/latest`, `/v1/global-metrics/quotes/latest`, `/v3/fear-and-greed/latest` and the 15-minute / hourly history for the 24H / 1W / 1M ranges, `/v1/content/posts/latest` and `/top` (refused on Startup, handled).
 
 **What the API enabled:** Rupiah everywhere through `convert=IDR`, fiat-source conversions (`id=2794`), autocomplete over every coin from a 0-credit map, and 12 months of daily prices for 4 credits per coin.
 
 **Where it got in the way** (full list with raw responses in FEEDBACK.md): history capped at 12 months, so multi-year seasonality needed a labelled archive from CMC's website data; `convert=IDR` on historical quotes also converts circulating supply and percent changes; one convert per call; OHLCV, trending, airdrops and all Community endpoints refused (403/1006), and robots.txt closes the community pages too.
 
-**Links:** GitHub https://github.com/voxy100/check-the-market-web · Live https://www.checkthemarket.xyz (fallback https://check-the-market-web.vercel.app) · Judge https://www.checkthemarket.xyz/judge · Evidence https://www.checkthemarket.xyz/evidence · Demo video `<YouTube URL>` · X post `<post URL>`
+**Links:** GitHub https://github.com/voxy100/check-the-market-web · Live https://www.checkthemarket.xyz (fallback https://check-the-market-web.vercel.app) · Judge https://www.checkthemarket.xyz/judge · Evidence https://www.checkthemarket.xyz/evidence · Demo video https://www.youtube.com/watch?v=nKqf1DAZHGM · X post `<post URL>`
 
 **Team:** Voxy (@0xVoxy), Indonesia.
 

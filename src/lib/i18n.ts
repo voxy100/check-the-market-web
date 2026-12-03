@@ -1,7 +1,7 @@
 import type { Lang } from "./format";
 const dict = {
   tagline: { en: "Any coin's price, monthly returns and history. In Rupiah too.", id: "Harga, return bulanan, dan sejarah koin apa pun. Juga dalam Rupiah." },
-  sub: { en: "Search any of 7,700+ coins listed on CoinMarketCap. Every number links to the exact CoinMarketCap API request behind it.", id: "Cari 7.700+ koin yang terdaftar di CoinMarketCap. Setiap angka terhubung ke request API CoinMarketCap yang menghasilkannya." },
+  sub: { en: "Search any of {n} active coins listed on CoinMarketCap. Every number links to the exact CoinMarketCap API request behind it.", id: "Cari {n} koin aktif yang terdaftar di CoinMarketCap. Setiap angka terhubung ke request API CoinMarketCap yang menghasilkannya." },
   searchPh: { en: "Search a coin: name, symbol or CMC ID (e.g. BTC, ethereum, 5426)", id: "Cari koin: nama, simbol, atau ID CMC (mis. BTC, ethereum, 5426)" },
   convertTitle: { en: "Converter", id: "Konverter" },
   convertPh: { en: "e.g. 2 BTC to IDR, 1jt IDR ke ETH, 3 ETH to BTC", id: "mis. 2 BTC ke IDR, 1jt IDR ke ETH, 3 ETH ke BTC" },

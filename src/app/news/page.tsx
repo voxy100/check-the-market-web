@@ -6,9 +6,15 @@ import { loadNewsFeed } from "@/lib/news-data";
 import { loadMap } from "@/lib/data";
 import { filterByAccount, fmtUtc, rankPosts, timeAgo, topTickers } from "@/lib/news";
 import { NewsCard } from "@/components/NewsCard";
+import { pageMetadata } from "@/lib/meta";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "News — Check The Market", description: "Latest and trending posts from a curated list of crypto accounts on X, saved as a snapshot. Every card links to the original post." };
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  return pageMetadata(lang === "id"
+    ? { title: "Berita kripto dari X (snapshot) — Check The Market", description: "Postingan terbaru dan trending dari daftar akun kripto pilihan di X, disimpan sebagai snapshot (bukan live, bukan data CoinMarketCap). Setiap kartu terhubung ke postingan aslinya.", path: "/news" }
+    : { title: "Crypto news from X (snapshot) — Check The Market", description: "Latest and trending posts from a hand-picked list of crypto accounts on X, saved as a snapshot (not live, not CoinMarketCap data). Every card links to the original post.", path: "/news" });
+}
 
 export default async function NewsPage({ searchParams }: { searchParams: Promise<{ a?: string; tab?: string; w?: string; n?: string }> }) {
   const lang = await getLang();

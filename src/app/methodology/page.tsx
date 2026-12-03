@@ -1,4 +1,13 @@
 import { getLang } from "@/lib/lang";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/meta";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  return pageMetadata(lang === "id"
+    ? { title: "Metodologi: cara return bulanan dihitung — Check The Market", description: "Rumus return bulanan, sumber harga penutupan harian (Pro API vs arsip situs CoinMarketCap), cek silang antar sumber, serta jadwal dan event yang dikurasi.", path: "/methodology" }
+    : { title: "Methodology: how monthly returns are computed — Check The Market", description: "Monthly return formula, daily-close sources (Pro API vs the CoinMarketCap website archive), the cross-check between them, and how events and schedules are curated.", path: "/methodology" });
+}
 
 export default async function Methodology() {
   const lang = await getLang();

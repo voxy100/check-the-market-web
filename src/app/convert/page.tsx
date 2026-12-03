@@ -1,6 +1,15 @@
 import { getLang } from "@/lib/lang";
 import { Converter } from "@/components/Converter";
 import { FIATS } from "@/lib/convert";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/meta";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  return pageMetadata(lang === "id"
+    ? { title: "Konverter koin ke Rupiah dan sebaliknya — Check The Market", description: "Ketik seperti biasa: \"2 BTC ke IDR\", \"1jt IDR ke ETH\". Koin ke fiat, fiat ke koin, atau koin ke koin lewat CoinMarketCap API (price-conversion).", path: "/convert" }
+    : { title: "Crypto converter, Rupiah shorthand — Check The Market", description: "Type it naturally: \"2 BTC to IDR\", \"1jt IDR to ETH\". Coin to fiat, fiat to coin, or coin to coin via the CoinMarketCap API price-conversion endpoint.", path: "/convert" });
+}
 
 export default async function ConvertPage() {
   const lang = await getLang();

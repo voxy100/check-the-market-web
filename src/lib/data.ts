@@ -19,6 +19,12 @@ export function loadMap() {
   return readJson<{ generated_at: string; rows: MapRow[] }>("data/map.json") ?? { generated_at: "", rows: [] };
 }
 
+/** Size and date of the committed CMC map (GET /v1/cryptocurrency/map?listing_status=active). Single source for every "N coins" figure on the site. */
+export function mapStats() {
+  const m = loadMap();
+  return { count: m.rows.length, generatedAt: m.generated_at };
+}
+
 export interface Archive { id: number; symbol: string; slug: string; generated_at: string; pro_refreshed_at?: string; points: DailyPoint[]; chunks?: { year: number; url: string; points: number }[]; pro_receipt?: any }
 export function loadArchive(id: number) { return readJson<Archive>(`data/archive/${id}.json`); }
 

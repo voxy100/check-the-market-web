@@ -3,7 +3,7 @@ import type { Lang } from "@/lib/format";
 import { fmtMoney, fmtNum, fmtDate } from "@/lib/format";
 import { fearGreedLabel, type FearGreed } from "@/lib/market";
 import type { Receipt } from "@/lib/cmc";
-import { loadArchive } from "@/lib/data";
+import { loadArchive, mapStats } from "@/lib/data";
 import { getAltSeason, getCmc20, getEtf, getMcapHistory, getOpenInterest, getTop10, getVolmex } from "@/lib/overview";
 import { getMcapRange } from "@/lib/intraday";
 import { altSeasonLabel, compactUsd, dominanceSplit, gaugeAngle, type McapPoint } from "@/lib/overview-map";
@@ -118,7 +118,7 @@ export async function MarketPulse({ lang, usd, idr, fg, receipts }: { lang: Lang
         <div>
           <span className="eyebrow">{L("From zero to on-chain", "Dari nol ke on-chain")}</span>
           <h2 className="pulse-title">{L("Market Overview", "Ringkasan Pasar")}</h2>
-          <p className="muted small pulse-sub">{L("Data: CoinMarketCap API", "Data: CoinMarketCap API")} · {L("USD", "USD")}{usd?.activeCryptos != null ? ` · ${fmtNum(usd.activeCryptos, lang, 0)} ${L("active cryptocurrencies", "kripto aktif")}` : ""}</p>
+          <p className="muted small pulse-sub">{L("Data: CoinMarketCap API", "Data: CoinMarketCap API")} · {L("USD", "USD")}{` · ${fmtNum(mapStats().count, lang, 0)} ${L("active coins in the CMC map", "koin aktif di peta CMC")} (${fmtDate(mapStats().generatedAt, lang)})`}</p>
         </div>
         <LiveStamp lang={lang} />
       </div>

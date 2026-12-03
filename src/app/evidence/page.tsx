@@ -4,8 +4,17 @@ import Link from "next/link";
 import { getLang } from "@/lib/lang";
 import { recentReceipts } from "@/lib/cmc";
 import { getKeyInfo } from "@/lib/coin";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/meta";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  return pageMetadata(lang === "id"
+    ? { title: "Bukti: request CoinMarketCap API dan matriks endpoint — Check The Market", description: "Setiap request CoinMarketCap yang dibuat server ini (key disamarkan) beserta matriks endpoint yang diizinkan atau ditolak oleh key hackathon.", path: "/evidence" }
+    : { title: "Evidence: CoinMarketCap API requests and endpoint matrix — Check The Market", description: "Every CoinMarketCap request this server made (key redacted) plus the endpoint matrix of what the hackathon key allows and refuses.", path: "/evidence" });
+}
 
 export default async function EvidencePage() {
   const lang = await getLang();

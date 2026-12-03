@@ -15,7 +15,7 @@ export function MarketMovers({ lang, movers, receipts }: { lang: Lang; movers: M
     <section className="section" id="movers">
       <div className="section-head">
         <h2>{L("Market Movers Today", "Pergerakan Pasar Hari Ini")}</h2>
-        <span className="muted small">{L("Live from the CoinMarketCap API", "Langsung dari API CoinMarketCap")}</span>
+        <span className="muted small">{L("Derived from CMC listings/latest (top 200), ranked by 24h change", "Turunan dari CMC listings/latest (200 teratas), diurutkan menurut perubahan 24 jam")}</span>
       </div>
       {has ? <MoversTables gainers={view.gainers} losers={view.losers} lang={lang} /> : (
         <div className="empty">{L("CoinMarketCap returned no listings just now, so there are no movers to rank. We do not guess; try again in a few minutes.", "CoinMarketCap tidak mengembalikan daftar koin barusan, jadi belum ada pergerakan untuk diurutkan. Kami tidak menebak; coba lagi beberapa menit lagi.")}</div>

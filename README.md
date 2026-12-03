@@ -4,7 +4,7 @@
 
 **Any coin's price, monthly returns and history. In Rupiah too.**
 
-Search any of the 7,775 active coins on CoinMarketCap and get one page with everything about it: the live price in USD
+Search any of the 7,775 active coins in the committed CoinMarketCap map (snapshot of 2 Dec 2026) and get one page with everything about it: the live price in USD
 and Indonesian Rupiah, market stats, a price chart with halvings and network upgrades marked on it, a monthly
 returns heatmap, a timeline of verified events, an "upcoming" panel that says whether each date is confirmed, a
 converter ("2 BTC to IDR", "1jt IDR ke ETH"), CoinMarketCap's metadata and categories, and CMC Community mentions where
@@ -19,7 +19,8 @@ Entry for **Build with CMC: API Hackathon, Round 2**, track **Data and Visualisa
 | | |
 |---|---|
 | Live app | https://www.checkthemarket.xyz (fallback: [https://check-the-market-web.vercel.app](https://check-the-market-web.vercel.app)) |
-| Judge walkthrough | `/judge`: no login, 7 steps, plus a published check of our own numbers |
+| Demo video | [YouTube, about 3 minutes](https://www.youtube.com/watch?v=nKqf1DAZHGM) |
+| Judge walkthrough | `/judge`: no login, 11 steps, plus a published check of our own numbers |
 | Evidence | `/evidence`: every live CMC request this server made, and the endpoint matrix |
 | API feedback | [FEEDBACK.md](FEEDBACK.md) |
 | Telegram companion | [@checkthemarketbot](https://t.me/checkthemarketbot) ([voxy100/check-the-market](https://github.com/voxy100/check-the-market)) — separate repo and entry |
@@ -41,7 +42,11 @@ one page for **any** listed coin and shows where every number comes from.
 
 ## What it does
 
-1. **Market overview** on the home page: total market cap and 24h volume in USD and IDR, BTC and ETH dominance, CMC Fear & Greed (label shown as returned), and the top 8 coins with both prices. Five API requests, 1 credit each, cached 10 minutes.
+1. **Market Overview** on the home page: Fear & Greed, Altcoin Season, CMC20, BTC dominance, total market cap and 24h volume in USD and IDR, and a market cap chart with **24H / 1W / 1M / 90D / 1Y** ranges (24H, 1W, 1M use CMC 15-minute, hourly and 4-hour history, cached and credit-budgeted; see `docs/CREDITS.md`). Two cards are labelled as not-Pro-API on purpose: ETF net flow and Volmex come from CoinMarketCap's own website data-api, and Open Interest is **derived** by summing BTC and ETH perpetual open interest (not CMC's all-coins total).
+   - **Live top 10** table and a ticker under the header: one shared snapshot of `listings/latest`, refreshed about once a minute while the tab is visible (keyless first, key fallback, credit guard).
+   - **Market Movers**: top 7 gainers and losers by 24h change, **derived by us** from `listings/latest` (top 200); CMC's own gainers-losers endpoint answers 403 on this key (details below).
+   - **News feed** (`/news` and a block on the home page): posts from a hand-picked X list, saved as a **snapshot**. Not live and **not CoinMarketCap data**; the snapshot time is shown (details below).
+   - **Light (default) / night theme** toggle and English / Bahasa Indonesia, both remembered in the browser.
 2. **Search any coin** by name, symbol, `$TICKER` or CMC ID, with autocomplete over the full CMC map (zero credits per keystroke).
 3. **Live price in USD and IDR**, market cap, volume, FDV, dominance, supply, rank, 1h to 90d change. IDR comes from `convert=IDR`, not from multiplying USD.
 4. **Token safety check** for tokens with a contract address from `/v2/cryptocurrency/info`: CMC DEX security verdict (as returned), raw flags, taxes, and lookalike warnings from DEX search. Native coins (BTC, ETH, …) say "Native coin, no contract to scan." No invented verdict when the API returns nothing. NFA / DYOR on the section.
@@ -71,14 +76,15 @@ All requests go server-side with the key in the `X-CMC_PRO_API_KEY` header. Resu
 | `GET /v1/key/info` | Credits used, shown on the home page and `/evidence` | 0 | 2 min |
 | `GET /v3/fear-and-greed/latest` | Home market overview: Fear & Greed | 1 | 10 min |
 | `GET /v1/global-metrics/quotes/latest?convert=USD` and `?convert=IDR` | Home: total cap, volume, dominance | 1 + 1 | 10 min |
-| `GET /v3/cryptocurrency/listings/latest?limit=8` (USD and IDR) | Home: top coins table | 1 + 1 | 10 min |
+| `GET /v3/cryptocurrency/listings/latest?limit=10` | Live top 10 table, ticker and mini cards (keyless first) | 0 keyless, 1 on key fallback | 45 s - 10 min |
+| `GET /v3/cryptocurrency/listings/latest?limit=200` (USD and IDR) | Market Movers (derived ranking) | 1 + 1 | 10 min |
 | `GET /v1/fiat/map` | IDR fiat id (2794) for fiat-source conversions | 1 | build time |
 | `GET /v1/dex/security/detail` | Token safety verdict and flags (contract tokens) | 1 | 1 h |
 | `GET /v1/dex/search` | Lookalike tokens for the same symbol | 1 | 10 min |
 | `GET /v1/dex/token` | DEX price, liquidity, 24h volume | 1 | 5 min |
 | `GET /v1/dex/token/pools` | DEX pairs, pool, chain, liquidity, volume | 1 | 5 min |
 
-An uncached home page costs **5 credits** (Fear & Greed, two global-metric calls, two listings calls). An uncached coin page costs about **8 credits** (native coins) or **12 credits** (tokens: + security, DEX search, DEX token and pools); a cached load of either costs 0. Probed and refused on this plan (raw responses in
+An uncached home page costs about **5 credits** on the key if keyless requests are refused (Fear & Greed, two global-metric calls, two listings calls), plus Market Movers and the key-only overview data; `docs/CREDITS.md` has the full budget. An uncached coin page costs about **8 credits** (native coins) or **12 credits** (tokens: + security, DEX search, DEX token and pools); a cached load of either costs 0. Probed and refused on this plan (raw responses in
 [`docs/evidence/endpoint-matrix.md`](docs/evidence/endpoint-matrix.md)): OHLCV v1/v2, trending (3 endpoints), airdrops,
 all Content/Community endpoints, and any history older than 12 months.
 
