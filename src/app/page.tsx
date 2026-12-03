@@ -5,16 +5,16 @@ import { t } from "@/lib/i18n";
 import { SearchBox } from "@/components/SearchBox";
 import { Converter } from "@/components/Converter";
 import { Sparkline } from "@/components/Sparkline";
-import { CURATED_IDS, loadArchive, loadEvents, loadMap } from "@/lib/data";
+import { CURATED_IDS, loadArchive, loadMap } from "@/lib/data";
 import { computeMonthlyReturns } from "@/lib/returns";
-import { getKeyInfo, getFearGreed, getGlobalMetrics, getMoversListings } from "@/lib/coin";
+import { getFearGreed, getGlobalMetrics, getMoversListings } from "@/lib/coin";
 import { parseMovers } from "@/lib/movers";
 import { MarketMovers } from "@/components/MarketMovers";
 import { parseFearGreed, parseGlobalMetrics } from "@/lib/market";
 import { MarketPulse } from "@/components/MarketPulse";
 import { fmtDate, fmtNum, fmtPct } from "@/lib/format";
 import { loadNewsFeed } from "@/lib/news-data";
-import { previewPosts, fmtUtc } from "@/lib/news";
+import { previewPosts, fmtUtc, scannedAccountCount } from "@/lib/news";
 import { NewsCard } from "@/components/NewsCard";
 
 export const dynamic = "force-dynamic";
@@ -31,13 +31,11 @@ export default async function Home() {
     const yearAgo = last[0]?.[1], now = last[last.length - 1]?.[1];
     return { id, symbol: a.symbol, months, chg: yearAgo && now ? (now / yearAgo - 1) * 100 : null, spark: last.filter((_, i) => i % 5 === 0).map((p) => p[1]), since: a.points[0]?.[0]?.slice(0, 4) };
   }).filter(Boolean) as { id: number; symbol: string; months: number; chg: number | null; spark: number[]; since: string }[];
-  const verified = CURATED_IDS.reduce((n, id) => n + (loadEvents(id)?.events.length ?? 0), 0);
   const monthsTotal = tiles.reduce((n, x) => n + x.months, 0);
-  const [key, fgRaw, globUsd, globIdr, movUsd, movIdr] = await Promise.all([
-    getKeyInfo(), getFearGreed(), getGlobalMetrics("USD"), getGlobalMetrics("IDR"),
+  const [fgRaw, globUsd, globIdr, movUsd, movIdr] = await Promise.all([
+    getFearGreed(), getGlobalMetrics("USD"), getGlobalMetrics("IDR"),
     getMoversListings("USD"), getMoversListings("IDR"),
   ]);
-  const used = key.data?.usage?.current_month?.credits_used;
   const L = (en: string, id: string) => (lang === "id" ? id : en);
   const overviewUsd = parseGlobalMetrics(globUsd.data, "USD");
   const overviewIdr = parseGlobalMetrics(globIdr.data, "IDR");
@@ -61,8 +59,8 @@ export default async function Home() {
         <div className="stats">
           <div className="stat"><b>{fmtNum(map.rows.length, lang, 0)}</b><span>{L("coins searchable (CMC map, snapshot ", "koin bisa dicari (peta CMC, snapshot ")}{fmtDate(map.generated_at, lang)})</span></div>
           <div className="stat"><b>{fmtNum(monthsTotal, lang, 0)}</b><span>{L("monthly returns computed, 10 coins", "return bulanan dihitung, 10 koin")}</span></div>
-          <div className="stat"><b>{verified}</b><span>{L("events, each with an official source", "event, masing-masing bersumber resmi")}</span></div>
-          <div className="stat"><b>{used != null ? fmtNum(used, lang, 0) : "—"}</b><span>{L("CMC credits used this month", "kredit CMC terpakai bulan ini")} · <Link href="/evidence">{t(lang, "seeEvidence")}</Link></span></div>
+          <div className="stat"><b>{fmtNum(scannedAccountCount(newsFeed), lang, 0)}</b><span>{L("X accounts scanned for the News feed (snapshot)", "akun X dipindai untuk News feed (snapshot)")} · <Link href="/news">{t(lang, "news")}</Link></span></div>
+          <div className="stat"><b>{overviewUsd?.activeExchanges != null ? fmtNum(overviewUsd.activeExchanges, lang, 0) : "—"}</b><span>{L("active exchanges (CMC global metrics)", "exchange aktif (metrik global CMC)")} · <Link href="/evidence">{t(lang, "seeEvidence")}</Link></span></div>
         </div>
       </section>
 

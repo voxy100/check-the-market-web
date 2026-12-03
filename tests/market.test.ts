@@ -32,6 +32,26 @@ describe("parseGlobalMetrics", () => {
     expect(g?.btcDominance).toBeGreaterThan(10);
     expect(g?.ethDominance).toBeGreaterThan(1);
     expect(g?.activeCryptos).toBeGreaterThan(1000);
+    expect(g?.activeExchanges).toBe(989);
+  });
+  it("reads active_exchanges from the same payload in IDR (currency-independent)", () => {
+    const usd = parseGlobalMetrics(fixture("v1-global-metrics-quotes-latest__convert=USD"), "USD");
+    const idr = parseGlobalMetrics(fixture("v1-global-metrics-quotes-latest__convert=IDR"), "IDR");
+    expect(idr?.activeExchanges).toBe(usd?.activeExchanges);
+    expect(idr?.activeExchanges).toBe(989);
+  });
+  it("does not invent activeExchanges or a DEX-pair total", () => {
+    const g = parseGlobalMetrics({ btc_dominance: 50, quote: { USD: { total_market_cap: 1, total_volume_24h: 1 } } }, "USD");
+    expect(g?.activeExchanges).toBeNull();
+    expect(g).not.toHaveProperty("dexPairs");
+    // The live global-metrics fixture has DEX *currencies* and all-market *pairs*,
+    // but no field that is a DEX-pair count, so the parser must not invent one.
+    const raw = fixture("v1-global-metrics-quotes-latest__convert=USD");
+    expect(raw.active_exchanges).toBe(989);
+    expect(raw).not.toHaveProperty("dex_pairs");
+    expect(raw).not.toHaveProperty("active_dex_pairs");
+    expect(typeof raw.total_crypto_dex_currencies).toBe("number");
+    expect(typeof raw.active_market_pairs).toBe("number");
   });
   it("reads IDR fixture market cap", () => {
     const g = parseGlobalMetrics(fixture("v1-global-metrics-quotes-latest__convert=IDR"), "IDR");

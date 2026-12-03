@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { compactNum, EMPTY_FEED, engagementScore, extractTickers, filterByAccount, fmtUtc, isSafePostUrl, parseFeed, previewPosts, rankPosts, timeAgo, topTickers, truncateText } from "@/lib/news";
+import { compactNum, EMPTY_FEED, engagementScore, extractTickers, filterByAccount, fmtUtc, isSafePostUrl, parseFeed, previewPosts, rankPosts, scannedAccountCount, timeAgo, topTickers, truncateText } from "@/lib/news";
 
 const mk = (id: string, handle: string, at: string, extra: any = {}) => ({ id, author: { id: "1", handle, name: handle, avatar: null }, text: "t " + id, lang: null, created_at: at, metrics: { likes: 1, reposts: 0, replies: 0, quotes: 0, views: 0 }, media: null, link_title: null, url: `https://x.com/${handle}/status/${id}`, ...extra });
 const feed = parseFeed({
@@ -74,6 +74,20 @@ describe("formatting", () => {
   });
 });
 
+describe("scannedAccountCount", () => {
+  it("is the accounts list length, including accounts with 0 posts", () => {
+    expect(scannedAccountCount(feed)).toBe(2);
+    expect(scannedAccountCount(EMPTY_FEED)).toBe(0);
+    const zero = parseFeed({
+      generated_at: "2026-12-03T06:00:00Z", window_hours: 48, source: "s",
+      accounts: [{ id: "1", handle: "a", name: "A", avatar: null, count: 0 }, { id: "9", handle: "quiet", name: "Q", avatar: null, count: 0 }],
+      posts: [],
+    });
+    expect(scannedAccountCount(zero)).toBe(2);
+    expect(zero.accounts.every((a) => a.count === 0)).toBe(true);
+  });
+});
+
 describe("committed snapshot data/news-feed.json", () => {
   const raw = JSON.parse(readFileSync("data/news-feed.json", "utf8"));
   const parsed = parseFeed(raw);
@@ -86,6 +100,14 @@ describe("committed snapshot data/news-feed.json", () => {
     expect(new Set(ids).size).toBe(ids.length);
     for (let i = 1; i < parsed.posts.length; i++) expect(parsed.posts[i - 1].created_at >= parsed.posts[i].created_at).toBe(true);
     for (const p of parsed.posts) expect(p.text).not.toMatch(/https:\/\/t\.co\//);
+  });
+  it("scanned account count comes from the snapshot accounts list, not a hard-coded number", () => {
+    expect(scannedAccountCount(parsed)).toBe(parsed.accounts.length);
+    expect(scannedAccountCount(parsed)).toBe(raw.accounts.length);
+    expect(scannedAccountCount(parsed)).toBeGreaterThan(0);
+    const withPosts = parsed.accounts.filter((a) => a.count > 0).length;
+    expect(withPosts).toBeGreaterThan(0);
+    expect(withPosts).toBeLessThanOrEqual(scannedAccountCount(parsed));
   });
 });
 

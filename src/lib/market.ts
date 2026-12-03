@@ -23,6 +23,8 @@ export function parseGlobalMetrics(data: any, convert: "USD" | "IDR"): (GlobalMe
   btcDominanceChange24h: number | null;
   ethDominanceChange24h: number | null;
   activeCryptos: number | null;
+  /** CMC `active_exchanges`. There is no DEX-pair total on this payload (see tests). */
+  activeExchanges: number | null;
 }) | null {
   if (!data || typeof data !== "object") return null;
   const q = pickQuote(data, convert);
@@ -44,6 +46,7 @@ export function parseGlobalMetrics(data: any, convert: "USD" | "IDR"): (GlobalMe
     btcDominanceChange24h: num(data.btc_dominance_24h_percentage_change),
     ethDominanceChange24h: num(data.eth_dominance_24h_percentage_change),
     activeCryptos: num(data.active_cryptocurrencies),
+    activeExchanges: num(data.active_exchanges),
   };
 }
 

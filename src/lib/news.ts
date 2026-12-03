@@ -69,6 +69,11 @@ export function parseFeed(input: unknown): NewsFeed {
   };
 }
 
+/** Accounts in the News feed snapshot that were scanned (including those with 0 posts in the window). */
+export function scannedAccountCount(feed: NewsFeed): number {
+  return feed.accounts.length;
+}
+
 /** ?a=handle filter. Unknown handles show everything. */
 export function filterByAccount(feed: NewsFeed, handle: string | null | undefined): NewsPost[] {
   if (!handle) return feed.posts;
