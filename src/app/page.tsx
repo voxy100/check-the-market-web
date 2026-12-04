@@ -65,6 +65,7 @@ export default async function Home() {
       </section>
 
       <MarketPulse lang={lang} usd={overviewUsd} idr={overviewIdr} fg={fearGreed} receipts={{ fg: [fgRaw.receipt], global: [globUsd.receipt, globIdr.receipt] }}
+        moverRows={movers} moverReceipts={[movUsd.receipt, movIdr.receipt]}
         movers={<MarketMovers lang={lang} movers={movers} receipts={[movUsd.receipt, movIdr.receipt]} />} />
 
       {newsPreview.length > 0 ? (

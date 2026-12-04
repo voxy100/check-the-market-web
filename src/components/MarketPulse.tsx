@@ -10,8 +10,10 @@ import { altSeasonLabel, compactUsd, dominanceSplit, gaugeAngle, type McapPoint 
 import { Evidence } from "./Evidence";
 import { LiveMiniCards, LiveStamp, LiveTop10, Sparkline2 } from "./Live";
 import { McapChart } from "./McapChart";
+import { MarketBrief } from "./MarketBrief";
+import { rankMovers, type Mover } from "@/lib/movers";
 
-type Glob = { marketCap: number | null; volume24h: number | null; marketCapChange24h: number | null; btcDominance: number | null; ethDominance: number | null; btcDominanceChange24h: number | null; ethDominanceChange24h: number | null; activeCryptos: number | null; lastUpdated: string | null } | null;
+type Glob = { marketCap: number | null; volume24h: number | null; marketCapChange24h: number | null; volumeChange24h?: number | null; btcDominance: number | null; ethDominance: number | null; btcDominanceChange24h: number | null; ethDominanceChange24h: number | null; activeCryptos: number | null; lastUpdated: string | null } | null;
 
 function Unavailable({ lang, reason, what }: { lang: Lang; reason: "plan" | "error"; what: string }) {
   return (
@@ -108,7 +110,7 @@ function Kpi({ label, value, sub, href, tone }: { label: string; value: React.Re
  * Home dashboard body. Renders a fragment of grid panels (span-* classes) that sit in the page's `.dash` grid.
  * `movers` is slotted in beside the live top-10 so the dashboard rows line up; all data and receipts are unchanged.
  */
-export async function MarketPulse({ lang, usd, idr, fg, receipts, movers }: { lang: Lang; usd: Glob; idr: Glob; fg: FearGreed | null; receipts: { fg: Receipt[]; global: Receipt[] }; movers?: React.ReactNode }) {
+export async function MarketPulse({ lang, usd, idr, fg, receipts, movers, moverRows, moverReceipts }: { lang: Lang; usd: Glob; idr: Glob; fg: FearGreed | null; receipts: { fg: Receipt[]; global: Receipt[] }; movers?: React.ReactNode; moverRows?: Mover[]; moverReceipts?: Receipt[] }) {
   const L = (en: string, id: string) => (lang === "id" ? id : en);
   const [alt, c20, mcap, oi, etf, vol, live, m1] = await Promise.all([getAltSeason(), getCmc20(), getMcapHistory(), getOpenInterest(), getEtf(), getVolmex(), getTop10().catch(() => null), getMcapRange("1m").catch(() => null)]);
 
@@ -127,8 +129,22 @@ export async function MarketPulse({ lang, usd, idr, fg, receipts, movers }: { la
   const altLbl = alt.data ? altSeasonLabel(alt.data.now.index) : null;
   const a = alt.data?.now;
 
+  const topGainer = rankMovers(moverRows ?? [], "24h", "gainers", { limit: 1 })[0];
+  const topLoser = rankMovers(moverRows ?? [], "24h", "losers", { limit: 1 })[0];
+  const briefInput = {
+    marketCap: usd?.marketCap, marketCapChange24h: usd?.marketCapChange24h, volume24h: usd?.volume24h, volumeChange24h: usd?.volumeChange24h,
+    btcDominance: usd?.btcDominance, btcDominanceChange24h: usd?.btcDominanceChange24h, ethDominance: usd?.ethDominance,
+    fearGreed: fg ? { value: fg.value, classification: fg.classification } : null,
+    altSeasonIndex: a?.index, cmc20Change24h: c20.data?.now.chg24h,
+    topGainer: topGainer?.change24h != null ? { symbol: topGainer.symbol, change24h: topGainer.change24h } : null,
+    topLoser: topLoser?.change24h != null ? { symbol: topLoser.symbol, change24h: topLoser.change24h } : null,
+  };
+
   return (
     <>
+      <MarketBrief lang={lang} input={briefInput} updatedIso={usd?.lastUpdated ?? fg?.updated ?? null}
+        receipts={[...receipts.global.slice(0, 1), ...receipts.fg, ...alt.receipts.slice(0, 1), ...c20.receipts.slice(0, 1), ...(moverRows?.length ? (moverReceipts ?? []).slice(0, 1) : [])]} />
+
       <div className="span-12 dash-head" id="overview">
         <div>
           <span className="eyebrow">{L("From zero to on-chain", "Dari nol ke on-chain")}</span>
