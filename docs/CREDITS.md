@@ -54,3 +54,13 @@ How spending is bounded:
 5. Only coin ids from the CMC map are accepted by the route.
 
 Worst case (constant traffic, every cache expiring on time, one coin): market cap 24H 96 x 1 + 1W 24 x 2 + 1M 6 x 2 = 156/day; each extra coin someone opens adds up to 96 + 48 + 12 = 156/day while it is being viewed. The 250/day budget caps the total at about 7,500/month; in practice only coins and ranges people actually open are fetched.
+
+## Today's Crypto Heatmap (`/heatmap`)
+
+**Extra credits: none.** The page calls `getMoversListings("USD")` and `getMoversListings("IDR")`, the exact same two requests as Market Movers on the home page (`/v3/cryptocurrency/listings/latest`, `limit=200`, one `convert` per request), through the same `cmcGet` path: same URL, so same in-memory cache entry (10 minutes `TTL.global`, 1 hour fallback TTL when keyless is blocked) and the same in-flight de-duplication. Keyless first (0 credits); only the keyed fallback costs 1 credit per request, and it is cached for the same window as the home page.
+
+- Opening `/heatmap`, then `/`, inside one cache window is **one** upstream pair, not two.
+- The 50 / 100 / 200 switch, the 1h / 24h / 7d switch and the stablecoin toggle run in the browser on the data already in the page. They never call CoinMarketCap.
+- The worst-case budget above (movers, top-200 USD + IDR, 48 credits/day) is unchanged by this page.
+- Fields used: `market_cap` (tile size), `percent_change_1h`, `percent_change_24h`, `percent_change_7d` (colour), `price` in USD and IDR (tooltip), `tags` (stablecoin detection, shared with Movers).
+- Derived on the page and labelled as derived: the market-cap-weighted average change and the up/down counts of the coins shown. They are not a CoinMarketCap index.

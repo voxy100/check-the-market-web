@@ -44,6 +44,7 @@ one page for **any** listed coin and shows where every number comes from.
 
 1. **Market Overview** on the home page: Fear & Greed, Altcoin Season, CMC20, BTC dominance, total market cap and 24h volume in USD and IDR, and a market cap chart with **24H / 1W / 1M / 90D / 1Y** ranges (24H, 1W, 1M use CMC 15-minute, hourly and 4-hour history, cached and credit-budgeted; see `docs/CREDITS.md`). Two cards are labelled as not-Pro-API on purpose: ETF net flow and Volmex come from CoinMarketCap's own website data-api, and Open Interest is **derived** by summing BTC and ETH perpetual open interest (not CMC's all-coins total).
    - **Live top 10** table and a ticker under the header: one shared snapshot of `listings/latest`, refreshed about once a minute while the tab is visible (keyless first, key fallback, credit guard).
+   - **Today's Crypto Heatmap** (`/heatmap`): treemap of the top 50 / 100 / 200 coins, tile size = market cap, colour = 1h / 24h / 7d change, from the same cached `listings/latest` call as Market Movers (layout: `src/lib/treemap.ts`, squarified).
    - **Market Movers**: top 7 gainers and losers by 24h change, **derived by us** from `listings/latest` (top 200); CMC's own gainers-losers endpoint answers 403 on this key (details below).
    - **News feed** (`/news` and a block on the home page): posts from a hand-picked X list, saved as a **snapshot**. Not live and **not CoinMarketCap data**; the snapshot time is shown (details below).
    - **Crypto Terminal design**: dashboard grid with glass panels, monospace numbers and a live status bar. **Night (dark terminal, default) / day theme** toggle and English / Bahasa Indonesia, both remembered in the browser.
@@ -77,7 +78,7 @@ All requests go server-side with the key in the `X-CMC_PRO_API_KEY` header. Resu
 | `GET /v3/fear-and-greed/latest` | Home market overview: Fear & Greed | 1 | 10 min |
 | `GET /v1/global-metrics/quotes/latest?convert=USD` and `?convert=IDR` | Home: total cap, volume, dominance | 1 + 1 | 10 min |
 | `GET /v3/cryptocurrency/listings/latest?limit=10` | Live top 10 table, ticker and mini cards (keyless first) | 0 keyless, 1 on key fallback | 45 s - 10 min |
-| `GET /v3/cryptocurrency/listings/latest?limit=200` (USD and IDR) | Market Movers (derived ranking) | 1 + 1 | 10 min |
+| `GET /v3/cryptocurrency/listings/latest?limit=200` (USD and IDR) | Market Movers (derived ranking) and Today's Crypto Heatmap (`/heatmap`, same cached call, no extra credits) | 1 + 1 | 10 min |
 | `GET /v1/fiat/map` | IDR fiat id (2794) for fiat-source conversions | 1 | build time |
 | `GET /v1/dex/security/detail` | Token safety verdict and flags (contract tokens) | 1 | 1 h |
 | `GET /v1/dex/search` | Lookalike tokens for the same symbol | 1 | 10 min |

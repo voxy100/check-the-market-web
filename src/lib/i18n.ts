@@ -43,6 +43,7 @@ const dict = {
   upMonths: { en: "Up months", id: "Bulan naik" },
   year: { en: "Year", id: "Tahun" },
   news: { en: "News", id: "Berita" },
+  heatmap: { en: "Heatmap", id: "Heatmap" },
   newsTitle: { en: "Crypto news from X", id: "Berita kripto dari X" },
   newsSub: { en: "Posts from a hand-picked list of accounts, saved as a snapshot. Every card links to the original post on X.", id: "Postingan dari daftar akun pilihan, disimpan sebagai snapshot. Setiap kartu terhubung ke postingan aslinya di X." },
   newsAll: { en: "All", id: "Semua" },

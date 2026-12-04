@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
+import "./heatmap.css";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { getLang } from "@/lib/lang";
 import { Toggles } from "@/components/Toggles";
@@ -62,6 +63,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Link href="/" className="brand"><img src="/logo-96.png" alt="Check The Market" width={32} height={32} /> <span className="brand-full">Check The Market</span><span className="brand-short">CTM</span></Link>
             <div className="top-search"><SearchBox compact placeholder={lang === "id" ? "Cari koin: BTC, ethereum, 5426" : "Search coin: BTC, ethereum, 5426"} lang={lang} /></div>
             <nav>
+              <Link href="/heatmap">{t(lang, "heatmap")}</Link>
               <Link href="/news">{t(lang, "news")}</Link>
               <Link href="/methodology">{t(lang, "methodology")}</Link>
               <Link href="/evidence">{t(lang, "evidence")}</Link>
