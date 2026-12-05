@@ -8,7 +8,11 @@ import {
 describe("share card layout", () => {
   it("gives the chart a large right-column box, much bigger than the old ~380×190", () => {
     const l = shareCardLayout();
-    expect(l.chartW).toBeGreaterThanOrEqual(500);
+    // Widened from 564px by 100px; tiles stay in the same right column under the chart.
+    expect(l.chartW).toBe(664);
+    expect(l.chartW).toBe(l.contentW - SHARE_CARD.leftW - SHARE_CARD.colGap);
+    expect(SHARE_CARD.leftW + SHARE_CARD.colGap + l.chartW).toBe(l.contentW);
+    expect(l.chartX).toBe(SHARE_CARD.padX + SHARE_CARD.leftW + SHARE_CARD.colGap);
     expect(l.chartH).toBeGreaterThanOrEqual(360);
     expect(l.chartH / l.mainH).toBeGreaterThan(0.7);
     expect(l.chartX + l.chartW).toBeLessThanOrEqual(SHARE_CARD.width - SHARE_CARD.padX);

@@ -5,15 +5,15 @@ import { textToSvgPath, textWidth } from "./share-chart-font";
 export const SHARE_CARD = {
   width: 1200,
   height: 675,
-  padX: 44,
+  padX: 36,
   padTop: 28,
   padBottom: 24,
   headerH: 52,
   headerGap: 22,
   footerH: 20,
   footerGap: 14,
-  leftW: 520,
-  colGap: 28,
+  leftW: 448,
+  colGap: 16,
   tilesH: 96,
   tilesGap: 14,
   chartBoxPad: 16,
@@ -29,6 +29,8 @@ export const SHARE_CARD = {
   down: "#ea3943",
   muted: "#8f9bb3",
   text: "#e9edf5",
+  /** Chart and tile glass when a scenery background is behind the card. */
+  glass: "rgba(10, 14, 22, 0.82)",
 } as const;
 
 export function shareCardLayout() {
@@ -249,7 +251,7 @@ export function shareChartSvg(model: ShareChartModel): string {
     return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <title>${escapeXml(readable)}</title>
-  <rect width="${width}" height="${height}" rx="20" ry="20" fill="${SHARE_CARD.box}"/>
+  <rect width="${width}" height="${height}" rx="20" ry="20" fill="${SHARE_CARD.glass}"/>
   ${titlePath}
   ${titleRange}
   ${bodyInner}

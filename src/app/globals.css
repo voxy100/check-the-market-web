@@ -314,10 +314,13 @@ nav a { color: var(--muted); } nav a:hover { color: var(--text); text-decoration
 .dex-table code { font-size: 11.5px; }
 
 /* share card */
-.share-wrap { margin-top: 10px; position: relative; text-align: right; }
+.share-wrap { margin-top: 10px; position: relative; text-align: right; z-index: 30; }
+/* coin-head.glass creates a stacking context; raise it while the panel is open so the preview sits above the subnav and dash. */
+.coin-head:has(.share-panel) { position: relative; z-index: 30; }
 .share-btn { white-space: nowrap; }
 .share-panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 25; margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; box-shadow: var(--shadow); width: min(640px, 92vw); text-align: left; }
 .share-preview { width: 100%; height: auto; border-radius: 12px; display: block; background: #0b0e14; }
+.share-preview-pending { aspect-ratio: 1200 / 675; }
 .coin-head .share-preview { border-radius: 12px; } /* override .coin-head img { border-radius: 50% } */
 .share-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
 @media (max-width: 900px) {

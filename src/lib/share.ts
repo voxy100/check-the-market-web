@@ -20,9 +20,10 @@ export function coinPageUrl(slugOrId: string | number): string {
   return `${SITE_URL}/coin/${slugOrId}`;
 }
 
-export function shareCardPath(id: string | number, lang: Lang, download = false): string {
+export function shareCardPath(id: string | number, lang: Lang, download = false, bg?: number): string {
   const q = new URLSearchParams({ lang });
   if (download) q.set("download", "1");
+  if (bg != null) q.set("bg", String(bg));
   return `/api/card/${id}?${q.toString()}`;
 }
 
