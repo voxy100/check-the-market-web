@@ -1,8 +1,6 @@
 import Link from "next/link";
-import type { Receipt } from "@/lib/cmc";
 import type { Lang } from "@/lib/format";
 import { fmtMoney, fmtNum, fmtPct, fmtDate } from "@/lib/format";
-import { Evidence } from "@/components/Evidence";
 import { fearGreedLabel, type FearGreed, type GlobalMetrics, type TopCoin } from "@/lib/market";
 
 export function MarketOverview({
@@ -11,14 +9,12 @@ export function MarketOverview({
   idr,
   fg,
   coins,
-  receipts,
 }: {
   lang: Lang;
   usd: (GlobalMetrics & { btcDominance: number | null; ethDominance: number | null; btcDominanceChange24h: number | null; ethDominanceChange24h: number | null; activeCryptos: number | null }) | null;
   idr: GlobalMetrics | null;
   fg: FearGreed | null;
   coins: TopCoin[];
-  receipts: Receipt[];
 }) {
   const L = (en: string, id: string) => (lang === "id" ? id : en);
   const chg = (v: number | null) => <b className={v != null && v >= 0 ? "up" : "down"}>{fmtPct(v, lang, 2)}</b>;
@@ -70,7 +66,6 @@ export function MarketOverview({
                   <div className="fg-fill" style={{ width: `${Math.min(100, Math.max(0, fg.value))}%` }} />
                   <span className="fg-thumb" style={{ left: `${Math.min(100, Math.max(0, fg.value))}%` }} />
                 </div>
-                <p className="small muted">{L("CMC classification, shown as returned", "Klasifikasi CMC, ditampilkan apa adanya")}{fg.updated ? ` · ${fmtDate(fg.updated, lang, true)}` : ""}</p>
               </>
             ) : <div className="empty">{L("CoinMarketCap returned no Fear & Greed reading.", "CoinMarketCap tidak mengembalikan angka Fear & Greed.")}</div>}
           </div>
@@ -108,11 +103,6 @@ export function MarketOverview({
           </div>
         </div>
       )}
-      <Evidence
-        lang={lang}
-        receipts={receipts}
-        note={L("Five requests: Fear & Greed, global metrics in USD, global metrics in IDR, and top listings in USD and in IDR (Startup allows one convert per request). Each costs 1 credit and is cached for 10 minutes. We do not invent a number when a call fails.", "Lima request: Fear & Greed, metrik global USD, metrik global IDR, dan listing teratas USD serta IDR (Startup hanya satu convert per request). Tiap request 1 kredit, di-cache 10 menit. Kami tidak mengarang angka jika request gagal.")}
-      />
     </section>
   );
 }

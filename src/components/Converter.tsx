@@ -63,13 +63,6 @@ export function Converter({ lang, initial = "2 BTC to IDR", compact = false, bar
           <div className="conv-big">{fmt(r.result, r.to!.symbol)}</div>
           <div className="muted small">1 {r.from!.symbol} = {fmt(r.result / r.amount!, r.to!.symbol)} · 1 {r.to!.symbol} = {fmt(r.amount! / r.result, r.from!.symbol)}</div>
           <div className="muted small">CoinMarketCap, {lang === "id" ? "diperbarui" : "updated"} {r.lastUpdated ? new Date(r.lastUpdated).toISOString().replace("T", " ").slice(0, 16) + " UTC" : "—"}</div>
-          {r.receipt && (
-            <details className="evidence inline">
-              <summary><span className="ev-dot" /> {lang === "id" ? "Lihat buktinya" : "See the evidence"}</summary>
-              <pre className="curl">{r.receipt.curl}</pre>
-              <div className="muted small">HTTP {r.receipt.httpStatus} · credit_count {r.receipt.creditCount ?? "—"} · sha256 {String(r.receipt.sha256).slice(0, 16)}… {r.receipt.cached ? (lang === "id" ? "· dari cache" : "· cached") : ""}{r.receipt.fixture ? " · fixture" : ""}</div>
-            </details>
-          )}
         </div>
       )}
       {r && !r.ok && <div className="conv-error" role="alert">{r.error}</div>}

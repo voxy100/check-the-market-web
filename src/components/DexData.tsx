@@ -1,17 +1,14 @@
-import type { Receipt } from "@/lib/cmc";
 import type { Lang } from "@/lib/format";
 import { fmtMoney, fmtNum, fmtPct } from "@/lib/format";
-import { Evidence } from "@/components/Evidence";
 import type { DexPair, DexTokenSummary } from "@/lib/dexdata";
 
 export function DexData({
-  lang, native, token, pairs, receipts,
+  lang, native, token, pairs,
 }: {
   lang: Lang;
   native: boolean;
   token: DexTokenSummary | null;
   pairs: DexPair[];
-  receipts: Receipt[];
 }) {
   const L = (en: string, id: string) => (lang === "id" ? id : en);
   return (
@@ -62,11 +59,6 @@ export function DexData({
           {pairs.length > 10 && <p className="small muted">{L(`Showing 10 of ${pairs.length} pools returned.`, `Menampilkan 10 dari ${pairs.length} pool yang dikembalikan.`)}</p>}
         </>
       )}
-      <Evidence
-        lang={lang}
-        receipts={receipts}
-        note={L("GET /v1/dex/token?platform=&address= and GET /v1/dex/token/pools?platform=&address= (1 credit each on Startup). Price, liquidity and volume are labelled as CoinMarketCap DEX API. We do not invent pairs when the response is empty.", "GET /v1/dex/token?platform=&address= dan GET /v1/dex/token/pools?platform=&address= (1 kredit masing-masing di Startup). Harga, likuiditas, dan volume dilabeli sebagai API DEX CoinMarketCap. Kami tidak mengarang pasangan jika respons kosong.")}
-      />
     </section>
   );
 }

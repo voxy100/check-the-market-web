@@ -15,7 +15,6 @@ import { ShareCard } from "@/components/ShareCard";
 import { bestAndWorstMonths, buildShareText, coinPageUrl } from "@/lib/share";
 import { computeMonthlyReturns, downsample } from "@/lib/returns";
 import { fmtMoney, fmtNum, fmtPct, fmtDate } from "@/lib/format";
-import { Evidence } from "@/components/Evidence";
 import { PriceChart } from "@/components/PriceChart";
 import { ReturnsHeatmap } from "@/components/ReturnsHeatmap";
 import { Community } from "@/components/Community";
@@ -30,8 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!row) return pageMetadata({ title: "Coin not found — Check The Market", description: "This coin is not in the CoinMarketCap map.", path: `/coin/${encodeURIComponent(decodeURIComponent(seg))}`, noindex: true });
   const [, name, symbol, slug] = row;
   return pageMetadata(lang === "id"
-    ? { title: `${name} (${symbol}): harga, return bulanan dan sejarah — Check The Market`, description: `Harga ${name} (${symbol}) dalam USD dan Rupiah, statistik pasar, grafik harga 24 jam / 1 minggu / 1 bulan dan lebih panjang, heatmap return bulanan, serta event jaringan. Setiap angka terhubung ke request CoinMarketCap API.`, path: `/coin/${slug}` }
-    : { title: `${name} (${symbol}) price, monthly returns and history — Check The Market`, description: `${name} (${symbol}) price in USD and Rupiah, market stats, 24H/1W/1M and longer price charts, monthly returns heatmap and network events. Every number links to its CoinMarketCap API request.`, path: `/coin/${slug}` });
+    ? { title: `${name} (${symbol}): harga, return bulanan dan sejarah — Check The Market`, description: `Harga ${name} (${symbol}) dalam USD dan Rupiah, statistik pasar, grafik harga 24 jam / 1 minggu / 1 bulan dan lebih panjang, heatmap return bulanan, serta event jaringan. Request API CoinMarketCap tercatat di halaman Bukti.`, path: `/coin/${slug}` }
+    : { title: `${name} (${symbol}) price, monthly returns and history — Check The Market`, description: `${name} (${symbol}) price in USD and Rupiah, market stats, 24H/1W/1M and longer price charts, monthly returns heatmap and network events. CoinMarketCap API requests are listed on the Evidence page.`, path: `/coin/${slug}` });
 }
 
 export default async function CoinPage({ params }: { params: Promise<{ id: string }> }) {
@@ -110,9 +109,6 @@ export default async function CoinPage({ params }: { params: Promise<{ id: strin
         <div className="section-head"><h2>{t(lang, "chart")} (USD)</h2>
           <span className="muted small">{hist.archive ? L(`Daily closes ${hist.points[0]?.[0]} → ${hist.points.at(-1)?.[0]}`, `Penutupan harian ${hist.points[0]?.[0]} → ${hist.points.at(-1)?.[0]}`) : hasPro ? L(`Daily, last 12 months (the API plan's limit), from ${firstProDay}`, `Harian, 12 bulan terakhir (batas paket API), mulai ${firstProDay}`) : ""}</span></div>
         <PriceChart points={chartPoints as any} events={chartEvents} lang={lang} coinId={id} />
-        <Evidence lang={lang} receipts={[hist.pro.receipt]} note={hist.archive
-          ? L(`Days from ${firstProDay} on come live from the Pro API (12-month limit). Earlier days come from the committed archive data/archive/${id}.json, built from CoinMarketCap's website chart data by scripts/fetch-archive.mjs (generated ${hist.archive.generated_at?.slice(0, 10)}). Pro and website closes agree within 0.17% on every overlapping month-end (docs/crosscheck.md).`, `Hari sejak ${firstProDay} diambil live dari Pro API (batas 12 bulan). Hari sebelumnya dari arsip data/archive/${id}.json, dibuat dari data grafik situs CoinMarketCap oleh scripts/fetch-archive.mjs (dibuat ${hist.archive.generated_at?.slice(0, 10)}). Penutupan Pro dan situs selisih maksimal 0,17% di setiap akhir bulan yang tumpang tindih (docs/crosscheck.md).`)
-          : L("Every point is a Pro API daily snapshot at 00:00 UTC, used as the previous day's close. Deeper history is pre-built for 10 major coins only.", "Setiap titik adalah snapshot harian Pro API pukul 00:00 UTC, dipakai sebagai penutupan hari sebelumnya. Riwayat lebih panjang hanya untuk 10 koin besar.")} />
       </section>
 
       <section id="stats" className="section card c-stats">
@@ -132,22 +128,19 @@ export default async function CoinPage({ params }: { params: Promise<{ id: strin
             <div className="changes">
               <div>1h {chg(q?.percent_change_1h)}</div><div>24h {chg(q?.percent_change_24h)}</div><div>7d {chg(q?.percent_change_7d)}</div><div>30d {chg(q?.percent_change_30d)}</div>
               {q?.percent_change_60d != null && <div>60d {chg(q.percent_change_60d)}</div>}{q?.percent_change_90d != null && <div>90d {chg(q.percent_change_90d)}</div>}
-              <div className="muted">{L("Trending status: not available on this API plan (trending endpoints answer 403).", "Status trending: tidak tersedia di paket API ini (endpoint trending menjawab 403).")}</div>
             </div>
           </>
         )}
-        <Evidence lang={lang} receipts={[usd.receipt, idr.receipt]} note={L("Two calls because the Startup plan allows one convert currency per request. IDR figures come from convert=IDR, not from multiplying USD.", "Dua request karena paket Startup hanya mengizinkan satu mata uang convert per request. Angka IDR dari convert=IDR, bukan hasil kali USD.")} />
       </section>
 
-      <div className="c-half"><TokenSafety lang={lang} report={safety} receipts={secRaw && searchRaw ? [secRaw.receipt, searchRaw.receipt, info.receipt] : [info.receipt]} /></div>
+      <div className="c-half"><TokenSafety lang={lang} report={safety} /></div>
 
-      <div className="c-half"><DexData lang={lang} native={native} token={dexToken} pairs={dexPairs} receipts={dexTokRaw && dexPoolRaw ? [dexTokRaw.receipt, dexPoolRaw.receipt] : []} /></div>
+      <div className="c-half"><DexData lang={lang} native={native} token={dexToken} pairs={dexPairs} /></div>
 
       <section id="returns" className="section card c-full">
         <div className="section-head"><h2>{t(lang, "returns")}</h2><Link className="small" href="/methodology#returns">{L("How we compute this", "Cara menghitung")}</Link></div>
         <p className="muted small" style={{ marginTop: -6 }}>{L("Return of a month = last daily close of the month ÷ last daily close of the previous month − 1 (UTC, USD). Tap a cell for the two prices behind it.", "Return bulan = penutupan harian terakhir bulan itu ÷ penutupan terakhir bulan sebelumnya − 1 (UTC, USD). Ketuk sel untuk melihat dua harga di baliknya.")}</p>
         <ReturnsHeatmap table={table} lang={lang} symbol="" />
-        <Evidence lang={lang} receipts={[hist.pro.receipt]} />
       </section>
 
       <section id="events" className="section grid2">
@@ -165,7 +158,6 @@ export default async function CoinPage({ params }: { params: Promise<{ id: strin
               </li>
             ))}
           </ul>
-          <Evidence lang={lang} receipts={[info.receipt]} note={L("CMC-tagged items come from /v2/cryptocurrency/info. Curated items come from data/events/*.json with a source per line.", "Item bertanda CMC dari /v2/cryptocurrency/info. Item kurasi dari data/events/*.json dengan sumber per baris.")} />
         </div>
         <div className="card" id="upcoming">
           <div className="section-head"><h2>{t(lang, "upcoming")}</h2></div>
@@ -205,7 +197,6 @@ export default async function CoinPage({ params }: { params: Promise<{ id: strin
           </div>
           {ci?.date_launched && <p className="small muted">{L("Launched", "Diluncurkan")}: {fmtDate(ci.date_launched, lang)}</p>}
           {l?.platform && <p className="small muted">{L("Contract", "Kontrak")} ({l.platform.name}): <code>{l.platform.token_address}</code></p>}
-          <Evidence lang={lang} receipts={[info.receipt]} />
         </div>
         <div className="card">
           <h2 style={{ marginBottom: 8 }}>{t(lang, "categories")}</h2>
@@ -216,14 +207,12 @@ export default async function CoinPage({ params }: { params: Promise<{ id: strin
             </table>
           ) : <div className="empty">{L("CoinMarketCap lists no categories for this coin.", "CoinMarketCap tidak mencantumkan kategori untuk koin ini.")}</div>}
           {l?.tags?.length ? (() => { const main = l.tags.filter((tg) => !/portfolio/i.test(tg.slug)); const port = l.tags.length - main.length; return <><h3 style={{ marginTop: 14 }}>Tags</h3><div className="taglist">{main.slice(0, 16).map((tg) => <span className="tag" key={tg.slug}>{tg.name}</span>)}{port > 0 && <span className="tag">+{port} {L("investor portfolio tags", "tag portofolio investor")}</span>}</div></>; })() : null}
-          <Evidence lang={lang} receipts={[cats.receipt]} />
         </div>
       </section>
 
       <section id="community" className="section card c-7">
         <div className="section-head"><h2>{t(lang, "community")}</h2></div>
         <Community latest={cLatest} top={cTop} lang={lang} slug={slug} symbol={symbol} />
-        <Evidence lang={lang} receipts={[cLatest.receipt, cTop.receipt]} />
       </section>
       </div>
     </>

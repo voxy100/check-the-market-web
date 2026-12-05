@@ -2,7 +2,6 @@ import type { Receipt } from "@/lib/cmc";
 import type { Lang } from "@/lib/format";
 import { fmtDate } from "@/lib/format";
 import Link from "next/link";
-import { Evidence } from "@/components/Evidence";
 import { MoversTables } from "@/components/MoversTables";
 import { buildMoversView, MIN_MARKET_CAP_USD, MIN_VOLUME_USD, type Mover } from "@/lib/movers";
 
@@ -34,11 +33,6 @@ export function MarketMovers({ lang, movers, receipts }: { lang: Lang; movers: M
         )}
         {receipts[0]?.cmcTimestamp ? ` ${L("Data", "Data")}: ${fmtDate(receipts[0].cmcTimestamp, lang, true)}.` : ""} {L("Not financial advice.", "Bukan nasihat keuangan.")}
       </p>
-      <Evidence
-        lang={lang}
-        receipts={receipts}
-        note={L("Two requests: the top 200 listings in USD and in IDR (one convert per request on this key), 1 credit each, cached for 10 minutes. /v1/cryptocurrency/trending/gainers-losers returns HTTP 403 on this key (see /evidence), so the ranking is computed here from percent_change_24h. The 7d chip uses percent_change_7d on the same response. We do not invent a number when a call fails.", "Dua request: 200 listing teratas dalam USD dan IDR (satu convert per request di key ini), 1 kredit masing-masing, di-cache 10 menit. /v1/cryptocurrency/trending/gainers-losers mengembalikan HTTP 403 di key ini (lihat /evidence), jadi urutan dihitung di sini dari percent_change_24h. Chip 7 hari memakai percent_change_7d pada respons yang sama. Kami tidak mengarang angka jika request gagal.")}
-      />
     </section>
   );
 }

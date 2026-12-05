@@ -60,12 +60,12 @@ export default async function Home() {
           <div className="stat"><b>{fmtNum(map.rows.length, lang, 0)}</b><span>{L("coins searchable (CMC map, snapshot ", "koin bisa dicari (peta CMC, snapshot ")}{fmtDate(map.generated_at, lang)})</span></div>
           <div className="stat"><b>{fmtNum(monthsTotal, lang, 0)}</b><span>{L("monthly returns computed, 10 coins", "return bulanan dihitung, 10 koin")}</span></div>
           <div className="stat"><b>{fmtNum(scannedAccountCount(newsFeed), lang, 0)}</b><span>{L("X accounts scanned for the News feed (snapshot)", "akun X dipindai untuk News feed (snapshot)")} · <Link href="/news">{t(lang, "news")}</Link></span></div>
-          <div className="stat"><b>{overviewUsd?.activeExchanges != null ? fmtNum(overviewUsd.activeExchanges, lang, 0) : "—"}</b><span>{L("active exchanges (CMC global metrics)", "exchange aktif (metrik global CMC)")} · <Link href="/evidence">{t(lang, "seeEvidence")}</Link></span></div>
+          <div className="stat"><b>{overviewUsd?.activeExchanges != null ? fmtNum(overviewUsd.activeExchanges, lang, 0) : "—"}</b><span>{L("active exchanges (CMC global metrics)", "exchange aktif (metrik global CMC)")}</span></div>
         </div>
       </section>
 
-      <MarketPulse lang={lang} usd={overviewUsd} idr={overviewIdr} fg={fearGreed} receipts={{ fg: [fgRaw.receipt], global: [globUsd.receipt, globIdr.receipt] }}
-        moverRows={movers} moverReceipts={[movUsd.receipt, movIdr.receipt]}
+      <MarketPulse lang={lang} usd={overviewUsd} idr={overviewIdr} fg={fearGreed}
+        moverRows={movers}
         movers={<MarketMovers lang={lang} movers={movers} receipts={[movUsd.receipt, movIdr.receipt]} />} />
 
       {newsPreview.length > 0 ? (
@@ -101,7 +101,7 @@ export default async function Home() {
             <li>{L("Monthly returns heatmap: every month, every year, average and median", "Heatmap return bulanan: tiap bulan, tiap tahun, rata-rata dan median")}</li>
             <li>{L("Upcoming: halving countdown and next upgrade, marked confirmed or not", "Akan datang: hitung mundur halving dan upgrade berikutnya, ditandai pasti atau belum")}</li>
             <li>{L("About, links, tags and categories straight from CoinMarketCap", "Deskripsi, tautan, tag, dan kategori langsung dari CoinMarketCap")}</li>
-            <li>{L("A receipt on every section: the exact CMC request, status, credits and hash", "Bukti di setiap bagian: request CMC persis, status, kredit, dan hash")}</li>
+            <li>{L("Every live CoinMarketCap API request is listed on", "Setiap request API CoinMarketCap live tercatat di")} <Link href="/evidence">{t(lang, "evidence")}</Link></li>
           </ul>
           <p className="small muted" style={{ marginTop: 12, marginBottom: 0 }}><Link href="/judge">{L("Judging? Start with the 3-minute walkthrough →", "Juri? Mulai dari panduan 3 menit →")}</Link> · <a href={DEMO_VIDEO_URL} target="_blank" rel="noopener noreferrer">{L("Demo video ↗", "Video demo ↗")}</a></p>
         </div>

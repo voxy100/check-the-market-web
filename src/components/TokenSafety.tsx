@@ -1,10 +1,8 @@
 import Link from "next/link";
-import type { Receipt } from "@/lib/cmc";
 import type { Lang } from "@/lib/format";
-import { Evidence } from "@/components/Evidence";
 import type { SafetyReport } from "@/lib/safety";
 
-export function TokenSafety({ lang, report, receipts }: { lang: Lang; report: SafetyReport; receipts: Receipt[] }) {
+export function TokenSafety({ lang, report }: { lang: Lang; report: SafetyReport }) {
   const L = (en: string, id: string) => (lang === "id" ? id : en);
   const tone = (v: string | null) => {
     if (!v) return "";
@@ -93,11 +91,6 @@ export function TokenSafety({ lang, report, receipts }: { lang: Lang; report: Sa
       )}
 
       <p className="nfa-inline small muted">{L("This is a CoinMarketCap DEX security scan, not a guarantee. Not financial advice. Do your own research.", "Ini pemindaian keamanan DEX CoinMarketCap, bukan jaminan. Bukan nasihat keuangan (NFA). Lakukan riset sendiri (DYOR).")}</p>
-      <Evidence
-        lang={lang}
-        receipts={receipts}
-        note={L("Contract address comes from /v2/cryptocurrency/info (platform.token_address, lowercase). The scan is GET /v1/dex/security/detail?platformName=&address=. Lookalikes come from GET /v1/dex/search. If the API returns nothing, we show no verdict.", "Alamat kontrak dari /v2/cryptocurrency/info (platform.token_address, huruf kecil). Pemindaian: GET /v1/dex/security/detail?platformName=&address=. Lookalike dari GET /v1/dex/search. Jika API tidak mengembalikan data, kami tidak menampilkan vonis.")}
-      />
     </section>
   );
 }

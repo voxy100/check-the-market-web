@@ -33,7 +33,7 @@ Search any of the 7,775 active coins in the CoinMarketCap map (snapshot of 2 Dec
 - CoinMarketCap **metadata, links, tags and categories**, and a CMC Community Latest/Popular section that states plainly when the plan refuses it.
 - English and Bahasa Indonesia, light (default) and night theme, mobile first.
 
-**Show your work.** Every section has a "See the evidence" drawer: the curl line (key redacted), HTTP status, credit_count, CMC's timestamp, a SHA-256 of the body and the start of the raw response. `/evidence` lists every live request and an endpoint matrix of everything we probed on the hackathon key, refusals included. `/judge` is a no-login walkthrough plus a published check of our own numbers: Pro API vs website closes agree within 0.17%, and our Bitcoin December returns match CoinGlass within 0.1 pp for 2013–2025.
+**Show your work.** `/evidence` lists every live CoinMarketCap request this server made: the curl line (key redacted), HTTP status, credit_count, CMC's timestamp, a SHA-256 of the body and the start of the raw response, plus an endpoint matrix of everything we probed on the hackathon key, refusals included. `/judge` is a no-login walkthrough plus a published check of our own numbers: Pro API vs website closes agree within 0.17%, and our Bitcoin December returns match CoinGlass within 0.1 pp for 2013–2025.
 
 **CoinMarketCap endpoints:** `/v3/cryptocurrency/quotes/latest` (USD and IDR), `/v3/cryptocurrency/quotes/historical`, `/v2/cryptocurrency/info`, `/v1/cryptocurrency/categories`, `/v2/tools/price-conversion`, `/v1/cryptocurrency/map`, `/v1/fiat/map`, `/v1/key/info`, `/v3/cryptocurrency/listings/latest`, `/v1/global-metrics/quotes/latest`, `/v3/fear-and-greed/latest` and the 15-minute / hourly history for the 24H / 1W / 1M ranges, `/v1/content/posts/latest` and `/top` (refused on Startup, handled).
 
@@ -53,14 +53,14 @@ Main (275 characters with the live URL counted as 23 by X):
 >
 > Any coin: USD + Rupiah price, monthly returns heatmap since 2010, halvings & upgrades on the chart, and a "2 BTC ke IDR" converter.
 >
-> Every number shows its CMC API receipt.
+> Every CMC API request is listed on /evidence.
 >
 > #BuildwithCMC
 > https://www.checkthemarket.xyz
 
 Reply/thread ideas:
 1. Screenshot of the BTC heatmap: "Bitcoin's every month since July 2010. Tap a cell, see the two closes and the formula."
-2. Screenshot of the evidence drawer: "Every section shows the exact CoinMarketCap request: status, credits, SHA-256."
+2. Screenshot of `/evidence`: "Every live CoinMarketCap request: status, credits, SHA-256."
 3. "What the API made hard" → link to FEEDBACK.md.
 4. Companion note: "Check The Market also has a Telegram bot (@checkthemarketbot). This web app is a separate entry, in Data and Visualisation."
 
@@ -72,7 +72,7 @@ Open with the home page so the **Check The Market** name is on screen from the f
 
 1. Home (0:00–0:15): Check The Market headline and stats strip, type "pepe" in search, show autocomplete.
 2. Bitcoin page (0:15–1:15): price in USD + IDR → chart on ALL/log with halving markers → heatmap, tap Nov 2013 and Dec 2026 (month to date) → timeline with mempool.space links → Upcoming 5th halving estimate.
-3. Evidence (1:15–1:35): open "See the evidence" on market stats, show curl with `$CMC_API_KEY`, credit_count and hash.
+3. Evidence (1:15–1:35): open `/evidence`, show curl with `$CMC_API_KEY`, credit_count and hash.
 4. Ethereum (1:35–1:55): The Merge / Dencun / Pectra / Fusaka on the chart, Glamsterdam "Unconfirmed".
 5. Converter (1:55–2:10): "1jt IDR ke ETH" in Bahasa mode.
 6. Honest gaps (2:10–2:25): Community section 403 state; `/evidence` endpoint matrix.

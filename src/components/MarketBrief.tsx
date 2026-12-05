@@ -1,13 +1,11 @@
-import type { Receipt } from "@/lib/cmc";
 import type { Lang } from "@/lib/format";
 import { buildBrief, fmtWib, type BriefInput } from "@/lib/brief";
-import { Evidence } from "./Evidence";
 
 /**
  * Daily market brief: 2-4 sentences generated on the server from numbers the page already fetched (see lib/brief.ts).
- * No extra CoinMarketCap requests; the receipts shown are the ones that produced the numbers.
+ * No extra CoinMarketCap requests; sentences are built from numbers the page already fetched.
  */
-export function MarketBrief({ lang, input, updatedIso, receipts }: { lang: Lang; input: BriefInput; updatedIso: string | null; receipts: (Receipt | null | undefined)[] }) {
+export function MarketBrief({ lang, input, updatedIso }: { lang: Lang; input: BriefInput; updatedIso: string | null }) {
   const L = (en: string, id: string) => (lang === "id" ? id : en);
   const brief = buildBrief(input, lang);
   if (!brief.hasContent) return null;
@@ -37,7 +35,6 @@ export function MarketBrief({ lang, input, updatedIso, receipts }: { lang: Lang;
       <p className="brief-src tiny muted">
         {L("Sources: CMC global-metrics, fear-and-greed, Altcoin Season and CMC20 indexes; movers are derived by us from CMC listings (top 200). Written by a template from these numbers, not by a person or a model. Not financial advice.", "Sumber: global-metrics, fear-and-greed, indeks Altcoin Season dan CMC20 dari CMC; mover dihitung sendiri dari listing CMC (200 teratas). Ditulis otomatis dari angka-angka ini oleh template, bukan oleh orang atau model. Bukan nasihat keuangan.")}
       </p>
-      <Evidence receipts={receipts} lang={lang} />
     </section>
   );
 }

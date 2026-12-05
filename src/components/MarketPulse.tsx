@@ -2,12 +2,10 @@ import Link from "next/link";
 import type { Lang } from "@/lib/format";
 import { fmtMoney, fmtNum, fmtDate } from "@/lib/format";
 import { fearGreedLabel, type FearGreed } from "@/lib/market";
-import type { Receipt } from "@/lib/cmc";
 import { loadArchive, mapStats } from "@/lib/data";
 import { getAltSeason, getCmc20, getEtf, getMcapHistory, getOpenInterest, getTop10, getVolmex } from "@/lib/overview";
 import { getMcapRange } from "@/lib/intraday";
 import { altSeasonLabel, compactUsd, dominanceSplit, gaugeAngle, type McapPoint } from "@/lib/overview-map";
-import { Evidence } from "./Evidence";
 import { LiveMiniCards, LiveStamp, LiveTop10, Sparkline2 } from "./Live";
 import { McapChart } from "./McapChart";
 import { MarketBrief } from "./MarketBrief";
@@ -24,12 +22,11 @@ function Unavailable({ lang, reason, what }: { lang: Lang; reason: "plan" | "err
   );
 }
 
-function CardShell({ title, tag, children, receipts, note, lang, className = "", id }: { title: string; tag?: string; children: React.ReactNode; receipts: Receipt[]; note?: string; lang: Lang; className?: string; id?: string }) {
+function CardShell({ title, tag, children, className = "", id }: { title: string; tag?: string; children: React.ReactNode; className?: string; id?: string }) {
   return (
     <div className={`glass pcard ${className}`} id={id}>
       <div className="pcard-head"><h3>{title}</h3>{tag && <span className="ptag">{tag}</span>}</div>
       {children}
-      <Evidence receipts={receipts} lang={lang} note={note} />
     </div>
   );
 }
@@ -108,9 +105,9 @@ function Kpi({ label, value, sub, href, tone }: { label: string; value: React.Re
 
 /**
  * Home dashboard body. Renders a fragment of grid panels (span-* classes) that sit in the page's `.dash` grid.
- * `movers` is slotted in beside the live top-10 so the dashboard rows line up; all data and receipts are unchanged.
+ * `movers` is slotted in beside the live top-10 so the dashboard rows line up.
  */
-export async function MarketPulse({ lang, usd, idr, fg, receipts, movers, moverRows, moverReceipts }: { lang: Lang; usd: Glob; idr: Glob; fg: FearGreed | null; receipts: { fg: Receipt[]; global: Receipt[] }; movers?: React.ReactNode; moverRows?: Mover[]; moverReceipts?: Receipt[] }) {
+export async function MarketPulse({ lang, usd, idr, fg, movers, moverRows }: { lang: Lang; usd: Glob; idr: Glob; fg: FearGreed | null; movers?: React.ReactNode; moverRows?: Mover[] }) {
   const L = (en: string, id: string) => (lang === "id" ? id : en);
   const [alt, c20, mcap, oi, etf, vol, live, m1] = await Promise.all([getAltSeason(), getCmc20(), getMcapHistory(), getOpenInterest(), getEtf(), getVolmex(), getTop10().catch(() => null), getMcapRange("1m").catch(() => null)]);
 
@@ -142,8 +139,7 @@ export async function MarketPulse({ lang, usd, idr, fg, receipts, movers, moverR
 
   return (
     <>
-      <MarketBrief lang={lang} input={briefInput} updatedIso={usd?.lastUpdated ?? fg?.updated ?? null}
-        receipts={[...receipts.global.slice(0, 1), ...receipts.fg, ...alt.receipts.slice(0, 1), ...c20.receipts.slice(0, 1), ...(moverRows?.length ? (moverReceipts ?? []).slice(0, 1) : [])]} />
+      <MarketBrief lang={lang} input={briefInput} updatedIso={usd?.lastUpdated ?? fg?.updated ?? null} />
 
       <div className="span-12 dash-head" id="overview">
         <div>
@@ -169,10 +165,9 @@ export async function MarketPulse({ lang, usd, idr, fg, receipts, movers, moverR
           {series.length > 1 ? (
             <div className="pcard-chart" id="overview-chart">
               <McapChart points={series} initial1m={m1 && !m1.unavailable ? { points: m1.points, fetchedAt: m1.fetchedAt } : null} lang={lang} capNow={usd?.marketCap ?? null} volNow={usd?.volume24h ?? null} capChg24h={usd?.marketCapChange24h ?? null} />
-              <div className="glass pcard pcard-flat"><Evidence receipts={[...receipts.global.slice(0, 1), ...(m1?.receipt ? [m1.receipt] : []), ...mcap.receipts]} lang={lang} note={L("Chart: /v1/global-metrics/quotes/historical. 1M = 4-hour points (2 credits, cached 4 h), 24H = 15-minute points (1 credit, cached 15 min), 1W = hourly (2 credits, cached 1 h), loaded when you open the tab. 90D and 1Y = 365 daily points (4 credits, cached 12 h). Header numbers: global-metrics latest (keyless). Today's point is appended from the latest snapshot.", "Grafik: /v1/global-metrics/quotes/historical. 1M = 30 hari, titik per 4 jam (2 kredit, cache 4 jam), 24H = titik per 15 menit (1 kredit, cache 15 menit), 1W = per jam (2 kredit, cache 1 jam), dimuat saat tab dibuka. 90D dan 1Y = 365 titik harian (4 kredit, cache 12 jam). Angka header: global-metrics latest (tanpa key). Titik hari ini ditambahkan dari snapshot terbaru.")} /></div>
             </div>
-          ) : <CardShell lang={lang} title={L("Crypto Market Cap", "Kapitalisasi Pasar Kripto")} receipts={mcap.receipts}><Unavailable lang={lang} reason={mcap.unavailable ?? "error"} what={L("the market cap chart", "grafik kapitalisasi")} /></CardShell>}
-          <CardShell lang={lang} id="dominance" title={L("Bitcoin Dominance", "Dominasi Bitcoin")} tag={L("global metrics", "metrik global")} receipts={receipts.global}>
+          ) : <CardShell title={L("Crypto Market Cap", "Kapitalisasi Pasar Kripto")}><Unavailable lang={lang} reason={mcap.unavailable ?? "error"} what={L("the market cap chart", "grafik kapitalisasi")} /></CardShell>}
+          <CardShell id="dominance" title={L("Bitcoin Dominance", "Dominasi Bitcoin")} tag={L("global metrics", "metrik global")}>
             {dom ? (<>
               <div className="dom-bar" role="img" aria-label={`BTC ${dom.btc.toFixed(1)}%, ETH ${dom.eth.toFixed(1)}%`}>
                 <span style={{ width: `${dom.btc}%`, background: "#f7931a" }} /><span style={{ width: `${dom.eth}%`, background: "#2e86ff" }} /><span style={{ width: `${dom.others}%`, background: "#7c8aa5" }} />
@@ -187,12 +182,11 @@ export async function MarketPulse({ lang, usd, idr, fg, receipts, movers, moverR
       </div>
 
       <div className="span-4 dash-col dash-side">
-          <CardShell lang={lang} id="fear-greed" title={L("Fear & Greed", "Fear & Greed")} tag={L("CMC index", "Indeks CMC")} receipts={receipts.fg}>
+          <CardShell id="fear-greed" title={L("Fear & Greed", "Fear & Greed")} tag={L("CMC index", "Indeks CMC")}>
             {fg ? <Gauge value={fg.value} label={fgLabel} lang={lang} /> : <Unavailable lang={lang} reason="error" what="Fear & Greed" />}
-            {fg?.updated && <p className="muted tiny pcard-foot">{L("CMC classification, as returned · ", "Klasifikasi CMC, apa adanya · ")}{fmtDate(fg.updated, lang, true)}</p>}
           </CardShell>
 
-          <CardShell lang={lang} id="alt-season" title={L("Altcoin Season Index", "Indeks Altcoin Season")} tag={L("CMC index", "Indeks CMC")} receipts={alt.receipts}>
+          <CardShell id="alt-season" title={L("Altcoin Season Index", "Indeks Altcoin Season")} tag={L("CMC index", "Indeks CMC")}>
             {a && altLbl ? (<>
               <div className="big-row"><b className="num big">{a.index}</b><span className="muted">/100</span><span className={`pill ${altLbl === "altcoin" ? "ok" : altLbl === "bitcoin" ? "warn" : ""}`}>{altLbl === "altcoin" ? L("Altcoin season", "Musim altcoin") : altLbl === "bitcoin" ? L("Bitcoin season", "Musim Bitcoin") : L("Neutral zone", "Zona netral")}</span></div>
               <div className="meter alt-meter" role="img" aria-label={`${a.index} / 100`}><span className="meter-dot" style={{ left: `${a.index}%` }} /></div>
@@ -201,7 +195,7 @@ export async function MarketPulse({ lang, usd, idr, fg, receipts, movers, moverR
             </>) : <Unavailable lang={lang} reason={alt.unavailable ?? "error"} what={L("the Altcoin Season Index", "Indeks Altcoin Season")} />}
           </CardShell>
 
-          <CardShell lang={lang} id="cmc20" title={L("CoinMarketCap 20 Index", "Indeks CoinMarketCap 20")} tag={L("CMC index", "Indeks CMC")} receipts={c20.receipts}>
+          <CardShell id="cmc20" title={L("CoinMarketCap 20 Index", "Indeks CoinMarketCap 20")} tag={L("CMC index", "Indeks CMC")}>
             {c20.data ? (<>
               <div className="big-row"><b className="num big">${c20.data.now.value.toFixed(2)}</b><Chip v={c20.data.now.chg24h} suffix=" 24h" /></div>
               <MiniLine values={c20.data.hist.map((h) => h.v)} color={(c20.data.hist.at(-1)?.v ?? 0) >= (c20.data.hist[0]?.v ?? 0) ? "var(--up)" : "var(--down)"} />
@@ -214,12 +208,11 @@ export async function MarketPulse({ lang, usd, idr, fg, receipts, movers, moverR
         <div className="pcard-head"><h3>{L("Live prices · Top 10", "Harga live · Top 10")}</h3><LiveStamp lang={lang} /></div>
         <LiveTop10 lang={lang} />
         <p className="muted tiny pcard-foot">{L("Near-live: one shared CoinMarketCap listings call, refreshed about once a minute (the data's own cadence) while this tab is open. Prices flash green/red when they change. IDR shown is derived at CMC's USD→IDR rate.", "Hampir live: satu panggilan listing CoinMarketCap bersama, diperbarui sekitar tiap menit (kadensi datanya) saat tab ini terbuka. Harga berkedip hijau/merah saat berubah. IDR adalah turunan dari kurs USD→IDR CMC.")}</p>
-        <Evidence receipts={[live?.receipt]} lang={lang} note={L("One shared server call per 45 s cache window (CDN s-maxage 30 s); keyless public API first, 0 credits. Browsers poll /api/live/top10 every 60 s while the tab is visible.", "Satu panggilan server bersama per jendela cache 45 dtk (CDN s-maxage 30 dtk); API publik tanpa key lebih dulu, 0 kredit. Browser melakukan polling /api/live/top10 tiap 60 dtk saat tab terlihat.")} />
       </div>
       {movers && <div className="span-5 dash-col">{movers}</div>}
 
       <div className="span-7 dash-col">
-        <CardShell lang={lang} className="etf-card" title={L("Crypto ETFs net flow", "Arus bersih ETF kripto")} tag={L("30 days · BTC + ETH", "30 hari · BTC + ETH")} receipts={etf.receipts} note={L("Source: CoinMarketCap's own website data-api (api.coinmarketcap.com/data-api/v3/etf/overview/netflow/chart). It is public and keyless but it is NOT the Pro API, so it is labelled separately.", "Sumber: data-api situs CoinMarketCap sendiri (api.coinmarketcap.com/data-api/v3/etf/overview/netflow/chart). Publik dan tanpa key tetapi BUKAN Pro API, jadi diberi label terpisah.")}>
+        <CardShell className="etf-card" title={L("Crypto ETFs net flow", "Arus bersih ETF kripto")} tag={L("30 days · BTC + ETH", "30 hari · BTC + ETH")}>
           {etf.data ? (<>
             <div className="etf-top">
               <div><span className="muted tiny">{L("Latest day", "Hari terakhir")} · {fmtDate(new Date(etf.data.latest.t).toISOString(), lang)}</span><div className={`num big2 ${etf.data.latest.total >= 0 ? "up" : "down"}`}>{etf.data.latest.total >= 0 ? "+" : "−"}{compactUsd(Math.abs(etf.data.latest.total), lang)}</div></div>
@@ -228,11 +221,12 @@ export async function MarketPulse({ lang, usd, idr, fg, receipts, movers, moverR
             </div>
             <div className="etf-box"><EtfBars days={etf.data.days} lang={lang} /></div>
           </>) : <Unavailable lang={lang} reason={etf.unavailable ?? "error"} what={L("ETF net flow", "arus ETF")} />}
+            {etf.data && <p className="muted tiny pcard-foot">{L("Source: CMC website data-api, not the Pro API.", "Sumber: data-api situs CMC, bukan Pro API.")}</p>}
         </CardShell>
       </div>
 
         <div className="span-5 dash-col pulse-stack">
-          <CardShell lang={lang} title={L("Open Interest", "Open Interest")} tag={L("derived · BTC + ETH", "turunan · BTC + ETH")} receipts={oi.receipts} note={L("DERIVED, not CMC's all-coins total: we sum open_interest (USD) over the BTC and ETH derivatives pairs CMC lists (/v5/cryptocurrency/derivatives/market-pairs/list/latest), keeping only pairs with no outlier flag and no data-quality exclusions. Cached 2 h.", "TURUNAN, bukan total semua koin dari CMC: kami menjumlahkan open_interest (USD) dari pasangan derivatif BTC dan ETH yang didaftar CMC (/v5/cryptocurrency/derivatives/market-pairs/list/latest), hanya pasangan tanpa tanda outlier dan tanpa pengecualian kualitas data. Cache 2 jam.")}>
+          <CardShell title={L("Open Interest", "Open Interest")} tag={L("derived · BTC + ETH", "turunan · BTC + ETH")}>
             {oi.data ? (<>
               <div className="two-nums">
                 <div><span className="muted tiny">{L("Perpetuals", "Perpetual")}</span><div className="num big2">{compactUsd(oi.data.perpetual.usd, lang)}</div><span className="muted tiny num">{oi.data.perpetual.pairs} {L("pairs", "pasangan")}</span></div>
@@ -242,13 +236,14 @@ export async function MarketPulse({ lang, usd, idr, fg, receipts, movers, moverR
             </>) : <Unavailable lang={lang} reason={oi.unavailable ?? "error"} what={L("open interest", "open interest")} />}
           </CardShell>
 
-          <CardShell lang={lang} title={L("Volmex Implied Volatility", "Volatilitas Implisit Volmex")} tag="BVIV · EVIV" receipts={vol.receipts} note={L("Source: CoinMarketCap's website data-api (api.coinmarketcap.com/data-api/v4/volmex-implied-volatility/chart), Volmex indices as shown on CMC. Not the Pro API. The % change is computed by us over the window returned.", "Sumber: data-api situs CoinMarketCap (api.coinmarketcap.com/data-api/v4/volmex-implied-volatility/chart), indeks Volmex seperti di CMC. Bukan Pro API. Persen perubahan dihitung sendiri pada jendela yang dikembalikan.")}>
+          <CardShell title={L("Volmex Implied Volatility", "Volatilitas Implisit Volmex")} tag="BVIV · EVIV">
             {vol.data ? (<>
               <div className="two-nums">
                 <div><span className="muted tiny">Bitcoin (BVIV)</span><div className="num big2">{vol.data.btc.toFixed(2)}</div><Chip v={vol.data.btcChg} d={1} suffix={` ${vol.data.windowDays}d`} /><MiniLine values={vol.data.points.map((p) => p.btc)} color="#f7931a" /></div>
                 <div><span className="muted tiny">Ethereum (EVIV)</span><div className="num big2">{vol.data.eth.toFixed(2)}</div><Chip v={vol.data.ethChg} d={1} suffix={` ${vol.data.windowDays}d`} /><MiniLine values={vol.data.points.map((p) => p.eth)} color="#2e86ff" /></div>
               </div>
             </>) : <Unavailable lang={lang} reason={vol.unavailable ?? "error"} what={L("implied volatility", "volatilitas implisit")} />}
+              {vol.data && <p className="muted tiny pcard-foot">{L("Source: CMC website data-api, not the Pro API. Change is computed over the returned window.", "Sumber: data-api situs CMC, bukan Pro API. Perubahan dihitung pada jendela yang dikembalikan.")}</p>}
           </CardShell>
         </div>
     </>

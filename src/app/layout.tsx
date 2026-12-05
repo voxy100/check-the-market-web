@@ -16,7 +16,7 @@ const sans = Inter({ subsets: ["latin"], display: "swap", variable: "--font-sans
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "700"], display: "swap", variable: "--font-mono" });
 
 const siteTitle = "Check The Market — every coin's price, monthly returns and history (USD + IDR)";
-const siteDescription = "Search any CoinMarketCap-listed coin: live price in USD and Rupiah, monthly returns heatmap, halvings and network upgrades on the chart, and a converter. Every number links to its CoinMarketCap API request.";
+const siteDescription = "Search any CoinMarketCap-listed coin: live price in USD and Rupiah, monthly returns heatmap, halvings and network upgrades on the chart, and a converter. Every live CoinMarketCap API request is listed on the Evidence page.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -79,7 +79,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <footer className="foot">
           <div className="wrap">
             <p className="nfa"><b>NFA · DYOR.</b> {t(lang, "nfa")}</p>
-            <p className="muted small">{lang === "id" ? "Data: CoinMarketCap API (Pro) dan arsip grafik situs CoinMarketCap untuk tahun sebelum jendela 12 bulan. Event: dataset kurasi dengan sumber resmi per item. Tidak berafiliasi dengan CoinMarketCap." : "Data: CoinMarketCap API (Pro), plus CoinMarketCap's website chart archive for years before the 12-month API window. Events: curated dataset with an official source per item. Not affiliated with CoinMarketCap."} · <Link href="/methodology">{t(lang, "methodology")}</Link> · <a href="https://coinmarketcap.com/api/" target="_blank" rel="noreferrer">Powered by CoinMarketCap API</a> · #BuildwithCMC</p>
+            <p className="muted small">{lang === "id" ? "Data: CoinMarketCap API (Pro) dan arsip grafik situs CoinMarketCap untuk tahun sebelum jendela 12 bulan. Event: dataset kurasi dengan sumber resmi per item. Tidak berafiliasi dengan CoinMarketCap." : "Data: CoinMarketCap API (Pro), plus CoinMarketCap's website chart archive for years before the 12-month API window. Events: curated dataset with an official source per item. Not affiliated with CoinMarketCap."} · {lang === "id" ? "Semua request API CoinMarketCap:" : "All CoinMarketCap API requests:"} <Link href="/evidence">{t(lang, "evidence")}</Link> · <Link href="/methodology">{t(lang, "methodology")}</Link> · <a href="https://coinmarketcap.com/api/" target="_blank" rel="noreferrer">Powered by CoinMarketCap API</a> · #BuildwithCMC</p>
             <div className="foot-credit">
               <span>Built by <a href="https://x.com/0xVoxy" target="_blank" rel="noopener noreferrer">0xVoxy</a></span>
               <span className="muted small">{lang === "id" ? "Bukan nasihat keuangan" : "Not financial advice"} · © {new Date().getFullYear()} Check The Market</span>
