@@ -74,7 +74,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
         </header>
         <LiveTicker lang={lang} />
-        {!hasKey() && <div className="banner">{lang === "id" ? "Mode fixture: tidak ada CMC_API_KEY. Angka berasal dari respons CoinMarketCap asli yang disimpan di fixtures/live/." : "Fixture mode: no CMC_API_KEY is set. Numbers come from real CoinMarketCap responses committed in fixtures/live/."}</div>}
+        {!hasKey() && <div className="banner">{lang === "id" ? "Tanpa CMC_API_KEY: data dari API publik keyless CoinMarketCap (0 kredit). Jika tidak menjawab, dipakai respons asli yang disimpan di fixtures/live/ (kecuali CMC_USE_FIXTURES=0)." : "No CMC_API_KEY: data comes from CoinMarketCap's keyless public API (0 credits). If it does not answer, real responses committed in fixtures/live/ are used (unless CMC_USE_FIXTURES=0)."}</div>}
         <main className="wrap">{children}</main>
         <footer className="foot">
           <div className="wrap">

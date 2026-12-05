@@ -7,10 +7,11 @@ let left: number | null = null;
 vi.mock("@/lib/cmc", () => ({
   CREDIT_RESERVE: 3000,
   creditsLeft: () => left,
-  cmcGet: async (endpoint: string, params: any) => {
-    calls.push({ endpoint, params });
+  cmcGet: async (endpoint: string, params: any, opts: any) => {
+    calls.push({ endpoint, params, opts });
     const rc = (status: number) => ({ id: "r", label: "x", endpoint, params, url: "u", curl: "curl", httpStatus: status, errorCode: status === 200 ? 0 : 1006, errorMessage: null, creditCount: status === 200 ? 2 : 0, cmcTimestamp: null, fetchedAt: new Date().toISOString(), sha256: "", cached: false, fixture: false, source: "pro", responsePreview: "" });
-    if (mode === "ok") {
+    if (left != null && left <= 3000) return { ok: false, data: null, receipt: { ...rc(0), errorCode: "BUDGET_GUARD" }, status: {} };
+    if (mode === "ok" && opts?.allowKey !== false) {
       const data = endpoint.includes("global-metrics") ? JSON.parse(readFileSync("tests/fixtures/overview/global-1h-sample.json", "utf8")) : JSON.parse(readFileSync("tests/fixtures/overview/coin-15m-sample.json", "utf8"));
       return { ok: true, data, receipt: rc(200), status: {} };
     }
@@ -46,24 +47,25 @@ describe("intraday series (server)", () => {
     const { getMcapRange } = await import("@/lib/intraday");
     expect((await getMcapRange("24h")).unavailable).toBe("error");
   });
-  it("does not call upstream under the monthly credit reserve", async () => {
+  it("reports 'reserve' when the credit guard refuses the key (keyless also unavailable)", async () => {
     left = 2900;
     const { getMcapRange } = await import("@/lib/intraday");
     expect((await getMcapRange("24h")).unavailable).toBe("reserve");
-    expect(calls).toHaveLength(0);
   });
   it("stops spending once today's budget is used and keeps serving the last good copy as stale", async () => {
     const { getPriceRange, INTRADAY_DAILY_CREDITS } = await import("@/lib/intraday");
     await getPriceRange(1, "1w"); // cached
     (globalThis as any).__intradaySpend = { day: new Date().toISOString().slice(0, 10), credits: INTRADAY_DAILY_CREDITS };
-    const fresh = await getPriceRange(1, "1m"); // no copy yet -> refused
+    const fresh = await getPriceRange(1, "1m"); // no copy yet -> asked keyless-only, which failed here
+    expect(calls.at(-1).opts.allowKey).toBe(false);
     expect(fresh.unavailable).toBe("budget");
+    mode = "500";
     const n = calls.length;
     // expire the 1w copy then ask again: refused refresh returns the stale copy
     const mem: Map<string, any> = (globalThis as any).__intradayMem;
     mem.get("price:1:1w").at -= 2 * 3600_000;
     const stale = await getPriceRange(1, "1w");
     expect(stale.stale).toBe(true); expect(stale.unavailable).toBeNull(); expect(stale.points.length).toBe(16);
-    expect(calls).toHaveLength(n);
+    expect(calls).toHaveLength(n + 1);
   });
 });

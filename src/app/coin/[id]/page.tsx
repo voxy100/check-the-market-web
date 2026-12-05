@@ -94,8 +94,13 @@ export default async function CoinPage({ params }: { params: Promise<{ id: strin
         </div>
         <div className="price-block" data-testid="price-block">
           <div className="price-usd">{fmtMoney(q?.price, "USD", lang)}</div>
-          <div className="price-idr">{fmtMoney(qi?.price, "IDR", lang)}</div>
-          <div className="small">{chg(q?.percent_change_24h)} <span className="muted">24h</span> · <span className="muted">{L("updated", "diperbarui")} {fmtDate(q?.last_updated, lang, true)}</span></div>
+          {qi && <div className="price-idr">{fmtMoney(qi.price, "IDR", lang)}</div>}
+          {q ? (
+            <div className="small">{chg(q.percent_change_24h)} <span className="muted">24h</span> · <span className="muted">{L("updated", "diperbarui")} {fmtDate(q.last_updated, lang, true)}</span>{usd.receipt.stale && <span className="muted"> · {L("last good copy", "salinan terakhir")}</span>}</div>
+          ) : (
+            <div className="small muted" data-testid="price-unavailable">{L("Price unavailable right now: CoinMarketCap did not answer. Try again in a minute.", "Harga belum tersedia: CoinMarketCap tidak menjawab. Coba lagi sebentar lagi.")}</div>
+          )}
+          {q && !qi && <div className="small muted">{L("IDR quote unavailable right now.", "Kuotasi IDR belum tersedia.")}</div>}
           <ShareCard lang={lang} id={id} name={name} symbol={symbol} pageUrl={pageUrl} shareText={shareText} best={monthHi.best} worst={monthHi.worst} />
         </div>
       </div>

@@ -41,7 +41,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   if (!row) {
     return new ImageResponse(
       <div style={{ width: 1200, height: 675, display: "flex", alignItems: "center", justifyContent: "center", background: SHARE_CARD.bg, color: SHARE_CARD.text, fontSize: 40 }}>Coin not found</div>,
-      { width: 1200, height: 675 },
+      { width: 1200, height: 675, headers: { "Cache-Control": "public, max-age=3600, s-maxage=86400" } },
     );
   }
   const [id, name, symbol, slug] = row;
@@ -153,6 +153,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   );
 
   const res = new ImageResponse(jsx, { width: 1200, height: 675 });
+  // CDN cache per full URL (coin, lang, bg, download): repeat shares and crawlers re-use the PNG instead of re-rendering.
+  // A card without a live price is cached only briefly so it is replaced as soon as data is back.
+  res.headers.set("Cache-Control", q?.price != null ? "public, max-age=300, s-maxage=900, stale-while-revalidate=3600" : "public, max-age=0, s-maxage=60");
   if (download) {
     res.headers.set("Content-Disposition", `attachment; filename="check-the-market-${symbol.toLowerCase()}.png"`);
     res.headers.set("Content-Type", "image/png");

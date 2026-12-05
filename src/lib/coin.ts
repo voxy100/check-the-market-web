@@ -4,7 +4,8 @@ import { loadArchive, loadEvents, type CuratedEvent } from "./data";
 import type { DailyPoint } from "./returns";
 
 const DAY = 86400000;
-export const TTL = { quote: 300, info: 86400, history: 6 * 3600, convert: 300, community: 3600, key: 120, global: 600, fallback: 3600 };
+/** Cache windows (seconds). Everything goes to the keyless public API first and is shared across server instances (see cmc.ts). */
+export const TTL = { quote: 180, info: 86400, history: 6 * 3600, convert: 180, community: 3600, key: 120, global: 300, fallback: 3600 };
 
 export interface Quote {
   price: number; volume_24h: number; market_cap: number; fully_diluted_market_cap: number | null; market_cap_dominance: number | null;
@@ -17,12 +18,32 @@ export interface Listing {
   quote: Quote & { symbol: string };
 }
 
-/** GET /v3/cryptocurrency/quotes/latest — v3 returns data as an ARRAY and quote as an ARRAY (finding #6). One convert per call on Startup (finding #4). */
+/** v3 listings send tags as slugs; quotes/latest sends objects. Normalise to objects (name humanised from the CMC slug). */
+export function normalizeTags(tags: unknown): { slug: string; name: string; category: string }[] {
+  if (!Array.isArray(tags)) return [];
+  return tags.map((t: any) => typeof t === "string"
+    ? { slug: t, name: t.split("-").map((w, i) => (i === 0 ? w.charAt(0).toUpperCase() + w.slice(1) : w)).join(" "), category: "" }
+    : { slug: String(t?.slug ?? ""), name: String(t?.name ?? t?.slug ?? ""), category: String(t?.category ?? "") }).filter((t) => t.slug);
+}
+function pick(row: any, convert: string) {
+  return row ? (Array.isArray(row.quote) ? row.quote.find((x: any) => x.symbol === convert) ?? row.quote[0] : row.quote?.[convert]) : null;
+}
+
+/**
+ * Latest quote for one coin in USD or IDR, 0 credits:
+ * 1. the shared top-200 listings snapshot (same request as Market Movers / Heatmap / live top 10, so no extra call for top-200 coins);
+ * 2. otherwise GET /v3/cryptocurrency/quotes/latest on the keyless public API (key only as a guarded fallback).
+ * Both answer the same v3 row (data and quote are arrays; one convert per call on this plan, finding #4/#6).
+ */
 export async function getLatest(id: number, convert: "USD" | "IDR"): Promise<CmcResult<any> & { listing: Listing | null }> {
+  const lst = await getMoversListings(convert);
+  const lrow = Array.isArray(lst.data) ? lst.data.find((d: any) => d?.id === id) : null;
+  const lq = pick(lrow, convert);
+  if (lrow && lq) return { ...lst, listing: { ...lrow, tags: normalizeTags(lrow.tags), quote: lq } };
   const r = await cmcGet<any[]>("/v3/cryptocurrency/quotes/latest", { id, convert }, { ttlSeconds: TTL.quote, label: `Latest quote in ${convert}` });
   const row = Array.isArray(r.data) ? r.data.find((d: any) => d.id === id) ?? r.data[0] : null;
-  const q = row ? (Array.isArray(row.quote) ? row.quote.find((x: any) => x.symbol === convert) ?? row.quote[0] : row.quote?.[convert]) : null;
-  return { ...r, listing: row && q ? { ...row, quote: q } : null };
+  const q = pick(row, convert);
+  return { ...r, listing: row && q ? { ...row, tags: normalizeTags(row.tags), quote: q } : null };
 }
 
 export interface CoinInfo {
@@ -101,7 +122,8 @@ export async function getListings(convert: "USD" | "IDR", limit = 8) {
 
 /** GET /v3/cryptocurrency/listings/latest?limit=200 — the page the Market Movers section ranks (the gainers/losers endpoint is 403 on this key). */
 export async function getMoversListings(convert: "USD" | "IDR") {
-  return cmcGet<any[]>("/v3/cryptocurrency/listings/latest", { convert, limit: 200 }, { ttlSeconds: TTL.global, label: `Top 200 listings in ${convert} (market movers)`, keyless: true, fallbackTtlSeconds: TTL.fallback });
+  // USD refreshes every 2 min (it also feeds the live top 10 and coin-page quotes), IDR every 5 min.
+  return cmcGet<any[]>("/v3/cryptocurrency/listings/latest", { convert, limit: 200 }, { ttlSeconds: convert === "USD" ? 120 : TTL.global, label: `Top 200 listings in ${convert} (market movers)`, keyless: true, fallbackTtlSeconds: TTL.fallback });
 }
 
 /** GET /v1/dex/security/detail?platformName=&address= (address must be lowercase; Startup, 1 credit). */
@@ -140,8 +162,10 @@ export function normalizePost(p: any): CommunityPost {
  * We do NOT scrape community pages: coinmarketcap.com/robots.txt disallows /community/post/* and /community/coins/*.
  */
 export async function getCommunity(id: number, kind: "latest" | "top"): Promise<CommunityResult> {
-  const r = await cmcGet<any>(`/v1/content/posts/${kind}`, { id }, { ttlSeconds: TTL.community, label: kind === "latest" ? "Community posts, latest" : "Community posts, top" });
-  if (isPlanRefusal(r)) return { status: "plan", posts: [], receipt: r.receipt };
+  const r = await cmcGet<any>(`/v1/content/posts/${kind}`, { id }, { ttlSeconds: TTL.community, label: kind === "latest" ? "Community posts, latest" : "Community posts, top", keyless: false /* keyless answers 1005 (key required), verified 5 Dec 2026 */ });
+  // Content endpoints need a key (keyless answers 1005) and the key answers 403 / 1006 on this plan. When the credit guard
+  // stops the keyed call, the endpoint is still not on the plan, so the same "not on this plan" note is shown.
+  if (isPlanRefusal(r) || r.receipt.errorCode === "BUDGET_GUARD" || r.receipt.errorCode === "NO_KEY") return { status: "plan", posts: [], receipt: r.receipt };
   if (!r.ok) return { status: "error", posts: [], receipt: r.receipt };
   const list: any[] = Array.isArray(r.data) ? r.data : r.data?.list ?? [];
   return { status: "ok", posts: list.map(normalizePost).filter((p) => p.id), receipt: r.receipt };

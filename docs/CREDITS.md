@@ -12,16 +12,27 @@ Plan (from `GET /v1/key/info`, checked 3 Dec 2026): **15,000 credits per month**
 | website data-api (ETF net flow, Volmex) | 0 (not the Pro API) |
 | keyless public API (`/public-api/...`) | 0, but limited per IP: measured ~12 requests, then 429 / error 1022, recovering within a minute. We cap ourselves at 9 per minute |
 
-## Design
+## Design (since 5 Dec 2026: works with zero key credits)
 
-1. **Keyless first.** Everything CoinMarketCap serves keyless (listings, global metrics latest, Fear & Greed, Altcoin Season, CMC20) is requested from `https://pro-api.coinmarketcap.com/public-api/...` first: 0 credits. If it answers 429/403 we stop trying keyless for 5 minutes.
-2. **Keyed fallback, cached long.** When keyless fails, the same request goes out with the key and is cached: live top-10 for 10 minutes, everything else for 1 hour or more. Once keyless works again the cached value is replaced on its normal short ttl.
-3. **Credit guard.** Background refreshes that would use the key are refused when fewer than **3,000** credits are left this month (value taken from `/v1/key/info`). The page keeps its last values or shows a labelled placeholder.
-4. **Key-only data** (no keyless route exists): market cap chart history (1 call per 12 h, 4 credits) and BTC + ETH derivatives pairs (2 calls per 2 h, 2 credits).
+1. **Keyless first, for every endpoint.** Every request goes to `https://pro-api.coinmarketcap.com/public-api/...` first: 0 credits. Verified on 5 Dec 2026 that the keyless API also serves `quotes/latest` (USD and IDR, one convert per call), `quotes/historical` (daily, 15m, 1h, 4h), `/v2/cryptocurrency/info`, categories, `price-conversion`, `global-metrics/quotes/historical` and the DEX endpoints. Only Content (community posts) and derivatives market-pairs answer `1005 "An API Key is required"`; those endpoints are not asked keyless again for 6 hours.
+2. **Shared cache across server instances.** Successful keyless answers are stored in Next's data cache (`unstable_cache`, revalidate = the call's ttl), so every serverless instance and both the page and the share-card function share one copy. A stale copy keeps being served while it refreshes in the background; failures are never cached there. On top of that, each instance keeps the last good value for 24 h and serves it (marked stale) if a refresh fails.
+3. **Fewer requests.** Coin-page quotes for any top-200 coin are read from the shared top-200 listings snapshot (the same request as Market Movers, Heatmap and the live top 10), so they cost no extra request. Coins outside the top 200 use `quotes/latest`. The live top 10 is the first 10 rows of the same snapshot.
+4. **Anonymous pool.** About 10 to 12 keyless requests per minute per IP (measured again 5 Dec 2026). We cap ourselves at 9 per minute per instance (a call waits up to 4 s for a slot) and back off 60 s after a `429 / 1022`.
+5. **Credit guard on every keyed call.** The key is used only when keyless did not answer, and only after the free `/v1/key/info` check (cached 3 minutes) says more than **3,000** credits are left this month. If the check fails or credits are at or below the reserve, no key call is made: the page shows the last good value or a short "unavailable" note. Every request that is made, keyless or keyed, plus the guard's own `/v1/key/info` check, is recorded on the Evidence page.
+6. **Key-only data:** BTC + ETH derivatives pairs (open interest), 2 calls per 2 h, and Community posts (403 on this plan anyway). With the plan out of credits these show their "unavailable" state.
+
+## What burned 4,778 credits on 5 Dec 2026 (and why it cannot happen again)
+
+- The coin page and the share card used the key directly (no keyless attempt): per coin and per server instance about 8 credits (quotes USD 1 + IDR 1, info 1, categories 1, 12-month daily history 4), 12 for tokens (4 DEX calls), with quotes re-bought every 5 minutes while a coin was viewed. The share card runs in its own function, so it paid the same again. Visitors and crawlers following the 200 coin links on Heatmap / Market Movers multiplied this.
+- The caches were per instance memory only. Serverless instances start cold often (several cold starts in 30 quiet minutes on 5 Dec), and every cold start bought everything again.
+- Keyless-first calls fell back to the key whenever the local 9/min cap was full or after one 429 (then for 5 minutes, for every call on that instance). A cold home page makes about 14 requests, so part of every cold home render went to the key.
+- The reserve guard only covered keyless fallbacks and only knew the credit balance after someone opened a page that called `/v1/key/info`; key-only calls (coin pages, cards, short chart ranges) were never guarded.
+- Local preview renders with the key (share-card backgrounds, heatmap and brief screenshots) started with empty caches each time and added to the day's total.
+- `/api/` was open to crawlers and the share-card PNG was not CDN-cached. Now robots.txt disallows `/api/` and the card is cached per URL (`s-maxage=900`, 60 s when it has no live price).
 
 ## Live top-10 polling
 
-- Server: one upstream call per cache window (45 s in memory per server instance, plus CDN `s-maxage=30`). Visitors share it.
+- Server: the top-200 USD listings snapshot, refreshed every 120 s through the shared data cache (plus CDN `s-maxage=30`). Visitors share it.
 - Browser: polls `/api/live/top10` every **60 s**, only while the tab is visible (also once when the tab becomes visible again if the data is older than 60 s). Errors keep the last values on screen.
 - 60 s is CoinMarketCap's own refresh cadence for listings, so polling faster would only repeat the same numbers.
 
@@ -35,7 +46,7 @@ Plan (from `GET /v1/key/info`, checked 3 Dec 2026): **15,000 credits per month**
 
 ## Short chart ranges: 24H, 1W, 1M (market cap chart and coin price charts)
 
-Verified with real calls on 3 Dec 2026 (key-only endpoints, no keyless route; the historical window of this plan is 12 months, so every short range is inside it):
+Since 5 Dec 2026 these go keyless first (0 credits); the table shows the cost only if the guarded key fallback is used. Verified with real calls on 3 Dec 2026 ( the historical window of this plan is 12 months, so every short range is inside it):
 
 | Range | Interval | Points returned | Credits per refresh | Server cache |
 | --- | --- | --- | --- | --- |

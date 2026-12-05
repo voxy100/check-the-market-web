@@ -1,11 +1,11 @@
 import "server-only";
-import { cmcGet, creditsLeft, CREDIT_RESERVE, type Receipt } from "./cmc";
+import { cmcGet, type Receipt } from "./cmc";
 import { parseMcapSeries, type McapPoint } from "./overview-map";
 import { parsePriceSeries, rangeWindow, RANGE_SPEC, type PricePoint, type ShortRange } from "./ranges";
 
 /**
- * 24H / 1W / 1M series from the Pro API historical endpoints (key-only: there is no keyless route for these).
- * Cost: 1 credit per 100 data points. 24H = 15m points (96 -> 1 credit), 1W = hourly (168 -> 2), 1M = 4h (180 -> 2).
+ * 24H / 1W / 1M series from the historical endpoints. Keyless public API first (0 credits, verified 5 Dec 2026);
+ * the key is only a fallback behind the credit guard. Keyed cost: 1 credit per 100 data points. 24H = 15m points (96 -> 1 credit), 1W = hourly (168 -> 2), 1M = 4h (180 -> 2).
  * Spending is bounded three ways: (1) per-range server cache equal to the point interval, shared by every visitor,
  * (2) a daily credit budget for these calls, (3) the monthly reserve guard (no spend under CREDIT_RESERVE credits left).
  * When a refresh is refused or fails, the last good copy is served, labelled stale; with none, the chart says unavailable.
@@ -30,13 +30,12 @@ async function series<T>(key: string, r: ShortRange, endpoint: string, params: R
   const out = (h: NonNullable<typeof hit>, stale: boolean): SeriesResult<T> => ({ points: h.points as T[], fetchedAt: new Date(h.at).toISOString(), stale, interval: spec.interval, credits: h.receipt.creditCount, receipt: h.receipt, unavailable: null });
   if (hit && Date.now() - hit.at < spec.ttlSeconds * 1000) return out(hit, false);
   const fail = (u: Unavailable): SeriesResult<T> => (hit ? out(hit, true) : { points: [], fetchedAt: new Date().toISOString(), stale: false, interval: spec.interval, credits: null, receipt: null, unavailable: u });
-  const left = creditsLeft();
-  if (left != null && left < CREDIT_RESERVE) return fail("reserve");
-  if (spent().credits >= INTRADAY_DAILY_CREDITS) return fail("budget");
+  // Today's key budget only limits the keyed fallback; the keyless public API (0 credits) is always tried.
+  const keyBudgetLeft = spent().credits < INTRADAY_DAILY_CREDITS;
   const w = rangeWindow(r);
-  const res = await cmcGet(endpoint, { ...params, interval: spec.interval, time_start: new Date(w.start).toISOString(), time_end: new Date(w.end).toISOString() }, { ttlSeconds: spec.ttlSeconds, label });
+  const res = await cmcGet(endpoint, { ...params, interval: spec.interval, time_start: new Date(w.start).toISOString(), time_end: new Date(w.end).toISOString() }, { ttlSeconds: spec.ttlSeconds, label, allowKey: keyBudgetLeft });
   {
-    if (!res.ok) return fail(res.receipt.httpStatus === 403 ? "plan" : "error");
+    if (!res.ok) return fail(res.receipt.errorCode === "BUDGET_GUARD" ? "reserve" : res.receipt.errorCode === "KEY_SKIPPED" || !keyBudgetLeft ? "budget" : res.receipt.httpStatus === 403 ? "plan" : "error");
     if (!res.receipt.cached) spent().credits += res.receipt.creditCount ?? 0;
     const points = parse(res.data);
     if (points.length < 2) return fail("error");
