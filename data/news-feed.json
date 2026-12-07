@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T01:03:02.833Z",
+  "generated_at": "2026-12-07T03:07:31.913Z",
   "window_hours": 48,
   "source": "X API v2 via Grok Bot x tools (snapshot, no X key on the site)",
   "accounts": [
@@ -43,7 +43,7 @@
       "handle": "WatcherGuru",
       "name": "Watcher Guru",
       "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_bigger.png",
-      "count": 9
+      "count": 8
     },
     {
       "id": "1358688239037546500",
@@ -64,7 +64,7 @@
       "handle": "DocumentingBTC",
       "name": "Documenting ₿itcoin 📄",
       "avatar": "https://pbs.twimg.com/profile_images/1369025687743500288/-4tdBSu5_bigger.jpg",
-      "count": 9
+      "count": 8
     },
     {
       "id": "1323762343302615040",
@@ -106,7 +106,7 @@
       "handle": "coinglass_com",
       "name": "CoinGlass",
       "avatar": "https://pbs.twimg.com/profile_images/1945684933923778560/TuhLDWtF_bigger.jpg",
-      "count": 9
+      "count": 10
     },
     {
       "id": "1057984132930789378",
@@ -183,7 +183,7 @@
       "handle": "TheBlockCo",
       "name": "The Block",
       "avatar": "https://pbs.twimg.com/profile_images/1944749695525425152/9babG7Df_bigger.jpg",
-      "count": 7
+      "count": 8
     },
     {
       "id": "962293079012241408",
@@ -204,7 +204,7 @@
       "handle": "CryptoAmb",
       "name": "AMBCrypto",
       "avatar": "https://pbs.twimg.com/profile_images/1732316886812286976/FIDT4VAD_bigger.jpg",
-      "count": 7
+      "count": 5
     },
     {
       "id": "928759224599040001",
@@ -225,7 +225,7 @@
       "handle": "cz_binance",
       "name": "CZ 🔶 BNB",
       "avatar": "https://pbs.twimg.com/profile_images/2041696316451909632/7K4xEnRE_bigger.jpg",
-      "count": 0
+      "count": 7
     },
     {
       "id": "902282851499917312",
@@ -281,7 +281,7 @@
       "handle": "CoinDesk",
       "name": "CoinDesk",
       "avatar": "https://pbs.twimg.com/profile_images/1840920544608165896/niPELF6e_bigger.jpg",
-      "count": 3
+      "count": 4
     },
     {
       "id": "412587524",
@@ -309,7 +309,7 @@
       "handle": "pete_rizzo_",
       "name": "The Bitcoin Historian",
       "avatar": "https://pbs.twimg.com/profile_images/2011439030156836864/-z_VFH_H_bigger.jpg",
-      "count": 3
+      "count": 4
     },
     {
       "id": "244647486",
@@ -323,11 +323,817 @@
       "handle": "WuBlockchain",
       "name": "Wu Blockchain",
       "avatar": "https://pbs.twimg.com/profile_images/1763570636201615360/fuFapqAI_bigger.jpg",
-      "count": 9
+      "count": 10
     }
   ],
   "unresolved": [],
   "posts": [
+    {
+      "id": "2129773467276914872",
+      "author": {
+        "id": "1039833297751302144",
+        "handle": "whale_alert",
+        "name": "Whale Alert",
+        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
+      },
+      "text": "💤  A dormant address containing 50 $BTC (2,363,672 USD) has just been activated after 17.0 years!\n\nwhale-alert.io/tx/bitcoin/375…",
+      "lang": "en",
+      "created_at": "2026-12-07T03:02:18.000Z",
+      "metrics": {
+        "likes": 15,
+        "reposts": 2,
+        "replies": 2,
+        "quotes": 0,
+        "views": 20301
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/whale_alert/status/2129773467276914872"
+    },
+    {
+      "id": "2129773465620054184",
+      "author": {
+        "id": "1039833297751302144",
+        "handle": "whale_alert",
+        "name": "Whale Alert",
+        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
+      },
+      "text": "💤  A dormant address containing 50 $BTC (2,363,672 USD) has just been activated after 17.0 years!\n\nwhale-alert.io/tx/bitcoin/eb7…",
+      "lang": "en",
+      "created_at": "2026-12-07T03:02:18.000Z",
+      "metrics": {
+        "likes": 6,
+        "reposts": 4,
+        "replies": 1,
+        "quotes": 0,
+        "views": 16952
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/whale_alert/status/2129773465620054184"
+    },
+    {
+      "id": "2129773140330881156",
+      "author": {
+        "id": "2207129125",
+        "handle": "Cointelegraph",
+        "name": "Cointelegraph",
+        "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_bigger.jpg"
+      },
+      "text": "🚨 TODAY: StarkWare CEO Eli Ben-Sasson predicts a frontier AI lab will crack Satoshi's keys first and move his coins to a hash-protected address it controls, as a \"huge PR win.\"",
+      "lang": null,
+      "created_at": "2026-12-07T03:01:00.000Z",
+      "metrics": {
+        "likes": 18,
+        "reposts": 1,
+        "replies": 8,
+        "quotes": 0,
+        "views": 12467
+      },
+      "media": {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY55X2eWQAASEVD.png",
+        "width": 400,
+        "height": 400,
+        "count": 2
+      },
+      "link_title": null,
+      "url": "https://x.com/Cointelegraph/status/2129773140330881156"
+    },
+    {
+      "id": "2129772961414439279",
+      "author": {
+        "id": "910110294625492992",
+        "handle": "kucoincom",
+        "name": "KuCoin",
+        "avatar": "https://pbs.twimg.com/profile_images/1972890046127841281/bpmkOcE-_bigger.jpg"
+      },
+      "text": "🔨 KuKu fixed a broken bridge. You just show up for 100 USDT.\n\nKuKu fixed a broken mountain bridge to reunite a village, and now all you have to do is show up. 🌉 Register a new account and complete your first futures trade to unlock an instant 100 USDT.\n\n2 Dec – 12 Dec 2026",
+      "lang": null,
+      "created_at": "2026-12-07T03:00:17.000Z",
+      "metrics": {
+        "likes": 1,
+        "reposts": 1,
+        "replies": 1,
+        "quotes": 0,
+        "views": 9785
+      },
+      "media": {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY55NhkXAAA-eHc.jpg",
+        "width": 1080,
+        "height": 1080,
+        "count": 1
+      },
+      "link_title": null,
+      "url": "https://x.com/kucoincom/status/2129772961414439279"
+    },
+    {
+      "id": "2129772907643404477",
+      "author": {
+        "id": "3367334171",
+        "handle": "BitcoinNews",
+        "name": "Bitcoin.com News",
+        "avatar": "https://pbs.twimg.com/profile_images/1917825669825966080/2bAp4kVv_bigger.jpg"
+      },
+      "text": "Think you missed the boat on Bitcoin?\n\n@Blockchain co-founder @niccary tells @_dsencil why that feeling pushes some people toward smaller cryptocurrencies, and what they can overlook about Bitcoin’s fixed supply. 👇",
+      "lang": null,
+      "created_at": "2026-12-07T03:00:05.000Z",
+      "metrics": {
+        "likes": 3,
+        "reposts": 1,
+        "replies": 1,
+        "quotes": 0,
+        "views": 5276
+      },
+      "media": {
+        "type": "video",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2129203743216566272/img/BIXiQ-U2ura1detC.jpg",
+        "width": 1080,
+        "height": 1920,
+        "count": 1
+      },
+      "link_title": null,
+      "url": "https://x.com/BitcoinNews/status/2129772907643404477"
+    },
+    {
+      "id": "2129772175607341281",
+      "author": {
+        "id": "1387497871751196672",
+        "handle": "WatcherGuru",
+        "name": "Watcher Guru",
+        "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_bigger.png"
+      },
+      "text": "JUST IN: 🇰🇷 South Korea's national AI data center 'NHN Cloud' hit by cyberattack exploiting Nvidia GPU security flaw.",
+      "lang": "en",
+      "created_at": "2026-12-07T02:57:10.000Z",
+      "metrics": {
+        "likes": 266,
+        "reposts": 55,
+        "replies": 50,
+        "quotes": 14,
+        "views": 63798
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/WatcherGuru/status/2129772175607341281"
+    },
+    {
+      "id": "2129769861668549058",
+      "author": {
+        "id": "1039833297751302144",
+        "handle": "whale_alert",
+        "name": "Whale Alert",
+        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
+      },
+      "text": "💤  A dormant address containing 50 $BTC (2,350,160 USD) has just been activated after 16.9 years!\n\nwhale-alert.io/tx/bitcoin/911…",
+      "lang": "en",
+      "created_at": "2026-12-07T02:47:58.000Z",
+      "metrics": {
+        "likes": 34,
+        "reposts": 2,
+        "replies": 10,
+        "quotes": 0,
+        "views": 26579
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/whale_alert/status/2129769861668549058"
+    },
+    {
+      "id": "2129769859303034893",
+      "author": {
+        "id": "1039833297751302144",
+        "handle": "whale_alert",
+        "name": "Whale Alert",
+        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
+      },
+      "text": "💤  A dormant address containing 50 $BTC (2,350,160 USD) has just been activated after 17.0 years!\n\nwhale-alert.io/tx/bitcoin/709…",
+      "lang": "en",
+      "created_at": "2026-12-07T02:47:58.000Z",
+      "metrics": {
+        "likes": 49,
+        "reposts": 3,
+        "replies": 5,
+        "quotes": 0,
+        "views": 22347
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/whale_alert/status/2129769859303034893"
+    },
+    {
+      "id": "2129769112805036096",
+      "author": {
+        "id": "1323762343302615040",
+        "handle": "BSCNews",
+        "name": "BSCN",
+        "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_bigger.jpg"
+      },
+      "text": "Bitcoin miners are panic selling $BTC.\n\nBitcoin miner and treasury firm, Hut8, has sent ~$142.67M worth of $BTC to the @FalconXGlobal exchange, presumably to dump.\n\nBitcoin mining has never been less profitable than right now.",
+      "lang": null,
+      "created_at": "2026-12-07T02:45:00.000Z",
+      "metrics": {
+        "likes": 18,
+        "reposts": 2,
+        "replies": 5,
+        "quotes": 0,
+        "views": 4480
+      },
+      "media": {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY2SzslXIAAlHqB.jpg",
+        "width": 1200,
+        "height": 600,
+        "count": 1
+      },
+      "link_title": null,
+      "url": "https://x.com/BSCNews/status/2129769112805036096"
+    },
+    {
+      "id": "2129768766091456922",
+      "author": {
+        "id": "963767159536209921",
+        "handle": "TheBlockCo",
+        "name": "The Block",
+        "avatar": "https://pbs.twimg.com/profile_images/1944749695525425152/9babG7Df_bigger.jpg"
+      },
+      "text": "THE BLOCK: Coinbase CEO Brian Armstrong said recent cryptography breakthroughs don't create a practical attack vector today but \"accelerate the timeline to upgrade by quite a bit.\"\n\nArmstrong also argued that AI is more likely to use cryptocurrency than legacy fiat systems controlled by humans. \"Cryptocurrency can be upgraded more quickly and you can reason about the risks since it's all transparent onchain,\" he added. $COIN",
+      "lang": "en",
+      "created_at": "2026-12-07T02:43:37.000Z",
+      "metrics": {
+        "likes": 7,
+        "reposts": 1,
+        "replies": 2,
+        "quotes": 0,
+        "views": 4076
+      },
+      "media": {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY51X_vaEAAfUdk.jpg",
+        "width": 1695,
+        "height": 1695,
+        "count": 2
+      },
+      "link_title": null,
+      "url": "https://x.com/TheBlockCo/status/2129768766091456922"
+    },
+    {
+      "id": "2129768609077424224",
+      "author": {
+        "id": "341746855",
+        "handle": "pete_rizzo_",
+        "name": "The Bitcoin Historian",
+        "avatar": "https://pbs.twimg.com/profile_images/2011439030156836864/-z_VFH_H_bigger.jpg"
+      },
+      "text": "JUST IN: CYPHERPUNK LEGEND ADAM BACK JUST SAID ABSOLUTELY NO ONE SHOULD BE SELLING #BITCOIN BECAUSE OF QUANTUM\n\n\"BTC IS WORKING ON AN AI/PQ UPGRADE\"\n\nPROPOSALS WILL BE FINAL BY JANUARY\n\nTHE MAN SATOSHI CITED IN THE WHITEPAPER ISN'T SELLING A SINGLE SAT –– HE IS BUYING DAILY\n\nHE BELIEVES THE NETWORK WILL UPGRADE QUICKLY NEXT YEAR\n\nSTOP PANICKING. THIS DIP IS TEMPORARY 🔥",
+      "lang": "en",
+      "created_at": "2026-12-07T02:43:00.000Z",
+      "metrics": {
+        "likes": 53,
+        "reposts": 10,
+        "replies": 7,
+        "quotes": 0,
+        "views": 3109
+      },
+      "media": {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY5VjfIWQAE0L_l.jpg",
+        "width": 1079,
+        "height": 1079,
+        "count": 2
+      },
+      "link_title": null,
+      "url": "https://x.com/pete_rizzo_/status/2129768609077424224"
+    },
+    {
+      "id": "2129768024312103057",
+      "author": {
+        "id": "910110294625492992",
+        "handle": "kucoincom",
+        "name": "KuCoin",
+        "avatar": "https://pbs.twimg.com/profile_images/1972890046127841281/bpmkOcE-_bigger.jpg"
+      },
+      "text": "A faint whistle, a glowing lantern and a headlamp coming through the snow. Something is pulling into the station on #KuCoin.\n\n#KuKusWinter",
+      "lang": null,
+      "created_at": "2026-12-07T02:40:40.000Z",
+      "metrics": {
+        "likes": 7,
+        "reposts": 0,
+        "replies": 1,
+        "quotes": 1,
+        "views": 11082
+      },
+      "media": {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY50uAFbkAA9nsp.jpg",
+        "width": 1080,
+        "height": 1080,
+        "count": 1
+      },
+      "link_title": null,
+      "url": "https://x.com/kucoincom/status/2129768024312103057"
+    },
+    {
+      "id": "2129765578734784523",
+      "author": {
+        "id": "2207129125",
+        "handle": "Cointelegraph",
+        "name": "Cointelegraph",
+        "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_bigger.jpg"
+      },
+      "text": "⚡️ TODAY: Robert Kiyosaki says new tech called \"Espresso\" may protect crypto assets, but he'll stick with real estate, gold, silver and oil because he's \"old and old fashioned.\"",
+      "lang": null,
+      "created_at": "2026-12-07T02:30:57.000Z",
+      "metrics": {
+        "likes": 86,
+        "reposts": 6,
+        "replies": 31,
+        "quotes": 2,
+        "views": 20061
+      },
+      "media": {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY5ygH0WwAATXDi.jpg",
+        "width": 1024,
+        "height": 1024,
+        "count": 2
+      },
+      "link_title": null,
+      "url": "https://x.com/Cointelegraph/status/2129765578734784523"
+    },
+    {
+      "id": "2129765340045578501",
+      "author": {
+        "id": "1333467482",
+        "handle": "CoinDesk",
+        "name": "CoinDesk",
+        "avatar": "https://pbs.twimg.com/profile_images/1840920544608165896/niPELF6e_bigger.jpg"
+      },
+      "text": "Could Bitcoin and Ethereum break overnight?\n\n@avichal tells @renato_mariotti that a lot of well-designed systems have already thought about this: \"If one breaks, well, you still have the other one as a fail-safe.\"",
+      "lang": null,
+      "created_at": "2026-12-07T02:30:00.000Z",
+      "metrics": {
+        "likes": 12,
+        "reposts": 1,
+        "replies": 8,
+        "quotes": 0,
+        "views": 13164
+      },
+      "media": {
+        "type": "video",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2129703053200674816/img/f1fXhGEM30CeSoJW.jpg",
+        "width": 1920,
+        "height": 1080,
+        "count": 1
+      },
+      "link_title": null,
+      "url": "https://x.com/CoinDesk/status/2129765340045578501"
+    },
+    {
+      "id": "2129763568136462736",
+      "author": {
+        "id": "1039833297751302144",
+        "handle": "whale_alert",
+        "name": "Whale Alert",
+        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
+      },
+      "text": "💤  A dormant address containing 50 $BTC (2,354,032 USD) has just been activated after 16.9 years!\n\nwhale-alert.io/tx/bitcoin/541…",
+      "lang": "en",
+      "created_at": "2026-12-07T02:22:58.000Z",
+      "metrics": {
+        "likes": 51,
+        "reposts": 2,
+        "replies": 15,
+        "quotes": 1,
+        "views": 31042
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/whale_alert/status/2129763568136462736"
+    },
+    {
+      "id": "2129763503867113911",
+      "author": {
+        "id": "1039833297751302144",
+        "handle": "whale_alert",
+        "name": "Whale Alert",
+        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
+      },
+      "text": "💤  A dormant address containing 50 $BTC (2,354,032 USD) has just been activated after 16.9 years!\n\nwhale-alert.io/tx/bitcoin/c9b…",
+      "lang": "en",
+      "created_at": "2026-12-07T02:22:43.000Z",
+      "metrics": {
+        "likes": 63,
+        "reposts": 3,
+        "replies": 8,
+        "quotes": 0,
+        "views": 26358
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/whale_alert/status/2129763503867113911"
+    },
+    {
+      "id": "2129761038296113209",
+      "author": {
+        "id": "2207129125",
+        "handle": "Cointelegraph",
+        "name": "Cointelegraph",
+        "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_bigger.jpg"
+      },
+      "text": "🚨 NOW: LG Energy Solution has shut down production at all its plants worldwide after a weekend cyberattack, Bloomberg reports.",
+      "lang": null,
+      "created_at": "2026-12-07T02:12:55.000Z",
+      "metrics": {
+        "likes": 60,
+        "reposts": 10,
+        "replies": 11,
+        "quotes": 4,
+        "views": 18593
+      },
+      "media": {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY5uXIpbMAAKqlo.jpg",
+        "width": 1866,
+        "height": 1232,
+        "count": 1
+      },
+      "link_title": null,
+      "url": "https://x.com/Cointelegraph/status/2129761038296113209"
+    },
+    {
+      "id": "2129760243630621051",
+      "author": {
+        "id": "111533746",
+        "handle": "WuBlockchain",
+        "name": "Wu Blockchain",
+        "avatar": "https://pbs.twimg.com/profile_images/1763570636201615360/fuFapqAI_bigger.jpg"
+      },
+      "text": "Binance Moves $15 Billion in BTC to New SegWit Addresses as Quantum-Exposed Bitcoin Falls 3.7% in a Week\n\nAccording to Galaxy Research, Bitcoin holders are moving their assets to hashed addresses where public keys have not been exposed to mitigate quantum computing and AI threats. In addition to early miners, Binance has moved 340,525.76 BTC (worth approximately $15 billion) into eight new hashed SegWit addresses. The amount of quantum-exposed BTC has declined by 3.7% over the past week to less than 7 million BTC.",
+      "lang": "en",
+      "created_at": "2026-12-07T02:09:45.000Z",
+      "metrics": {
+        "likes": 34,
+        "reposts": 4,
+        "replies": 15,
+        "quotes": 0,
+        "views": 8692
+      },
+      "media": {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY5tnbPbkAAJv6C.jpg",
+        "width": 2048,
+        "height": 1246,
+        "count": 1
+      },
+      "link_title": null,
+      "url": "https://x.com/WuBlockchain/status/2129760243630621051"
+    },
+    {
+      "id": "2129760052542410953",
+      "author": {
+        "id": "1323762343302615040",
+        "handle": "BSCNews",
+        "name": "BSCN",
+        "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_bigger.jpg"
+      },
+      "text": "🇺🇸 DEC 18: Four House Democrats have asked the OCC to withhold final approval of World Liberty Financial's bank charter. Regulators have until December 18 to answer.",
+      "lang": null,
+      "created_at": "2026-12-07T02:09:00.000Z",
+      "metrics": {
+        "likes": 32,
+        "reposts": 4,
+        "replies": 2,
+        "quotes": 0,
+        "views": 6127
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/BSCNews/status/2129760052542410953"
+    },
+    {
+      "id": "2129758020057849919",
+      "author": {
+        "id": "2207129125",
+        "handle": "Cointelegraph",
+        "name": "Cointelegraph",
+        "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_bigger.jpg"
+      },
+      "text": "🚨 LATEST: Standard Chartered has restored mobile banking in Singapore, Hong Kong and other markets after it shut down digital services as a precaution to add security measures.",
+      "lang": null,
+      "created_at": "2026-12-07T02:00:55.000Z",
+      "metrics": {
+        "likes": 53,
+        "reposts": 5,
+        "replies": 10,
+        "quotes": 0,
+        "views": 18748
+      },
+      "media": {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY5roVjWEAAp_TP.png",
+        "width": 680,
+        "height": 680,
+        "count": 1
+      },
+      "link_title": null,
+      "url": "https://x.com/Cointelegraph/status/2129758020057849919"
+    },
+    {
+      "id": "2129757793649352940",
+      "author": {
+        "id": "910110294625492992",
+        "handle": "kucoincom",
+        "name": "KuCoin",
+        "avatar": "https://pbs.twimg.com/profile_images/1972890046127841281/bpmkOcE-_bigger.jpg"
+      },
+      "text": "24H Top 5 Gainers on #KuCoin (December 7, 2026)\n\n1. XMN - $0.0004537 (+198.04%)\n2. AVAAI - $0.01504 (+180.97%)\n3. WELL - $0.002476 (+149.15%)\n4. ERA - $0.05784 (+44.67%)\n5. DN - $0.004595 (+43.20%)\n\nCheck Out and Sign Up on KuCoin!\n\n#Ku24hour",
+      "lang": null,
+      "created_at": "2026-12-07T02:00:01.000Z",
+      "metrics": {
+        "likes": 3,
+        "reposts": 2,
+        "replies": 1,
+        "quotes": 0,
+        "views": 11987
+      },
+      "media": {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY5omFkacAAGht7.jpg",
+        "width": 4096,
+        "height": 4096,
+        "count": 1
+      },
+      "link_title": null,
+      "url": "https://x.com/kucoincom/status/2129757793649352940"
+    },
+    {
+      "id": "2129757791589982450",
+      "author": {
+        "id": "1387497871751196672",
+        "handle": "WatcherGuru",
+        "name": "Watcher Guru",
+        "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_bigger.png"
+      },
+      "text": "JUST IN: 🇺🇸 US stock exchanges Nasdaq and NYSE Arca officially begin trading 23 hours a day, 5 days a week.",
+      "lang": "en",
+      "created_at": "2026-12-07T02:00:01.000Z",
+      "metrics": {
+        "likes": 2996,
+        "reposts": 367,
+        "replies": 183,
+        "quotes": 81,
+        "views": 209759
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/WatcherGuru/status/2129757791589982450"
+    },
+    {
+      "id": "2129756138010706210",
+      "author": {
+        "id": "1039833297751302144",
+        "handle": "whale_alert",
+        "name": "Whale Alert",
+        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
+      },
+      "text": "💤  A dormant address containing 50 $BTC (2,313,432 USD) has just been activated after 17.0 years!\n\nwhale-alert.io/tx/bitcoin/cd7…",
+      "lang": "en",
+      "created_at": "2026-12-07T01:53:26.000Z",
+      "metrics": {
+        "likes": 79,
+        "reposts": 3,
+        "replies": 9,
+        "quotes": 3,
+        "views": 35906
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/whale_alert/status/2129756138010706210"
+    },
+    {
+      "id": "2129754864389394543",
+      "author": {
+        "id": "1039833297751302144",
+        "handle": "whale_alert",
+        "name": "Whale Alert",
+        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
+      },
+      "text": "💤  A dormant address containing 50 $BTC (2,308,444 USD) has just been activated after 16.9 years!\n\nwhale-alert.io/tx/bitcoin/a8c…",
+      "lang": "en",
+      "created_at": "2026-12-07T01:48:23.000Z",
+      "metrics": {
+        "likes": 71,
+        "reposts": 4,
+        "replies": 9,
+        "quotes": 0,
+        "views": 32653
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/whale_alert/status/2129754864389394543"
+    },
+    {
+      "id": "2129753322727055445",
+      "author": {
+        "id": "910110294625492992",
+        "handle": "kucoincom",
+        "name": "KuCoin",
+        "avatar": "https://pbs.twimg.com/profile_images/1972890046127841281/bpmkOcE-_bigger.jpg"
+      },
+      "text": "Always great having our Global Brand Ambassador, @adam_scott_golf, join us at the KuCoin hospitality pavilion at the Australian Open in Melbourne—making the day even more special! ⛳\n\nGood vibes, great golf, and an awesome day all around.\n\n#BuiltToLast #KuCoin #KuCoinEvents",
+      "lang": null,
+      "created_at": "2026-12-07T01:42:15.000Z",
+      "metrics": {
+        "likes": 2,
+        "reposts": 0,
+        "replies": 2,
+        "quotes": 0,
+        "views": 10337
+      },
+      "media": {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY5lJChb0AAaSeQ.jpg",
+        "width": 1620,
+        "height": 1080,
+        "count": 4
+      },
+      "link_title": null,
+      "url": "https://x.com/kucoincom/status/2129753322727055445"
+    },
+    {
+      "id": "2129751748038308201",
+      "author": {
+        "id": "1323762343302615040",
+        "handle": "BSCNews",
+        "name": "BSCN",
+        "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_bigger.jpg"
+      },
+      "text": "Crypto exec names 10 coins \"worth buying\".\n\n@bensimpsonau, the founder of intelligence platform and @Coinbase partner @shiftinvest, has shared 10 digital assets he is bullish on.\n\nThe list includes but is not limited to...\n\n- @NEARProtocol $NEAR\n- @chainlink $LINK\n- @Zcash $ZEC",
+      "lang": null,
+      "created_at": "2026-12-07T01:36:00.000Z",
+      "metrics": {
+        "likes": 25,
+        "reposts": 2,
+        "replies": 5,
+        "quotes": 0,
+        "views": 6666
+      },
+      "media": {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY2SIIJWEAAz07L.jpg",
+        "width": 1200,
+        "height": 600,
+        "count": 1
+      },
+      "link_title": null,
+      "url": "https://x.com/BSCNews/status/2129751748038308201"
+    },
+    {
+      "id": "2129751340305858672",
+      "author": {
+        "id": "1039833297751302144",
+        "handle": "whale_alert",
+        "name": "Whale Alert",
+        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
+      },
+      "text": "🚨 🚨 🚨 🚨 🚨 🚨  130,000,000 $USDT (130,145,795 USD) transferred from #Bitfinex to Tether Treasury\n\nwhale-alert.io/tx/tron/b4a9da…",
+      "lang": "en",
+      "created_at": "2026-12-07T01:34:23.000Z",
+      "metrics": {
+        "likes": 32,
+        "reposts": 2,
+        "replies": 8,
+        "quotes": 1,
+        "views": 35293
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/whale_alert/status/2129751340305858672"
+    },
+    {
+      "id": "2129750479697576399",
+      "author": {
+        "id": "2207129125",
+        "handle": "Cointelegraph",
+        "name": "Cointelegraph",
+        "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_bigger.jpg"
+      },
+      "text": "🚨 LATEST: Michael Saylor says \"Bitcoin is secure today\" and the Quantum Transition aims to give holders new ways to protect their BTC, not force a migration.",
+      "lang": null,
+      "created_at": "2026-12-07T01:30:57.000Z",
+      "metrics": {
+        "likes": 295,
+        "reposts": 23,
+        "replies": 52,
+        "quotes": 8,
+        "views": 26333
+      },
+      "media": {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY5kxHhXAAAqEzv.jpg",
+        "width": 1179,
+        "height": 1162,
+        "count": 2
+      },
+      "link_title": null,
+      "url": "https://x.com/Cointelegraph/status/2129750479697576399"
+    },
+    {
+      "id": "2129749550944403834",
+      "author": {
+        "id": "1039833297751302144",
+        "handle": "whale_alert",
+        "name": "Whale Alert",
+        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
+      },
+      "text": "💤  A dormant address containing 50 $BTC (2,303,691 USD) has just been activated after 17.0 years!\n\nwhale-alert.io/tx/bitcoin/315…",
+      "lang": "en",
+      "created_at": "2026-12-07T01:27:16.000Z",
+      "metrics": {
+        "likes": 50,
+        "reposts": 6,
+        "replies": 7,
+        "quotes": 0,
+        "views": 30997
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/whale_alert/status/2129749550944403834"
+    },
+    {
+      "id": "2129745853178851348",
+      "author": {
+        "id": "1169095068164050945",
+        "handle": "coinglass_com",
+        "name": "CoinGlass",
+        "avatar": "https://pbs.twimg.com/profile_images/1945684933923778560/TuhLDWtF_bigger.jpg"
+      },
+      "text": "Funding rates turning negative\n\nlegend.coinglass.com/chart",
+      "lang": "en",
+      "created_at": "2026-12-07T01:12:34.000Z",
+      "metrics": {
+        "likes": 173,
+        "reposts": 9,
+        "replies": 16,
+        "quotes": 1,
+        "views": 16458
+      },
+      "media": {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/HY5gfACWwAAlpIo.jpg",
+        "width": 2158,
+        "height": 1258,
+        "count": 1
+      },
+      "link_title": null,
+      "url": "https://x.com/coinglass_com/status/2129745853178851348"
+    },
+    {
+      "id": "2129745542783918483",
+      "author": {
+        "id": "988992203568562176",
+        "handle": "LunarCrush",
+        "name": "LunarCrush",
+        "avatar": "https://pbs.twimg.com/profile_images/2120665120766668800/Ko5BDPdo_bigger.jpg"
+      },
+      "text": "Attention on Bitcoin and much of crypto has been accelerated by fears over quantum and AI. It’s an incredible thing to see social mentions across all coins increase by +12.3% this weekend.\n\nProblems are being solved and the community has sprung back in a major way.\n\n🚀🌕",
+      "lang": null,
+      "created_at": "2026-12-07T01:11:20.000Z",
+      "metrics": {
+        "likes": 5,
+        "reposts": 0,
+        "replies": 1,
+        "quotes": 0,
+        "views": 2807
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/LunarCrush/status/2129745542783918483"
+    },
+    {
+      "id": "2129743455463125086",
+      "author": {
+        "id": "946431618444677120",
+        "handle": "CryptoAmb",
+        "name": "AMBCrypto",
+        "avatar": "https://pbs.twimg.com/profile_images/1732316886812286976/FIDT4VAD_bigger.jpg"
+      },
+      "text": "BNB Chain has overtaken Ethereum in tokenized U.S. Treasuries, attracting $4.39 billion against ETH’s $4.31 billion.\n\nBut this shift signals something bigger than a change in blockchain rankings.",
+      "lang": null,
+      "created_at": "2026-12-07T01:03:03.000Z",
+      "metrics": {
+        "likes": 2,
+        "reposts": 0,
+        "replies": 2,
+        "quotes": 0,
+        "views": 358
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/CryptoAmb/status/2129743455463125086"
+    },
     {
       "id": "2129743191993704906",
       "author": {
@@ -336,15 +1142,15 @@
         "name": "The Bitcoin Historian",
         "avatar": "https://pbs.twimg.com/profile_images/2011439030156836864/-z_VFH_H_bigger.jpg"
       },
-      "text": "FACT: SATOSHI NAKAMOTO EXPLAINED HOW #BITCOIN COULD SURVIVE QUANTUM COMPUTING AT $0.01, OVER 16 YEARS AGO\n\n\"IF SHA-256 BECAME COMPLETELY BROKEN, WE COULD COME TO SOME AGREEMENT ABOUT THE HONEST BLOCKCHAIN\"\n\n\"WE COULD CONTINUE WITH A NEW HASH FUNCTION\"\n\n\"WE COULD TRANSITION TO A",
-      "lang": null,
+      "text": "FACT: SATOSHI NAKAMOTO EXPLAINED HOW #BITCOIN COULD SURVIVE QUANTUM COMPUTING AT $0.01, OVER 16 YEARS AGO\n\n\"IF SHA-256 BECAME COMPLETELY BROKEN, WE COULD COME TO SOME AGREEMENT ABOUT THE HONEST BLOCKCHAIN\"\n\n\"WE COULD CONTINUE WITH A NEW HASH FUNCTION\"\n\n\"WE COULD TRANSITION TO A NEW HASH IN AN ORDERLY WAY. EVERYONE WOULD UPGRADE.\"\n\n\"THE SOFTWARE COULD SAVE THE NEW HASH OF ALL THE OLD BLOCKS TO MAKE SURE A DIFFERENT WITH THE SAME OLD HASH CAN'T BE USED\"\n\nTHIS ATTACK IS COMPLETE AND TOTAL FUD\n\nHODL 🚀",
+      "lang": "en",
       "created_at": "2026-12-07T01:02:00.000Z",
       "metrics": {
-        "likes": 3,
-        "reposts": 3,
-        "replies": 0,
-        "quotes": 0,
-        "views": 855
+        "likes": 137,
+        "reposts": 28,
+        "replies": 16,
+        "quotes": 3,
+        "views": 8045
       },
       "media": {
         "type": "photo",
@@ -368,11 +1174,11 @@
       "lang": null,
       "created_at": "2026-12-07T01:00:59.000Z",
       "metrics": {
-        "likes": 11,
-        "reposts": 2,
-        "replies": 0,
-        "quotes": 0,
-        "views": 9535
+        "likes": 399,
+        "reposts": 37,
+        "replies": 40,
+        "quotes": 6,
+        "views": 31131
       },
       "media": {
         "type": "photo",
@@ -392,15 +1198,15 @@
         "name": "KuCoin",
         "avatar": "https://pbs.twimg.com/profile_images/1972890046127841281/bpmkOcE-_bigger.jpg"
       },
-      "text": "KuKu has explored the galaxy, discovered new opportunities, and found something special along the way.\nBut there’s still room for more astronauts aboard!\nThere’s still time!\n🎁 20,000 USDT Total Prize Pool\n🏆 200 Winners\n💰 100 USDT Futures Airdrop per Winner\n🔥 Your Mission:\n1️⃣ Register for a new KuCoin account.\n2️⃣ Complete a trade of at least 200 USDT.\n\n👉 JOIN THE ADVENTURE NOW! kucoin.com/campaigns/Cryp…",
-      "lang": "en",
+      "text": "KuKu has explored the galaxy, discovered new opportunities, and found something special along the way.\nBut there’s still room for more astronauts aboard!\nThere’s still time!\n🎁 20,000 USDT Total Prize Pool\n🏆 200 Winners\n💰 100 USDT Futures Airdrop per Winner\n🔥 Your Mission:\n1️⃣",
+      "lang": null,
       "created_at": "2026-12-07T01:00:01.000Z",
       "metrics": {
-        "likes": 3,
+        "likes": 12,
         "reposts": 1,
-        "replies": 0,
+        "replies": 2,
         "quotes": 0,
-        "views": 8084
+        "views": 13246
       },
       "media": {
         "type": "photo",
@@ -420,41 +1226,25 @@
         "name": "The Defiant",
         "avatar": "https://pbs.twimg.com/profile_images/1702688899326160896/WomGTNnX_bigger.jpg"
       },
-      "text": "KAIROS RESEARCH: ONLY 9.7% OF ABOUT $2 BILLION IN $BTC THAT MOVED AFTER 7+ YEARS OF DORMANCY REACHED WALLETS IT IDENTIFIED AS EXCHANGES.\n\nRoughly 88% remained in unlabeled wallets. Exchange deposits aren’t proof of sales.\n\nRead more here:",
-      "lang": null,
+      "text": "KAIROS RESEARCH: ONLY 9.7% OF ABOUT $2 BILLION IN $BTC THAT MOVED AFTER 7+ YEARS OF DORMANCY REACHED WALLETS IT IDENTIFIED AS EXCHANGES.\n\nRoughly 88% remained in unlabeled wallets. Exchange deposits aren’t proof of sales.\n\nRead more here:\nthedefiant.io/news/markets/k…",
+      "lang": "en",
       "created_at": "2026-12-07T01:00:00.000Z",
       "metrics": {
-        "likes": 1,
+        "likes": 3,
         "reposts": 0,
-        "replies": 0,
+        "replies": 1,
         "quotes": 0,
-        "views": 405
+        "views": 1499
       },
-      "media": null,
-      "link_title": null,
+      "media": {
+        "type": "link",
+        "url": "https://pbs.twimg.com/news_img/2129742590845087745/Oz_LW_xo?format=jpg&name=orig",
+        "width": 2048,
+        "height": 1152,
+        "count": 1
+      },
+      "link_title": "Kairos Traces 9.7% of Reactivated BTC to Exchanges",
       "url": "https://x.com/DefiantNews/status/2129742689126216082"
-    },
-    {
-      "id": "2129742188321857784",
-      "author": {
-        "id": "1039833297751302144",
-        "handle": "whale_alert",
-        "name": "Whale Alert",
-        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
-      },
-      "text": "💤  A dormant address containing 50 $BTC (2,315,816 USD) has just been activated after 16.9 years!\n\nwhale-alert.io/tx/bitcoin/94d…",
-      "lang": "en",
-      "created_at": "2026-12-07T00:58:01.000Z",
-      "metrics": {
-        "likes": 18,
-        "reposts": 1,
-        "replies": 3,
-        "quotes": 1,
-        "views": 19360
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/whale_alert/status/2129742188321857784"
     },
     {
       "id": "2129742184761147899",
@@ -465,14 +1255,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_bigger.jpg"
       },
       "text": "📉 BEARISH: CoinEx founder Haipo Yang says $BTC will bottom between $20,000 and $30,000, most likely in Q3 2027. \"Wave C has only just begun.\"",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-07T00:58:00.000Z",
       "metrics": {
-        "likes": 3,
-        "reposts": 1,
-        "replies": 1,
-        "quotes": 0,
-        "views": 3228
+        "likes": 35,
+        "reposts": 4,
+        "replies": 5,
+        "quotes": 1,
+        "views": 6911
       },
       "media": null,
       "link_title": null,
@@ -486,47 +1276,25 @@
         "name": "The Defiant",
         "avatar": "https://pbs.twimg.com/profile_images/1702688899326160896/WomGTNnX_bigger.jpg"
       },
-      "text": "BITCOIN LOGS NINTH STRAIGHT DOWN WEEK ON @bitfinex, TYING ITS 2022 STREAK\n\nOn @coinbase, bitcoin closed at $46,390.51, down 22.6% from the prior week’s close and 46.4% from its last close before the streak.\n\nRead more here:",
-      "lang": null,
+      "text": "BITCOIN LOGS NINTH STRAIGHT DOWN WEEK ON @bitfinex, TYING ITS 2022 STREAK\n\nOn @coinbase, bitcoin closed at $46,390.51, down 22.6% from the prior week’s close and 46.4% from its last close before the streak.\n\nRead more here:\nthedefiant.io/news/markets/b…",
+      "lang": "en",
       "created_at": "2026-12-07T00:49:00.000Z",
       "metrics": {
-        "likes": 1,
+        "likes": 4,
         "reposts": 0,
-        "replies": 0,
+        "replies": 1,
         "quotes": 0,
-        "views": 729
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/DefiantNews/status/2129739920386527469"
-    },
-    {
-      "id": "2129739553808462202",
-      "author": {
-        "id": "1337780902680809474",
-        "handle": "DocumentingBTC",
-        "name": "Documenting ₿itcoin 📄",
-        "avatar": "https://pbs.twimg.com/profile_images/1369025687743500288/-4tdBSu5_bigger.jpg"
-      },
-      "text": "This explains why @ElonMusk likes Bitcoin",
-      "lang": "en",
-      "created_at": "2026-12-07T00:47:32.000Z",
-      "metrics": {
-        "likes": 24,
-        "reposts": 7,
-        "replies": 4,
-        "quotes": 0,
-        "views": 4097
+        "views": 1654
       },
       "media": {
-        "type": "video",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2129739511890399233/img/FeB1UNhzIZNcBDKK.jpg",
-        "width": 1080,
-        "height": 1920,
+        "type": "link",
+        "url": "https://pbs.twimg.com/news_img/2129739927919419392/Nr9G8gZY?format=jpg&name=orig",
+        "width": 2048,
+        "height": 1152,
         "count": 1
       },
-      "link_title": null,
-      "url": "https://x.com/DocumentingBTC/status/2129739553808462202"
+      "link_title": "Bitcoin Posts Ninth Straight Weekly Loss, Tying 2022 Run",
+      "url": "https://x.com/DefiantNews/status/2129739920386527469"
     },
     {
       "id": "2129738792747794630",
@@ -536,15 +1304,15 @@
         "name": "Wu Blockchain",
         "avatar": "https://pbs.twimg.com/profile_images/1763570636201615360/fuFapqAI_bigger.jpg"
       },
-      "text": "Over 43,000 BTC Dormant for at Least 7 Years Have Awoken Since December 3, With Only 9.7% Sent to Exchanges\n\nAccording to Kairos Research, 43,079 BTC worth approximately $2 billion that had been dormant for at least seven years have awoken since December 3, with the number of",
-      "lang": null,
+      "text": "Over 43,000 BTC Dormant for at Least 7 Years Have Awoken Since December 3, With Only 9.7% Sent to Exchanges\n\nAccording to Kairos Research, 43,079 BTC worth approximately $2 billion that had been dormant for at least seven years have awoken since December 3, with the number of reactivated wallets setting new records for three consecutive days. After tracing transaction outputs for up to ten hops, Kairos Research found that only about 4,181 BTC (9.7%) reached exchanges, including approximately 1,650 BTC to Coinbase and 989 BTC to Kraken. Another 681 BTC went to custodians, while the remaining 88% still sits in unlabeled wallets. Kairos Research noted that this wave of old bitcoin movements looks more like reshuffling than selling.",
+      "lang": "en",
       "created_at": "2026-12-07T00:44:31.000Z",
       "metrics": {
-        "likes": 24,
-        "reposts": 5,
-        "replies": 13,
-        "quotes": 0,
-        "views": 6187
+        "likes": 52,
+        "reposts": 9,
+        "replies": 27,
+        "quotes": 1,
+        "views": 10744
       },
       "media": {
         "type": "photo",
@@ -568,11 +1336,11 @@
       "lang": null,
       "created_at": "2026-12-07T00:40:53.000Z",
       "metrics": {
-        "likes": 28,
-        "reposts": 4,
-        "replies": 10,
-        "quotes": 2,
-        "views": 15930
+        "likes": 172,
+        "reposts": 14,
+        "replies": 28,
+        "quotes": 3,
+        "views": 31683
       },
       "media": {
         "type": "photo",
@@ -592,41 +1360,25 @@
         "name": "The Defiant",
         "avatar": "https://pbs.twimg.com/profile_images/1702688899326160896/WomGTNnX_bigger.jpg"
       },
-      "text": "ETHLABS AND @ethereumfndn ARE BUILDING SMART ACCOUNTS TO USE POST-QUANTUM SIGNATURES WITHOUT AN @ethereum UPGRADE\n\nSeparately, Bermuda says its post-quantum Safe variant is live in unaudited alpha on mainnet and @gnosischain.\n\nRead more here:",
-      "lang": null,
+      "text": "ETHLABS AND @ethereumfndn ARE BUILDING SMART ACCOUNTS TO USE POST-QUANTUM SIGNATURES WITHOUT AN @ethereum UPGRADE\n\nSeparately, Bermuda says its post-quantum Safe variant is live in unaudited alpha on mainnet and @gnosischain.\n\nRead more here:\nthedefiant.io/news/security/…",
+      "lang": "en",
       "created_at": "2026-12-07T00:38:00.000Z",
       "metrics": {
-        "likes": 0,
+        "likes": 9,
         "reposts": 0,
-        "replies": 0,
+        "replies": 2,
         "quotes": 0,
-        "views": 902
+        "views": 1941
       },
-      "media": null,
-      "link_title": null,
+      "media": {
+        "type": "link",
+        "url": "https://pbs.twimg.com/news_img/2129736267189321728/lMGIShVX?format=jpg&name=orig",
+        "width": 2048,
+        "height": 1152,
+        "count": 1
+      },
+      "link_title": "Ethlabs Maps a Path to Post-Quantum Ethereum Accounts",
       "url": "https://x.com/DefiantNews/status/2129737152175210724"
-    },
-    {
-      "id": "2129737067814920677",
-      "author": {
-        "id": "1039833297751302144",
-        "handle": "whale_alert",
-        "name": "Whale Alert",
-        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
-      },
-      "text": "💤  A dormant address containing 50 $BTC (2,331,196 USD) has just been activated after 16.9 years!\n\nwhale-alert.io/tx/bitcoin/7bb…",
-      "lang": "en",
-      "created_at": "2026-12-07T00:37:40.000Z",
-      "metrics": {
-        "likes": 44,
-        "reposts": 4,
-        "replies": 13,
-        "quotes": 1,
-        "views": 27937
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/whale_alert/status/2129737067814920677"
     },
     {
       "id": "2129735378290536861",
@@ -640,11 +1392,11 @@
       "lang": null,
       "created_at": "2026-12-07T00:30:57.000Z",
       "metrics": {
-        "likes": 85,
-        "reposts": 5,
-        "replies": 9,
-        "quotes": 2,
-        "views": 18809
+        "likes": 173,
+        "reposts": 14,
+        "replies": 16,
+        "quotes": 3,
+        "views": 26512
       },
       "media": {
         "type": "photo",
@@ -664,24 +1416,18 @@
         "name": "BSCN",
         "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_bigger.jpg"
       },
-      "text": "How did @pepecoineth $PEPE rise to be worth billions, without a single product or roadmap?\n\nbsc.news/post/pepe-valu…",
-      "lang": "en",
+      "text": "How did @pepecoineth $PEPE rise to be worth billions, without a single product or roadmap?",
+      "lang": null,
       "created_at": "2026-12-07T00:25:00.000Z",
       "metrics": {
-        "likes": 32,
-        "reposts": 0,
-        "replies": 1,
-        "quotes": 1,
-        "views": 5037
+        "likes": 68,
+        "reposts": 3,
+        "replies": 3,
+        "quotes": 3,
+        "views": 7229
       },
-      "media": {
-        "type": "link",
-        "url": "https://pbs.twimg.com/news_img/2129733924230164481/PY5R1GBK?format=jpg&name=orig",
-        "width": 1600,
-        "height": 900,
-        "count": 1
-      },
-      "link_title": "No Roadmap, No Utility, No Problem: How Does Pepe (PEPE) Derive Value Without a Product?",
+      "media": null,
+      "link_title": null,
       "url": "https://x.com/BSCNews/status/2129733880055836918"
     },
     {
@@ -696,11 +1442,11 @@
       "lang": "en",
       "created_at": "2026-12-07T00:21:56.000Z",
       "metrics": {
-        "likes": 46,
-        "reposts": 3,
-        "replies": 20,
+        "likes": 79,
+        "reposts": 4,
+        "replies": 30,
         "quotes": 4,
-        "views": 10846
+        "views": 18663
       },
       "media": {
         "type": "photo",
@@ -724,11 +1470,11 @@
       "lang": "en",
       "created_at": "2026-12-07T00:10:56.000Z",
       "metrics": {
-        "likes": 29,
-        "reposts": 4,
+        "likes": 40,
+        "reposts": 6,
         "replies": 0,
         "quotes": 0,
-        "views": 1702
+        "views": 2330
       },
       "media": {
         "type": "photo",
@@ -741,28 +1487,6 @@
       "url": "https://x.com/SimplyBitcoin/status/2129730342437413174"
     },
     {
-      "id": "2129729978921066690",
-      "author": {
-        "id": "1039833297751302144",
-        "handle": "whale_alert",
-        "name": "Whale Alert",
-        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
-      },
-      "text": "💤  A dormant address containing 50 $BTC (2,327,230 USD) has just been activated after 16.9 years!\n\nwhale-alert.io/tx/bitcoin/d37…",
-      "lang": "en",
-      "created_at": "2026-12-07T00:09:30.000Z",
-      "metrics": {
-        "likes": 64,
-        "reposts": 8,
-        "replies": 11,
-        "quotes": 2,
-        "views": 32078
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/whale_alert/status/2129729978921066690"
-    },
-    {
       "id": "2129727915797754295",
       "author": {
         "id": "1387497871751196672",
@@ -771,14 +1495,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_bigger.png"
       },
       "text": "JUST IN: 🇺🇸 Rep. Thomas Massie says the NSA is trying to restrict AI cryptography research due to government backdoors in encryption and operating systems.",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-07T00:01:18.000Z",
       "metrics": {
-        "likes": 1835,
-        "reposts": 230,
-        "replies": 166,
-        "quotes": 50,
-        "views": 166600
+        "likes": 3551,
+        "reposts": 459,
+        "replies": 215,
+        "quotes": 83,
+        "views": 263016
       },
       "media": {
         "type": "photo",
@@ -802,11 +1526,11 @@
       "lang": null,
       "created_at": "2026-12-07T00:01:01.000Z",
       "metrics": {
-        "likes": 284,
-        "reposts": 30,
-        "replies": 42,
-        "quotes": 10,
-        "views": 23196
+        "likes": 507,
+        "reposts": 56,
+        "replies": 60,
+        "quotes": 15,
+        "views": 32734
       },
       "media": {
         "type": "photo",
@@ -826,15 +1550,15 @@
         "name": "KuCoin",
         "avatar": "https://pbs.twimg.com/profile_images/1972890046127841281/bpmkOcE-_bigger.jpg"
       },
-      "text": "The best seasonal traditions start with the right crew. 🧑‍🤝‍🧑\n\nThere’s no better way to kick off the season than with a $20,000 USDT prize pool. Gather your crew, sign up, and complete a Futures trade to unwrap your 100 USDT.\nReady to claim yours? 🧧\n\n🔗 Unlock your share: kucoin.com/campaigns/Happ…\n\n#KuCoin #HolidayRewards #HappyHolidaysBegin",
-      "lang": "en",
+      "text": "The best seasonal traditions start with the right crew. 🧑‍🤝‍🧑\n\nThere’s no better way to kick off the season than with a $20,000 USDT prize pool. Gather your crew, sign up, and complete a Futures trade to unwrap your 100 USDT.\nReady to claim yours? 🧧\n\n🔗 Unlock your share:",
+      "lang": null,
       "created_at": "2026-12-07T00:00:18.000Z",
       "metrics": {
-        "likes": 3,
+        "likes": 6,
         "reposts": 0,
-        "replies": 2,
+        "replies": 3,
         "quotes": 0,
-        "views": 12253
+        "views": 14035
       },
       "media": {
         "type": "photo",
@@ -854,15 +1578,15 @@
         "name": "Wu Blockchain",
         "avatar": "https://pbs.twimg.com/profile_images/1763570636201615360/fuFapqAI_bigger.jpg"
       },
-      "text": "AI Raises Cryptographic Security Concerns, but Musk Remains Bullish on Bitcoin's Long-Term Prospects\n\nAs AI and superintelligence continue to advance, the security of traditional cryptographic systems is once again drawing attention. Cloudflare CEO Matthew Prince warned that",
-      "lang": null,
+      "text": "AI Raises Cryptographic Security Concerns, but Musk Remains Bullish on Bitcoin's Long-Term Prospects\n\nAs AI and superintelligence continue to advance, the security of traditional cryptographic systems is once again drawing attention. Cloudflare CEO Matthew Prince warned that existing encryption systems face potential risks, while Elon Musk @elonmusk said that bank accounts and cryptocurrencies are not currently under any immediate threat.\n\nOn December 4, at Tesla's annual shareholder meeting, Musk was asked whether he would help investors buy the Bitcoin dip. He said he needed to be cautious about giving investment advice, but remained bullish on Bitcoin's long-term prospects. He described Bitcoin as \"engineered scarcity\" and said it does an excellent job of achieving this.",
+      "lang": "en",
       "created_at": "2026-12-07T00:00:01.000Z",
       "metrics": {
-        "likes": 12,
+        "likes": 16,
         "reposts": 1,
-        "replies": 5,
+        "replies": 6,
         "quotes": 2,
-        "views": 7343
+        "views": 9428
       },
       "media": {
         "type": "video",
@@ -883,14 +1607,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1945684933923778560/TuhLDWtF_bigger.jpg"
       },
       "text": "Good signal.\n\nFeels like chop season from here.🧐🧐",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-06T23:53:02.000Z",
       "metrics": {
-        "likes": 124,
-        "reposts": 4,
-        "replies": 10,
+        "likes": 196,
+        "reposts": 7,
+        "replies": 12,
         "quotes": 1,
-        "views": 11952
+        "views": 18323
       },
       "media": {
         "type": "photo",
@@ -911,40 +1635,18 @@
         "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_bigger.jpg"
       },
       "text": "💵 DATA: $14.7 BILLION has left stablecoins in 30 days, a 4.8% drop, per RootData. Tether's USDT shrank by $5.8 billion and USDC by $3.2 billion.",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T23:52:00.000Z",
       "metrics": {
-        "likes": 18,
-        "reposts": 0,
-        "replies": 3,
+        "likes": 25,
+        "reposts": 1,
+        "replies": 7,
         "quotes": 2,
-        "views": 5899
+        "views": 8119
       },
       "media": null,
       "link_title": null,
       "url": "https://x.com/BSCNews/status/2129725575354810718"
-    },
-    {
-      "id": "2129724413662683189",
-      "author": {
-        "id": "1039833297751302144",
-        "handle": "whale_alert",
-        "name": "Whale Alert",
-        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
-      },
-      "text": "💤  A dormant address containing 50 $BTC (2,320,288 USD) has just been activated after 17.0 years!\n\nwhale-alert.io/tx/bitcoin/85e…",
-      "lang": "en",
-      "created_at": "2026-12-06T23:47:23.000Z",
-      "metrics": {
-        "likes": 108,
-        "reposts": 8,
-        "replies": 14,
-        "quotes": 1,
-        "views": 38310
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/whale_alert/status/2129724413662683189"
     },
     {
       "id": "2129722777619874283",
@@ -958,11 +1660,11 @@
       "lang": null,
       "created_at": "2026-12-06T23:40:53.000Z",
       "metrics": {
-        "likes": 145,
-        "reposts": 19,
-        "replies": 33,
-        "quotes": 4,
-        "views": 26227
+        "likes": 184,
+        "reposts": 26,
+        "replies": 40,
+        "quotes": 7,
+        "views": 32605
       },
       "media": {
         "type": "photo",
@@ -982,41 +1684,25 @@
         "name": "The Defiant",
         "avatar": "https://pbs.twimg.com/profile_images/1702688899326160896/WomGTNnX_bigger.jpg"
       },
-      "text": "U.S. SPOT ETHER ETFs SEE $957M IN NET OUTFLOWS OVER 14 STRAIGHT TRADING DAYS, ABOUT 79% FROM @BlackRock’S $ETHA\n\nFarside Investors’ data show $70M in net outflows on Dec. 4, all from two BlackRock funds.\n\nRead more here:",
-      "lang": null,
+      "text": "U.S. SPOT ETHER ETFs SEE $957M IN NET OUTFLOWS OVER 14 STRAIGHT TRADING DAYS, ABOUT 79% FROM @BlackRock’S $ETHA\n\nFarside Investors’ data show $70M in net outflows on Dec. 4, all from two BlackRock funds.\n\nRead more here:\nthedefiant.io/news/markets/u…",
+      "lang": "en",
       "created_at": "2026-12-06T23:33:00.000Z",
       "metrics": {
-        "likes": 2,
+        "likes": 3,
         "reposts": 0,
         "replies": 1,
         "quotes": 0,
-        "views": 1570
+        "views": 2032
       },
-      "media": null,
-      "link_title": null,
+      "media": {
+        "type": "link",
+        "url": "https://pbs.twimg.com/news_img/2129719894161698816/qPVpyXl4?format=jpg&name=orig",
+        "width": 2048,
+        "height": 1152,
+        "count": 1
+      },
+      "link_title": "US Ether ETF Net Outflows Hit $957 Million in 14 Sessions",
       "url": "https://x.com/DefiantNews/status/2129720794771238935"
-    },
-    {
-      "id": "2129720260055994429",
-      "author": {
-        "id": "2207129125",
-        "handle": "Cointelegraph",
-        "name": "Cointelegraph",
-        "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_bigger.jpg"
-      },
-      "text": "🔥 QUESTION: Does Quantum Risk scare you?",
-      "lang": null,
-      "created_at": "2026-12-06T23:30:52.000Z",
-      "metrics": {
-        "likes": 100,
-        "reposts": 10,
-        "replies": 87,
-        "quotes": 2,
-        "views": 26293
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/Cointelegraph/status/2129720260055994429"
     },
     {
       "id": "2129716012463563219",
@@ -1027,14 +1713,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_bigger.jpg"
       },
       "text": "Monero announces fully post-quantum roadmap.\n\nUnofficial @Monero developer @MoneroResearchL has just published a fully post-quantum roadmap for $XMR.\n\nThe roadmap ends with the implementation of a fully post-quantum protocol.",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T23:14:00.000Z",
       "metrics": {
-        "likes": 56,
-        "reposts": 13,
+        "likes": 84,
+        "reposts": 16,
         "replies": 2,
         "quotes": 2,
-        "views": 6912
+        "views": 8627
       },
       "media": {
         "type": "photo",
@@ -1047,50 +1733,6 @@
       "url": "https://x.com/BSCNews/status/2129716012463563219"
     },
     {
-      "id": "2129715935816581444",
-      "author": {
-        "id": "1039833297751302144",
-        "handle": "whale_alert",
-        "name": "Whale Alert",
-        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
-      },
-      "text": "💤  A dormant address containing 50 $BTC (2,316,047 USD) has just been activated after 16.9 years!\n\nwhale-alert.io/tx/bitcoin/d10…",
-      "lang": "en",
-      "created_at": "2026-12-06T23:13:41.000Z",
-      "metrics": {
-        "likes": 113,
-        "reposts": 15,
-        "replies": 10,
-        "quotes": 5,
-        "views": 44830
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/whale_alert/status/2129715935816581444"
-    },
-    {
-      "id": "2129714872308891932",
-      "author": {
-        "id": "1039833297751302144",
-        "handle": "whale_alert",
-        "name": "Whale Alert",
-        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
-      },
-      "text": "💤  A dormant address containing 50 $BTC (2,312,853 USD) has just been activated after 17.0 years!\n\nwhale-alert.io/tx/bitcoin/b95…",
-      "lang": "en",
-      "created_at": "2026-12-06T23:09:28.000Z",
-      "metrics": {
-        "likes": 69,
-        "reposts": 5,
-        "replies": 4,
-        "quotes": 1,
-        "views": 36751
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/whale_alert/status/2129714872308891932"
-    },
-    {
       "id": "2129712363633016992",
       "author": {
         "id": "1333467482",
@@ -1098,15 +1740,15 @@
         "name": "CoinDesk",
         "avatar": "https://pbs.twimg.com/profile_images/1840920544608165896/niPELF6e_bigger.jpg"
       },
-      "text": "Stay ahead of the market with the CoinDesk app.\n\nExclusively sponsored by @Grayscale Investments\n\nlinktr.ee/coindeskapp",
-      "lang": "en",
+      "text": "Stay ahead of the market with the CoinDesk app.\n\nExclusively sponsored by @Grayscale Investments",
+      "lang": null,
       "created_at": "2026-12-06T22:59:30.000Z",
       "metrics": {
-        "likes": 8,
+        "likes": 10,
         "reposts": 0,
         "replies": 4,
         "quotes": 0,
-        "views": 16302
+        "views": 19145
       },
       "media": {
         "type": "photo",
@@ -1115,52 +1757,8 @@
         "height": 383,
         "count": 1
       },
-      "link_title": "CoinDesk Mobile App | Linktree",
+      "link_title": null,
       "url": "https://x.com/CoinDesk/status/2129712363633016992"
-    },
-    {
-      "id": "2129710154039890048",
-      "author": {
-        "id": "1039833297751302144",
-        "handle": "whale_alert",
-        "name": "Whale Alert",
-        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
-      },
-      "text": "💤  A dormant address containing 50 $BTC (2,288,535 USD) has just been activated after 16.9 years!\n\nwhale-alert.io/tx/bitcoin/f2c…",
-      "lang": "en",
-      "created_at": "2026-12-06T22:50:43.000Z",
-      "metrics": {
-        "likes": 79,
-        "reposts": 3,
-        "replies": 5,
-        "quotes": 2,
-        "views": 41553
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/whale_alert/status/2129710154039890048"
-    },
-    {
-      "id": "2129710058837508232",
-      "author": {
-        "id": "1039833297751302144",
-        "handle": "whale_alert",
-        "name": "Whale Alert",
-        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
-      },
-      "text": "💤  A dormant address containing 50 $BTC (2,288,774 USD) has just been activated after 17.0 years!\n\nwhale-alert.io/tx/bitcoin/efa…",
-      "lang": "en",
-      "created_at": "2026-12-06T22:50:20.000Z",
-      "metrics": {
-        "likes": 73,
-        "reposts": 6,
-        "replies": 4,
-        "quotes": 0,
-        "views": 36831
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/whale_alert/status/2129710058837508232"
     },
     {
       "id": "2129709972539748746",
@@ -1171,14 +1769,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/2011439030156836864/-z_VFH_H_bigger.jpg"
       },
       "text": "Price tells me where it last traded. Order depth tells me where people are actually waiting to buy and sell.\n\nThat's why I keep @moomoo's Level 2 view open.",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-06T22:50:00.000Z",
       "metrics": {
         "likes": 5,
-        "reposts": 0,
+        "reposts": 1,
         "replies": 2,
         "quotes": 0,
-        "views": 3749
+        "views": 4337
       },
       "media": null,
       "link_title": null,
@@ -1193,14 +1791,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_bigger.jpg"
       },
       "text": "🐂 BULLISH: 38,955 long-dormant $BTC moved in the past week and only about 2% went to exchanges, per CryptoQuant CEO Ki Young Ju. \"Looks like wallet migration has begun.\"",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T22:41:00.000Z",
       "metrics": {
-        "likes": 74,
-        "reposts": 4,
-        "replies": 6,
+        "likes": 98,
+        "reposts": 5,
+        "replies": 8,
         "quotes": 2,
-        "views": 8443
+        "views": 11247
       },
       "media": null,
       "link_title": null,
@@ -1214,15 +1812,15 @@
         "name": "The Block",
         "avatar": "https://pbs.twimg.com/profile_images/1944749695525425152/9babG7Df_bigger.jpg"
       },
-      "text": "THE BLOCK: Michael Saylor says Bitcoin’s cryptography remains secure against quantum threats and backs an optional “Quantum Transition,” while hinting at more BTC buys.\n\nSaylor said he supports developing new security options but doesn’t endorse any specific proposal, protocol",
-      "lang": null,
+      "text": "THE BLOCK: Michael Saylor says Bitcoin’s cryptography remains secure against quantum threats and backs an optional “Quantum Transition,” while hinting at more BTC buys.\n\nSaylor said he supports developing new security options but doesn’t endorse any specific proposal, protocol fork, or measure to freeze existing coins. $MSTR",
+      "lang": "en",
       "created_at": "2026-12-06T22:40:59.000Z",
       "metrics": {
-        "likes": 30,
-        "reposts": 4,
+        "likes": 36,
+        "reposts": 5,
         "replies": 5,
-        "quotes": 0,
-        "views": 6812
+        "quotes": 1,
+        "views": 7617
       },
       "media": {
         "type": "photo",
@@ -1233,28 +1831,6 @@
       },
       "link_title": null,
       "url": "https://x.com/TheBlockCo/status/2129707704298193065"
-    },
-    {
-      "id": "2129707350541955442",
-      "author": {
-        "id": "1039833297751302144",
-        "handle": "whale_alert",
-        "name": "Whale Alert",
-        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
-      },
-      "text": "💤  A dormant address containing 50 $BTC (2,292,510 USD) has just been activated after 17.0 years!\n\nwhale-alert.io/tx/bitcoin/31e…",
-      "lang": "en",
-      "created_at": "2026-12-06T22:39:35.000Z",
-      "metrics": {
-        "likes": 90,
-        "reposts": 6,
-        "replies": 16,
-        "quotes": 0,
-        "views": 42092
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/whale_alert/status/2129707350541955442"
     },
     {
       "id": "2129706204670595089",
@@ -1268,11 +1844,11 @@
       "lang": "en",
       "created_at": "2026-12-06T22:35:01.000Z",
       "metrics": {
-        "likes": 95,
-        "reposts": 5,
-        "replies": 15,
-        "quotes": 3,
-        "views": 16520
+        "likes": 118,
+        "reposts": 6,
+        "replies": 19,
+        "quotes": 4,
+        "views": 19905
       },
       "media": {
         "type": "photo",
@@ -1300,7 +1876,7 @@
         "reposts": 0,
         "replies": 1,
         "quotes": 0,
-        "views": 1115
+        "views": 1204
       },
       "media": {
         "type": "photo",
@@ -1311,34 +1887,6 @@
       },
       "link_title": null,
       "url": "https://x.com/beincrypto/status/2129706016388583440"
-    },
-    {
-      "id": "2129705174163714408",
-      "author": {
-        "id": "2207129125",
-        "handle": "Cointelegraph",
-        "name": "Cointelegraph",
-        "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_bigger.jpg"
-      },
-      "text": "🔥 HOT TAKE: Tether CEO Paolo Ardoino says dumping Bitcoin over AI cracking cryptography is like quitting school because robots will take all the jobs.",
-      "lang": null,
-      "created_at": "2026-12-06T22:30:56.000Z",
-      "metrics": {
-        "likes": 1165,
-        "reposts": 105,
-        "replies": 66,
-        "quotes": 16,
-        "views": 45586
-      },
-      "media": {
-        "type": "photo",
-        "url": "https://pbs.twimg.com/media/HY47kL1WcAAkX8R.jpg",
-        "width": 400,
-        "height": 400,
-        "count": 2
-      },
-      "link_title": null,
-      "url": "https://x.com/Cointelegraph/status/2129705174163714408"
     },
     {
       "id": "2129704073649631249",
@@ -1352,11 +1900,11 @@
       "lang": null,
       "created_at": "2026-12-06T22:26:33.000Z",
       "metrics": {
-        "likes": 4697,
-        "reposts": 567,
-        "replies": 414,
-        "quotes": 56,
-        "views": 199456
+        "likes": 5850,
+        "reposts": 702,
+        "replies": 462,
+        "quotes": 66,
+        "views": 239654
       },
       "media": null,
       "link_title": null,
@@ -1371,14 +1919,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1840920544608165896/niPELF6e_bigger.jpg"
       },
       "text": "\"This is sort of like Y2K except we just have Y2K all the time now.\"\n\n@ElectricCapital's @avichal says AI is coming for cryptography, the base layer the internet is built on.",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T22:22:26.000Z",
       "metrics": {
-        "likes": 18,
+        "likes": 20,
         "reposts": 3,
-        "replies": 20,
+        "replies": 21,
         "quotes": 0,
-        "views": 17851
+        "views": 20704
       },
       "media": {
         "type": "video",
@@ -1391,28 +1939,6 @@
       "url": "https://x.com/CoinDesk/status/2129703034704052402"
     },
     {
-      "id": "2129702143107981391",
-      "author": {
-        "id": "1039833297751302144",
-        "handle": "whale_alert",
-        "name": "Whale Alert",
-        "avatar": "https://pbs.twimg.com/profile_images/1132579647374417921/9ifIGXEQ_bigger.png"
-      },
-      "text": "💤  A dormant address containing 50 $BTC (2,318,694 USD) has just been activated after 17.0 years!\n\nwhale-alert.io/tx/bitcoin/2c0…",
-      "lang": "en",
-      "created_at": "2026-12-06T22:18:53.000Z",
-      "metrics": {
-        "likes": 101,
-        "reposts": 9,
-        "replies": 4,
-        "quotes": 2,
-        "views": 44118
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/whale_alert/status/2129702143107981391"
-    },
-    {
       "id": "2129698648653262926",
       "author": {
         "id": "1323762343302615040",
@@ -1421,14 +1947,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_bigger.jpg"
       },
       "text": "Internet Computer to let users make their own 'sovereign clouds'.\n\n@dfinity founder @dominic_w has pledged that $ICP cloud will soon let users make their own personal sovereign cloud.\n\n\"Private. Full control. No backdoors. Yours.\"",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T22:05:00.000Z",
       "metrics": {
-        "likes": 112,
-        "reposts": 14,
-        "replies": 4,
+        "likes": 149,
+        "reposts": 20,
+        "replies": 6,
         "quotes": 0,
-        "views": 7879
+        "views": 9147
       },
       "media": {
         "type": "photo",
@@ -1449,14 +1975,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1944749695525425152/9babG7Df_bigger.jpg"
       },
       "text": "THE BLOCK: The NSA is weighing sweeping restrictions on AI-powered cryptography research, including security clearances for AI industry staff, Reuters reported.\n\nGoogle, OpenAI and Anthropic have already paused such research at the agency's request, according to the report.",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-06T21:54:31.000Z",
       "metrics": {
-        "likes": 59,
-        "reposts": 12,
-        "replies": 14,
-        "quotes": 4,
-        "views": 14149
+        "likes": 73,
+        "reposts": 15,
+        "replies": 15,
+        "quotes": 6,
+        "views": 16577
       },
       "media": {
         "type": "photo",
@@ -1480,11 +2006,11 @@
       "lang": "en",
       "created_at": "2026-12-06T21:40:39.000Z",
       "metrics": {
-        "likes": 371,
-        "reposts": 32,
-        "replies": 21,
-        "quotes": 7,
-        "views": 26108
+        "likes": 425,
+        "reposts": 35,
+        "replies": 24,
+        "quotes": 8,
+        "views": 30058
       },
       "media": {
         "type": "photo",
@@ -1504,15 +2030,15 @@
         "name": "The Bitcoin Historian",
         "avatar": "https://pbs.twimg.com/profile_images/2011439030156836864/-z_VFH_H_bigger.jpg"
       },
-      "text": "JUST IN: LOOKSMAXXING INFLUENCER CLAVICULAR JUST TOLD HIS MILLIONS OF FOLLOWERS #BITCOIN IS THE ONLY CRYPTOCURRENCY HE BUYS\n\n\"THERE IS ONLY ONE TRUE CRYPTO: BTC\"\n\n\"I WILL NEVER LAUNCH A COIN. EVER.\"\n\nIN THE MIDDLE OF THE WORST FUD ATTACK ON RECORD, HE JUST FLIPPED BULLISH\n\nHERE",
-      "lang": null,
+      "text": "JUST IN: LOOKSMAXXING INFLUENCER CLAVICULAR JUST TOLD HIS MILLIONS OF FOLLOWERS #BITCOIN IS THE ONLY CRYPTOCURRENCY HE BUYS\n\n\"THERE IS ONLY ONE TRUE CRYPTO: BTC\"\n\n\"I WILL NEVER LAUNCH A COIN. EVER.\"\n\nIN THE MIDDLE OF THE WORST FUD ATTACK ON RECORD, HE JUST FLIPPED BULLISH\n\nHERE WE GO 🚀",
+      "lang": "en",
       "created_at": "2026-12-06T21:35:05.000Z",
       "metrics": {
-        "likes": 175,
-        "reposts": 23,
-        "replies": 20,
+        "likes": 203,
+        "reposts": 27,
+        "replies": 26,
         "quotes": 2,
-        "views": 14995
+        "views": 17840
       },
       "media": {
         "type": "photo",
@@ -1532,47 +2058,25 @@
         "name": "The Defiant",
         "avatar": "https://pbs.twimg.com/profile_images/1702688899326160896/WomGTNnX_bigger.jpg"
       },
-      "text": "ONCHAIN TRADING PLATFORM BEBOP SAYS $5.24 MILLION OF ROUGHLY $5.3 MILLION INVOLVED IN ITS DEC. 5 EXPLOIT HAS BEEN FROZEN\n\nBebop said the attack affected two market makers and did not expose user wallets or token approvals.\n\nRead more here:",
-      "lang": null,
+      "text": "ONCHAIN TRADING PLATFORM BEBOP SAYS $5.24 MILLION OF ROUGHLY $5.3 MILLION INVOLVED IN ITS DEC. 5 EXPLOIT HAS BEEN FROZEN\n\nBebop said the attack affected two market makers and did not expose user wallets or token approvals.\n\nRead more here:\nthedefiant.io/news/hacks/beb…",
+      "lang": "en",
       "created_at": "2026-12-06T21:34:00.000Z",
       "metrics": {
-        "likes": 4,
+        "likes": 6,
         "reposts": 0,
-        "replies": 3,
+        "replies": 4,
         "quotes": 0,
-        "views": 3033
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/DefiantNews/status/2129690847386239347"
-    },
-    {
-      "id": "2129690083796074627",
-      "author": {
-        "id": "2207129125",
-        "handle": "Cointelegraph",
-        "name": "Cointelegraph",
-        "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_bigger.jpg"
-      },
-      "text": "🔥 WILD: Peter Schiff says Bitcoin isn't even in a crisis yet. In his view it only counts once $BTC trades below $10,000. Bitcoin pumped 11% today anyway.",
-      "lang": null,
-      "created_at": "2026-12-06T21:30:58.000Z",
-      "metrics": {
-        "likes": 319,
-        "reposts": 27,
-        "replies": 68,
-        "quotes": 7,
-        "views": 39783
+        "views": 3520
       },
       "media": {
-        "type": "photo",
-        "url": "https://pbs.twimg.com/media/HY4t1mPWUAAsfX6.jpg",
-        "width": 1032,
-        "height": 1165,
-        "count": 2
+        "type": "link",
+        "url": "https://pbs.twimg.com/news_img/2129690371592757248/xR9VzRyi?format=jpg&name=orig",
+        "width": 2048,
+        "height": 1152,
+        "count": 1
       },
-      "link_title": null,
-      "url": "https://x.com/Cointelegraph/status/2129690083796074627"
+      "link_title": "Bebop Says $5.24 Million Frozen After Dec. 5 Exploit",
+      "url": "https://x.com/DefiantNews/status/2129690847386239347"
     },
     {
       "id": "2129689652470636686",
@@ -1586,11 +2090,11 @@
       "lang": null,
       "created_at": "2026-12-06T21:29:15.000Z",
       "metrics": {
-        "likes": 5,
+        "likes": 8,
         "reposts": 3,
         "replies": 0,
         "quotes": 0,
-        "views": 872
+        "views": 1077
       },
       "media": null,
       "link_title": null,
@@ -1605,14 +2109,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_bigger.jpg"
       },
       "text": "⚠️ BEARISH: More $ETH is now queued to leave staking than to enter, for the first time since December 2025. About 666,000 ETH is waiting to exit against roughly 500,000 waiting to join.",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T21:28:00.000Z",
       "metrics": {
-        "likes": 100,
+        "likes": 124,
         "reposts": 10,
-        "replies": 11,
+        "replies": 12,
         "quotes": 1,
-        "views": 11581
+        "views": 15839
       },
       "media": null,
       "link_title": null,
@@ -1626,18 +2130,24 @@
         "name": "ZyCrypto",
         "avatar": "https://pbs.twimg.com/profile_images/1032020998714007552/BcXYc3yW_bigger.jpg"
       },
-      "text": "CZ Says Bitcoin Bottom Is “Close,” Citing Milder Bear Market and Rising Cycle Lows $BTC   via @zycrypto",
-      "lang": null,
+      "text": "CZ Says Bitcoin Bottom Is “Close,” Citing Milder Bear Market and Rising Cycle Lows $BTC  zycrypto.com/cz-says-bitcoi… via @zycrypto",
+      "lang": "en",
       "created_at": "2026-12-06T21:25:02.000Z",
       "metrics": {
         "likes": 0,
         "reposts": 0,
         "replies": 0,
         "quotes": 0,
-        "views": 97
+        "views": 99
       },
-      "media": null,
-      "link_title": null,
+      "media": {
+        "type": "link",
+        "url": "https://pbs.twimg.com/news_img/2129688592624865280/GRisBQ9d?format=jpg&name=orig",
+        "width": 1200,
+        "height": 700,
+        "count": 1
+      },
+      "link_title": "CZ Says Bitcoin Bottom Is “Close,” Citing Milder Bear Market and Rising Cycle Lows",
       "url": "https://x.com/zycrypto/status/2129688591949574520"
     },
     {
@@ -1652,11 +2162,11 @@
       "lang": null,
       "created_at": "2026-12-06T21:16:09.000Z",
       "metrics": {
-        "likes": 497,
-        "reposts": 45,
-        "replies": 43,
-        "quotes": 9,
-        "views": 43639
+        "likes": 581,
+        "reposts": 52,
+        "replies": 52,
+        "quotes": 13,
+        "views": 56823
       },
       "media": {
         "type": "photo",
@@ -1677,14 +2187,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1917825669825966080/2bAp4kVv_bigger.jpg"
       },
       "text": "NEW: 📉 \"One month after the midterms, $BTC is down ~32%. 2018 looked almost identical,\" CryptoQuant said this week.\n\nAdding, \"In 2018, the drawdown reached 50% before the bottom.  History doesn't repeat. It rhymes.\"",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T21:16:00.000Z",
       "metrics": {
-        "likes": 46,
+        "likes": 56,
         "reposts": 6,
-        "replies": 9,
+        "replies": 10,
         "quotes": 0,
-        "views": 14996
+        "views": 17353
       },
       "media": {
         "type": "photo",
@@ -1704,15 +2214,15 @@
         "name": "The Defiant",
         "avatar": "https://pbs.twimg.com/profile_images/1702688899326160896/WomGTNnX_bigger.jpg"
       },
-      "text": "BITCOIN REBOUNDS TO ABOUT $46,700 SUNDAY, STILL ROUGHLY 22% BELOW ITS DEC. 2 LEVEL\n\nCoinGecko data show $BTC fell 30.5% and $ETH fell 23.2% over the same 67 hours to Saturday morning.\n\nRead more here:",
-      "lang": null,
+      "text": "BITCOIN REBOUNDS TO ABOUT $46,700 SUNDAY, STILL ROUGHLY 22% BELOW ITS DEC. 2 LEVEL\n\nCoinGecko data show $BTC fell 30.5% and $ETH fell 23.2% over the same 67 hours to Saturday morning.\n\nRead more here:\nthedefiant.io/news/markets/b…",
+      "lang": "en",
       "created_at": "2026-12-06T21:13:01.000Z",
       "metrics": {
         "likes": 6,
         "reposts": 0,
         "replies": 2,
         "quotes": 0,
-        "views": 2143
+        "views": 2376
       },
       "media": {
         "type": "photo",
@@ -1721,7 +2231,7 @@
         "height": 1350,
         "count": 1
       },
-      "link_title": null,
+      "link_title": "Bitcoin Rebounds After 30.5% Slide in Less Than Three Days",
       "url": "https://x.com/DefiantNews/status/2129685567336247694"
     },
     {
@@ -1733,14 +2243,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1732316886812286976/FIDT4VAD_bigger.jpg"
       },
       "text": "Prediction markets aren't shaping crypto sentiment anymore - they're dictating it.\n\nThe mechanism: odds get quoted as headlines, traders react to the number, and the number moves again. A feedback loop with capital behind it. 🧵",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T21:05:02.000Z",
       "metrics": {
         "likes": 0,
         "reposts": 0,
         "replies": 1,
         "quotes": 0,
-        "views": 334
+        "views": 395
       },
       "media": null,
       "link_title": null,
@@ -1754,15 +2264,15 @@
         "name": "Wu Blockchain",
         "avatar": "https://pbs.twimg.com/profile_images/1763570636201615360/fuFapqAI_bigger.jpg"
       },
-      "text": "Reuters: NSA Weighs Restrictions on AI-Powered Cryptography Research as OpenAI, Google and Anthropic Pause Work\n\nThe US National Security Agency (NSA) is considering restrictions on AI-powered cryptography research, Reuters reported, citing two people familiar with the matter.",
-      "lang": null,
+      "text": "Reuters: NSA Weighs Restrictions on AI-Powered Cryptography Research as OpenAI, Google and Anthropic Pause Work\n\nThe US National Security Agency (NSA) is considering restrictions on AI-powered cryptography research, Reuters reported, citing two people familiar with the matter. Proposed measures include requiring government-issued security clearances for sensitive cryptography research, limiting commercial AI users’ ability to identify weaknesses in cryptographic algorithms, and giving the NSA prior access to significant findings in AI-assisted codebreaking. Google, OpenAI and Anthropic have already paused such research at the NSA’s request, with Anthropic effectively on hold since October and Google since November. The legal status, enforcement mechanism and scope of the proposed restrictions remain unclear. If implemented, they could represent the most stringent US restrictions on cryptographic technology since the 1990s. OpenAI and Anthropic previously warned that slowing legitimate research would not prevent adversaries from making similar discoveries.",
+      "lang": "en",
       "created_at": "2026-12-06T21:03:02.000Z",
       "metrics": {
-        "likes": 39,
-        "reposts": 1,
-        "replies": 20,
-        "quotes": 1,
-        "views": 13410
+        "likes": 42,
+        "reposts": 2,
+        "replies": 21,
+        "quotes": 2,
+        "views": 14538
       },
       "media": {
         "type": "photo",
@@ -1782,47 +2292,25 @@
         "name": "ZyCrypto",
         "avatar": "https://pbs.twimg.com/profile_images/1032020998714007552/BcXYc3yW_bigger.jpg"
       },
-      "text": "Bitcoin’s $50K Slide Doesn’t Shake Armstrong’s $400K+ 2030 Prediction as Four-Year Cycle Looms $BTC   via @zycrypto",
-      "lang": null,
+      "text": "Bitcoin’s $50K Slide Doesn’t Shake Armstrong’s $400K+ 2030 Prediction as Four-Year Cycle Looms $BTC  zycrypto.com/bitcoins-50k-s… via @zycrypto",
+      "lang": "en",
       "created_at": "2026-12-06T20:56:44.000Z",
       "metrics": {
         "likes": 0,
         "reposts": 0,
         "replies": 0,
         "quotes": 0,
-        "views": 90
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/zycrypto/status/2129681470264639686"
-    },
-    {
-      "id": "2129681283445924314",
-      "author": {
-        "id": "1323762343302615040",
-        "handle": "BSCNews",
-        "name": "BSCN",
-        "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_bigger.jpg"
-      },
-      "text": "Supply of $WLFI's stablecoin has collapsed.\n\nSince February, the supply of @worldlibertyfi's $USD1 stablecoin is down -61%\n\nIt has fallen from $5.37B to just $2.11B today.",
-      "lang": "en",
-      "created_at": "2026-12-06T20:56:00.000Z",
-      "metrics": {
-        "likes": 70,
-        "reposts": 11,
-        "replies": 12,
-        "quotes": 4,
-        "views": 11734
+        "views": 93
       },
       "media": {
-        "type": "photo",
-        "url": "https://pbs.twimg.com/media/HY2R2PbXwAAo-gz.jpg",
+        "type": "link",
+        "url": "https://pbs.twimg.com/news_img/2129681470600237056/o5fwdl99?format=jpg&name=orig",
         "width": 1200,
-        "height": 600,
+        "height": 700,
         "count": 1
       },
-      "link_title": null,
-      "url": "https://x.com/BSCNews/status/2129681283445924314"
+      "link_title": "Bitcoin’s $50K Slide Doesn’t Shake Armstrong’s $400K+ 2030 Prediction as Four-Year Cycle Looms",
+      "url": "https://x.com/zycrypto/status/2129681470264639686"
     },
     {
       "id": "2129679717943160999",
@@ -1836,11 +2324,11 @@
       "lang": "en",
       "created_at": "2026-12-06T20:49:46.000Z",
       "metrics": {
-        "likes": 288,
-        "reposts": 44,
-        "replies": 9,
+        "likes": 328,
+        "reposts": 50,
+        "replies": 13,
         "quotes": 0,
-        "views": 6811
+        "views": 7492
       },
       "media": {
         "type": "photo",
@@ -1861,14 +2349,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1944749695525425152/9babG7Df_bigger.jpg"
       },
       "text": "THE BLOCK: Nasdaq and NYSE Arca will begin trading U.S. stocks 23 hours a day, five days a week, at 9 p.m. ET tonight.\n\nThe new overnight session runs until 4 a.m. ET, with a one-hour pause from 8 p.m. to 9 p.m. each weeknight.",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-06T20:43:19.000Z",
       "metrics": {
-        "likes": 46,
-        "reposts": 12,
-        "replies": 7,
-        "quotes": 2,
-        "views": 10391
+        "likes": 73,
+        "reposts": 20,
+        "replies": 10,
+        "quotes": 5,
+        "views": 17643
       },
       "media": {
         "type": "photo",
@@ -1896,7 +2384,7 @@
         "reposts": 2,
         "replies": 1,
         "quotes": 1,
-        "views": 4121
+        "views": 4359
       },
       "media": {
         "type": "photo",
@@ -1916,47 +2404,25 @@
         "name": "ZyCrypto",
         "avatar": "https://pbs.twimg.com/profile_images/1032020998714007552/BcXYc3yW_bigger.jpg"
       },
-      "text": "This Rare $XRP Decade-Long Bullish Pattern Could Spark 2,244% Rocket Rally Toward $21.86, Analyst Asserts  via @zycrypto",
-      "lang": null,
+      "text": "This Rare $XRP Decade-Long Bullish Pattern Could Spark 2,244% Rocket Rally Toward $21.86, Analyst Asserts zycrypto.com/this-rare-xrp-… via @zycrypto",
+      "lang": "en",
       "created_at": "2026-12-06T20:36:57.000Z",
       "metrics": {
         "likes": 0,
         "reposts": 0,
         "replies": 0,
         "quotes": 0,
-        "views": 101
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/zycrypto/status/2129676492632478113"
-    },
-    {
-      "id": "2129674991813718034",
-      "author": {
-        "id": "2207129125",
-        "handle": "Cointelegraph",
-        "name": "Cointelegraph",
-        "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_bigger.jpg"
-      },
-      "text": "📊 MARKET: Spot buyers are leading this $BTC bounce, and futures traders are only now jumping in, per Glassnode.",
-      "lang": null,
-      "created_at": "2026-12-06T20:31:00.000Z",
-      "metrics": {
-        "likes": 257,
-        "reposts": 31,
-        "replies": 59,
-        "quotes": 9,
-        "views": 43055
+        "views": 110
       },
       "media": {
-        "type": "photo",
-        "url": "https://pbs.twimg.com/media/HY4gHlCW0AEr2CI.jpg",
+        "type": "link",
+        "url": "https://pbs.twimg.com/news_img/2129676493316096000/1wAI4iKa?format=jpg&name=orig",
         "width": 1200,
-        "height": 675,
+        "height": 700,
         "count": 1
       },
-      "link_title": null,
-      "url": "https://x.com/Cointelegraph/status/2129674991813718034"
+      "link_title": "This Rare XRP Decade-Long Bullish Pattern Could Spark 2,244% Rocket Rally Toward $21.86, Analyst Asserts",
+      "url": "https://x.com/zycrypto/status/2129676492632478113"
     },
     {
       "id": "2129672621923213436",
@@ -1967,40 +2433,18 @@
         "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_bigger.png"
       },
       "text": "JUST IN: 🇺🇸 NSA considers requiring US government security clearance for AI researchers working to break encryption.\n\nThey also want to be informed of any significant cryptography findings before they are released publicly.",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-06T20:21:35.000Z",
       "metrics": {
-        "likes": 3959,
-        "reposts": 437,
-        "replies": 289,
-        "quotes": 119,
-        "views": 430803
+        "likes": 4393,
+        "reposts": 483,
+        "replies": 325,
+        "quotes": 134,
+        "views": 498328
       },
       "media": null,
       "link_title": null,
       "url": "https://x.com/WatcherGuru/status/2129672621923213436"
-    },
-    {
-      "id": "2129671972305138134",
-      "author": {
-        "id": "1323762343302615040",
-        "handle": "BSCNews",
-        "name": "BSCN",
-        "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_bigger.jpg"
-      },
-      "text": "📈 BULLISH: Fidelity has filed for a $NEAR ETF that could stake up to 100% of its holdings and pay the rewards to shareholders in cash every quarter.",
-      "lang": "en",
-      "created_at": "2026-12-06T20:19:00.000Z",
-      "metrics": {
-        "likes": 174,
-        "reposts": 18,
-        "replies": 5,
-        "quotes": 5,
-        "views": 12871
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/BSCNews/status/2129671972305138134"
     },
     {
       "id": "2129671390311936486",
@@ -2011,14 +2455,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1944749695525425152/9babG7Df_bigger.jpg"
       },
       "text": "THE BLOCK: Vitalik Buterin says BLS12-381, the cryptography Ethereum's validators use to sign off on blocks, is \"no longer comfortably safe\" and may be within a nation-state's reach.\n\nThe Ethereum Foundation is redirecting resources to speed up its move to new cryptography.",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-06T20:16:41.000Z",
       "metrics": {
-        "likes": 58,
-        "reposts": 9,
+        "likes": 67,
+        "reposts": 10,
         "replies": 6,
         "quotes": 2,
-        "views": 10419
+        "views": 11443
       },
       "media": {
         "type": "photo",
@@ -2038,18 +2482,24 @@
         "name": "ZyCrypto",
         "avatar": "https://pbs.twimg.com/profile_images/1032020998714007552/BcXYc3yW_bigger.jpg"
       },
-      "text": "Bitcoin Could Be Gearing Up for Jaw-Dropping $200K Rally as Top Analyst Signals ‘It’s That Kind of Time Again’ $BTC  via @zycrypto",
-      "lang": null,
+      "text": "Bitcoin Could Be Gearing Up for Jaw-Dropping $200K Rally as Top Analyst Signals ‘It’s That Kind of Time Again’ $BTC zycrypto.com/bitcoin-could-… via @zycrypto",
+      "lang": "en",
       "created_at": "2026-12-06T20:15:58.000Z",
       "metrics": {
         "likes": 0,
         "reposts": 0,
         "replies": 0,
         "quotes": 0,
-        "views": 103
+        "views": 106
       },
-      "media": null,
-      "link_title": null,
+      "media": {
+        "type": "link",
+        "url": "https://pbs.twimg.com/news_img/2129671212037271552/FegyrBYu?format=jpg&name=orig",
+        "width": 1200,
+        "height": 700,
+        "count": 1
+      },
+      "link_title": "Bitcoin Could Be Gearing Up for Jaw-Dropping $200K Rally as Top Analyst Signals ‘It’s That Kind of Time Again’",
       "url": "https://x.com/zycrypto/status/2129671208841236665"
     },
     {
@@ -2064,11 +2514,11 @@
       "lang": null,
       "created_at": "2026-12-06T20:15:30.000Z",
       "metrics": {
-        "likes": 168,
-        "reposts": 25,
-        "replies": 21,
+        "likes": 187,
+        "reposts": 26,
+        "replies": 22,
         "quotes": 0,
-        "views": 27470
+        "views": 28977
       },
       "media": {
         "type": "photo",
@@ -2092,11 +2542,11 @@
       "lang": "en",
       "created_at": "2026-12-06T20:15:04.000Z",
       "metrics": {
-        "likes": 242,
-        "reposts": 14,
-        "replies": 13,
+        "likes": 290,
+        "reposts": 17,
+        "replies": 14,
         "quotes": 1,
-        "views": 5707
+        "views": 6273
       },
       "media": null,
       "link_title": null,
@@ -2110,18 +2560,24 @@
         "name": "The Defiant",
         "avatar": "https://pbs.twimg.com/profile_images/1702688899326160896/WomGTNnX_bigger.jpg"
       },
-      "text": "TESTNET PATCH PREPARES @SuiNetwork MAINNET FOR POST-QUANTUM SIGNING\n\nThe Sui Foundation targets Q1 2027, pending independent review and testnet feedback. It says users can opt in and keep their recovery phrase and account address.\n\nRead more here:",
-      "lang": null,
+      "text": "TESTNET PATCH PREPARES @SuiNetwork MAINNET FOR POST-QUANTUM SIGNING\n\nThe Sui Foundation targets Q1 2027, pending independent review and testnet feedback. It says users can opt in and keep their recovery phrase and account address.\n\nRead more here:\nthedefiant.io/news/blockchai…",
+      "lang": "en",
       "created_at": "2026-12-06T20:14:00.000Z",
       "metrics": {
         "likes": 5,
         "reposts": 0,
         "replies": 1,
         "quotes": 0,
-        "views": 2334
+        "views": 2515
       },
-      "media": null,
-      "link_title": null,
+      "media": {
+        "type": "link",
+        "url": "https://pbs.twimg.com/news_img/2129670721781825536/ZSD7gfzM?format=jpg&name=orig",
+        "width": 2048,
+        "height": 1152,
+        "count": 1
+      },
+      "link_title": "Sui Testnet Patch Prepares Post-Quantum Mainnet Signing",
       "url": "https://x.com/DefiantNews/status/2129670714320117884"
     },
     {
@@ -2136,11 +2592,11 @@
       "lang": null,
       "created_at": "2026-12-06T20:07:46.000Z",
       "metrics": {
-        "likes": 223,
-        "reposts": 22,
+        "likes": 232,
+        "reposts": 23,
         "replies": 8,
         "quotes": 2,
-        "views": 28689
+        "views": 30372
       },
       "media": null,
       "link_title": null,
@@ -2158,11 +2614,11 @@
       "lang": null,
       "created_at": "2026-12-06T20:04:44.000Z",
       "metrics": {
-        "likes": 288,
-        "reposts": 49,
-        "replies": 29,
+        "likes": 321,
+        "reposts": 54,
+        "replies": 31,
         "quotes": 3,
-        "views": 28562
+        "views": 30172
       },
       "media": {
         "type": "photo",
@@ -2183,14 +2639,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1972890046127841281/bpmkOcE-_bigger.jpg"
       },
       "text": "Green candles don't tell the whole story. 📈\nUnderstanding what's driving a market movement can be just as important as tracking the movement itself.\n#Crypto101 #KuCoin",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T20:00:14.000Z",
       "metrics": {
-        "likes": 12,
+        "likes": 13,
         "reposts": 2,
         "replies": 3,
         "quotes": 0,
-        "views": 18642
+        "views": 19344
       },
       "media": {
         "type": "photo",
@@ -2201,34 +2657,6 @@
       },
       "link_title": null,
       "url": "https://x.com/kucoincom/status/2129667250470658381"
-    },
-    {
-      "id": "2129663667553845653",
-      "author": {
-        "id": "1323762343302615040",
-        "handle": "BSCNews",
-        "name": "BSCN",
-        "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_bigger.jpg"
-      },
-      "text": "The @SuiNetwork team has been taking quantum seriously for longer than most. Here's what you need to know... bsc.news/post/sui-post-…",
-      "lang": "en",
-      "created_at": "2026-12-06T19:46:00.000Z",
-      "metrics": {
-        "likes": 117,
-        "reposts": 24,
-        "replies": 8,
-        "quotes": 0,
-        "views": 9870
-      },
-      "media": {
-        "type": "link",
-        "url": "https://pbs.twimg.com/news_img/2129663721945661440/YTvf9aLm?format=jpg&name=orig",
-        "width": 1600,
-        "height": 900,
-        "count": 1
-      },
-      "link_title": "How is Sui Preparing for a Post Quantum Future?",
-      "url": "https://x.com/BSCNews/status/2129663667553845653"
     },
     {
       "id": "2129660427311481271",
@@ -2242,37 +2670,15 @@
       "lang": null,
       "created_at": "2026-12-06T19:33:07.000Z",
       "metrics": {
-        "likes": 239,
-        "reposts": 22,
+        "likes": 256,
+        "reposts": 26,
         "replies": 25,
         "quotes": 2,
-        "views": 31711
+        "views": 33077
       },
       "media": null,
       "link_title": null,
       "url": "https://x.com/BitcoinArchive/status/2129660427311481271"
-    },
-    {
-      "id": "2129659865937195159",
-      "author": {
-        "id": "2207129125",
-        "handle": "Cointelegraph",
-        "name": "Cointelegraph",
-        "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_bigger.jpg"
-      },
-      "text": "🇺🇸 NEW: Nasdaq and NYSE Arca go 23/5 tonight, with overnight trading kicking off at 9pm ET. Crypto's been doing 24/7 for 17 years, but sure, welcome.",
-      "lang": null,
-      "created_at": "2026-12-06T19:30:53.000Z",
-      "metrics": {
-        "likes": 229,
-        "reposts": 26,
-        "replies": 49,
-        "quotes": 9,
-        "views": 41328
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/Cointelegraph/status/2129659865937195159"
     },
     {
       "id": "2129656157190987815",
@@ -2286,11 +2692,11 @@
       "lang": null,
       "created_at": "2026-12-06T19:16:09.000Z",
       "metrics": {
-        "likes": 436,
-        "reposts": 47,
-        "replies": 41,
-        "quotes": 2,
-        "views": 61537
+        "likes": 482,
+        "reposts": 51,
+        "replies": 44,
+        "quotes": 3,
+        "views": 65363
       },
       "media": {
         "type": "photo",
@@ -2314,11 +2720,11 @@
       "lang": "en",
       "created_at": "2026-12-06T19:10:30.000Z",
       "metrics": {
-        "likes": 284,
-        "reposts": 40,
+        "likes": 312,
+        "reposts": 42,
         "replies": 11,
         "quotes": 2,
-        "views": 8175
+        "views": 8962
       },
       "media": null,
       "link_title": null,
@@ -2333,14 +2739,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1917825669825966080/2bAp4kVv_bigger.jpg"
       },
       "text": "NEW:📊 On-chain analyst and former Coinbase director Conor Grogan built a tracker that tracks the quantum-safe supply of $BTC, as well as a “canary monitoring” service across BTC and ETH.\n\nAccording to Grogan, there has been no quantum exploits as of yet.",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T19:04:00.000Z",
       "metrics": {
-        "likes": 39,
+        "likes": 40,
         "reposts": 5,
         "replies": 9,
         "quotes": 0,
-        "views": 15552
+        "views": 16305
       },
       "media": {
         "type": "photo",
@@ -2364,11 +2770,11 @@
       "lang": "en",
       "created_at": "2026-12-06T18:48:53.000Z",
       "metrics": {
-        "likes": 110,
+        "likes": 115,
         "reposts": 8,
-        "replies": 14,
-        "quotes": 1,
-        "views": 20174
+        "replies": 15,
+        "quotes": 2,
+        "views": 21341
       },
       "media": {
         "type": "photo",
@@ -2392,11 +2798,11 @@
       "lang": "en",
       "created_at": "2026-12-06T18:42:26.000Z",
       "metrics": {
-        "likes": 50,
+        "likes": 52,
         "reposts": 5,
         "replies": 3,
         "quotes": 0,
-        "views": 4927
+        "views": 5094
       },
       "media": null,
       "link_title": null,
@@ -2414,11 +2820,11 @@
       "lang": "en",
       "created_at": "2026-12-06T18:39:55.000Z",
       "metrics": {
-        "likes": 209,
+        "likes": 220,
         "reposts": 18,
         "replies": 21,
         "quotes": 2,
-        "views": 5151
+        "views": 5393
       },
       "media": null,
       "link_title": null,
@@ -2432,18 +2838,24 @@
         "name": "The Defiant",
         "avatar": "https://pbs.twimg.com/profile_images/1702688899326160896/WomGTNnX_bigger.jpg"
       },
-      "text": "TORNADO CASH USERS SHOULD WITHDRAW OVER THE COMING WEEKS, @ethereumfndn SAYS\n\n@Ledger CTO Charles Guillemet says public evidence doesn’t show a practical way to break the cryptography that verifies withdrawals.\n\nRead more here:",
-      "lang": null,
+      "text": "TORNADO CASH USERS SHOULD WITHDRAW OVER THE COMING WEEKS, @ethereumfndn SAYS\n\n@Ledger CTO Charles Guillemet says public evidence doesn’t show a practical way to break the cryptography that verifies withdrawals.\n\nRead more here:\nthedefiant.io/news/security/…",
+      "lang": "en",
       "created_at": "2026-12-06T18:24:00.000Z",
       "metrics": {
-        "likes": 2,
+        "likes": 1,
         "reposts": 0,
-        "replies": 2,
+        "replies": 3,
         "quotes": 1,
-        "views": 2925
+        "views": 3202
       },
-      "media": null,
-      "link_title": null,
+      "media": {
+        "type": "link",
+        "url": "https://pbs.twimg.com/news_img/2129641837400883200/Nmf9acyb?format=jpg&name=orig",
+        "width": 2048,
+        "height": 1152,
+        "count": 1
+      },
+      "link_title": "Ledger CTO Challenges Ethereum’s BN254 Security Warning",
       "url": "https://x.com/DefiantNews/status/2129643031951507540"
     },
     {
@@ -2455,14 +2867,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1972890046127841281/bpmkOcE-_bigger.jpg"
       },
       "text": "Everything in its place, and a seat at the table reserved on #KuCoin.",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T18:16:10.000Z",
       "metrics": {
         "likes": 10,
         "reposts": 1,
         "replies": 9,
         "quotes": 1,
-        "views": 21436
+        "views": 22015
       },
       "media": {
         "type": "photo",
@@ -2482,15 +2894,15 @@
         "name": "Bitcoin.com News",
         "avatar": "https://pbs.twimg.com/profile_images/1917825669825966080/2bAp4kVv_bigger.jpg"
       },
-      "text": "📈 \"For the vast majority of the Earth's history, people were not able to benefit and earn money from the most successful companies…\"\n\n@Blockchain co-founder @niccary tells @_dsencil at @AIBC_World why tokenized stocks matter 🌍\nx.com/BitcoinNews/st…",
-      "lang": "en",
+      "text": "📈 \"For the vast majority of the Earth's history, people were not able to benefit and earn money from the most successful companies…\"\n\n@Blockchain co-founder @niccary tells @_dsencil at @AIBC_World why tokenized stocks matter 🌍",
+      "lang": null,
       "created_at": "2026-12-06T18:00:02.000Z",
       "metrics": {
-        "likes": 15,
+        "likes": 16,
         "reposts": 4,
         "replies": 3,
         "quotes": 0,
-        "views": 14667
+        "views": 15219
       },
       "media": {
         "type": "video",
@@ -2514,11 +2926,11 @@
       "lang": "en",
       "created_at": "2026-12-06T17:53:29.000Z",
       "metrics": {
-        "likes": 148,
-        "reposts": 9,
-        "replies": 38,
+        "likes": 155,
+        "reposts": 10,
+        "replies": 40,
         "quotes": 6,
-        "views": 23730
+        "views": 24762
       },
       "media": {
         "type": "photo",
@@ -2542,11 +2954,11 @@
       "lang": "en",
       "created_at": "2026-12-06T17:44:08.000Z",
       "metrics": {
-        "likes": 163,
+        "likes": 174,
         "reposts": 13,
-        "replies": 40,
-        "quotes": 6,
-        "views": 34090
+        "replies": 43,
+        "quotes": 8,
+        "views": 37418
       },
       "media": {
         "type": "photo",
@@ -2566,15 +2978,15 @@
         "name": "The Defiant",
         "avatar": "https://pbs.twimg.com/profile_images/1702688899326160896/WomGTNnX_bigger.jpg"
       },
-      "text": "LONG-TERM $BTC HOLDERS ACCOUNTED FOR ABOUT 30% OF $7.08B IN ESTIMATED REALIZED LOSSES ON DEC. 5\n\nThe Defiant calculated the share from @glassnode’s address-based data, separate from the series that set records the prior two days.\n\nRead more here:",
-      "lang": null,
+      "text": "LONG-TERM $BTC HOLDERS ACCOUNTED FOR ABOUT 30% OF $7.08B IN ESTIMATED REALIZED LOSSES ON DEC. 5\n\nThe Defiant calculated the share from @glassnode’s address-based data, separate from the series that set records the prior two days.\n\nRead more here:\nthedefiant.io/news/markets/g…",
+      "lang": "en",
       "created_at": "2026-12-06T17:42:01.000Z",
       "metrics": {
         "likes": 2,
         "reposts": 0,
         "replies": 1,
         "quotes": 0,
-        "views": 2620
+        "views": 2731
       },
       "media": {
         "type": "photo",
@@ -2583,7 +2995,7 @@
         "height": 1350,
         "count": 1
       },
-      "link_title": null,
+      "link_title": "Glassnode’s Bitcoin Holder Breakdown Assigns About 30% of Dec. 5 Realized Losses to Long-Term Cohort",
       "url": "https://x.com/DefiantNews/status/2129632466881368277"
     },
     {
@@ -2595,14 +3007,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1917825669825966080/2bAp4kVv_bigger.jpg"
       },
       "text": "NEW: 📈 After a massive liquidation event that flushed out Bitcoin leverage, altcoin liquidations followed.\n\nAccording to Glassnode: “Two days in a row now rank among the 10 largest long liquidation days since 2020.”",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T17:35:00.000Z",
       "metrics": {
-        "likes": 40,
+        "likes": 45,
         "reposts": 10,
-        "replies": 15,
+        "replies": 16,
         "quotes": 0,
-        "views": 18069
+        "views": 18992
       },
       "media": {
         "type": "photo",
@@ -2622,18 +3034,24 @@
         "name": "The Defiant",
         "avatar": "https://pbs.twimg.com/profile_images/1702688899326160896/WomGTNnX_bigger.jpg"
       },
-      "text": "HOLDERS CAN REDEEM $STG FOR 0.08634 $ZRO PER TOKEN THROUGH @StargateFinance BEFORE DEC. 15.\n\nThe bridge is also closing its V1 pools on Dec. 15 and told liquidity providers to withdraw before then.\n\nRead more here:",
-      "lang": null,
+      "text": "HOLDERS CAN REDEEM $STG FOR 0.08634 $ZRO PER TOKEN THROUGH @StargateFinance BEFORE DEC. 15.\n\nThe bridge is also closing its V1 pools on Dec. 15 and told liquidity providers to withdraw before then.\n\nRead more here:\nthedefiant.io/news/defi/star…",
+      "lang": "en",
       "created_at": "2026-12-06T17:25:00.000Z",
       "metrics": {
         "likes": 7,
         "reposts": 0,
         "replies": 1,
         "quotes": 0,
-        "views": 2808
+        "views": 2923
       },
-      "media": null,
-      "link_title": null,
+      "media": {
+        "type": "link",
+        "url": "https://pbs.twimg.com/news_img/2129628189752504320/wxBy5L2L?format=jpg&name=orig",
+        "width": 2048,
+        "height": 1152,
+        "count": 1
+      },
+      "link_title": "Stargate’s Official STG-to-ZRO Redemption Ends Dec. 15",
       "url": "https://x.com/DefiantNews/status/2129628184295698463"
     },
     {
@@ -2645,14 +3063,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1944749695525425152/9babG7Df_bigger.jpg"
       },
       "text": "THE BLOCK: The Ethereum Foundation said a piece of cryptography that privacy apps like Tornado Cash and Railgun rely on is weak to attacks from today's computers.\n\nThe foundation urged Tornado Cash users to withdraw funds, and over 5,000 ETH ($7.5M) has left since the warning.",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-06T17:18:18.000Z",
       "metrics": {
-        "likes": 22,
+        "likes": 23,
         "reposts": 2,
         "replies": 3,
-        "quotes": 0,
-        "views": 10558
+        "quotes": 1,
+        "views": 11237
       },
       "media": {
         "type": "photo",
@@ -2673,14 +3091,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_bigger.png"
       },
       "text": "JUST IN: Ethereum Foundation warns Tornado Cash users to withdraw funds due to cryptographic weaknesses.",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-06T17:16:50.000Z",
       "metrics": {
-        "likes": 3680,
-        "reposts": 319,
-        "replies": 240,
-        "quotes": 59,
-        "views": 517324
+        "likes": 3877,
+        "reposts": 337,
+        "replies": 246,
+        "quotes": 60,
+        "views": 554049
       },
       "media": null,
       "link_title": null,
@@ -2702,7 +3120,7 @@
         "reposts": 0,
         "replies": 0,
         "quotes": 0,
-        "views": 1197
+        "views": 1234
       },
       "media": {
         "type": "photo",
@@ -2726,11 +3144,11 @@
       "lang": null,
       "created_at": "2026-12-06T17:08:00.000Z",
       "metrics": {
-        "likes": 251,
-        "reposts": 20,
+        "likes": 265,
+        "reposts": 22,
         "replies": 39,
         "quotes": 1,
-        "views": 25225
+        "views": 26362
       },
       "media": {
         "type": "photo",
@@ -2754,11 +3172,11 @@
       "lang": "en",
       "created_at": "2026-12-06T16:53:39.000Z",
       "metrics": {
-        "likes": 187,
+        "likes": 200,
         "reposts": 16,
-        "replies": 19,
+        "replies": 21,
         "quotes": 5,
-        "views": 30716
+        "views": 32242
       },
       "media": {
         "type": "photo",
@@ -2782,11 +3200,11 @@
       "lang": "en",
       "created_at": "2026-12-06T16:44:06.000Z",
       "metrics": {
-        "likes": 1141,
-        "reposts": 183,
-        "replies": 63,
+        "likes": 1242,
+        "reposts": 193,
+        "replies": 64,
         "quotes": 16,
-        "views": 33518
+        "views": 35758
       },
       "media": {
         "type": "photo",
@@ -2810,11 +3228,11 @@
       "lang": "en",
       "created_at": "2026-12-06T16:39:29.000Z",
       "metrics": {
-        "likes": 153,
-        "reposts": 5,
-        "replies": 20,
+        "likes": 160,
+        "reposts": 6,
+        "replies": 22,
         "quotes": 3,
-        "views": 18678
+        "views": 19178
       },
       "media": {
         "type": "photo",
@@ -2838,11 +3256,11 @@
       "lang": "en",
       "created_at": "2026-12-06T16:04:38.000Z",
       "metrics": {
-        "likes": 10,
+        "likes": 11,
         "reposts": 0,
         "replies": 4,
         "quotes": 0,
-        "views": 3048
+        "views": 3152
       },
       "media": {
         "type": "link",
@@ -2863,14 +3281,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1972890046127841281/bpmkOcE-_bigger.jpg"
       },
       "text": "A little holiday magic, a little KuCoin green. 🎄💚\nHello, December!\n#KuCoin",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T16:00:24.000Z",
       "metrics": {
-        "likes": 31,
+        "likes": 37,
         "reposts": 4,
         "replies": 14,
         "quotes": 0,
-        "views": 23407
+        "views": 23877
       },
       "media": {
         "type": "photo",
@@ -2894,11 +3312,11 @@
       "lang": null,
       "created_at": "2026-12-06T15:58:42.000Z",
       "metrics": {
-        "likes": 222,
-        "reposts": 22,
-        "replies": 26,
+        "likes": 238,
+        "reposts": 25,
+        "replies": 28,
         "quotes": 0,
-        "views": 34776
+        "views": 36388
       },
       "media": null,
       "link_title": null,
@@ -2916,11 +3334,11 @@
       "lang": "en",
       "created_at": "2026-12-06T15:58:16.000Z",
       "metrics": {
-        "likes": 634,
-        "reposts": 120,
+        "likes": 653,
+        "reposts": 124,
         "replies": 14,
         "quotes": 11,
-        "views": 15707
+        "views": 16271
       },
       "media": {
         "type": "photo",
@@ -2944,11 +3362,11 @@
       "lang": "en",
       "created_at": "2026-12-06T15:56:56.000Z",
       "metrics": {
-        "likes": 505,
+        "likes": 521,
         "reposts": 19,
-        "replies": 78,
+        "replies": 80,
         "quotes": 17,
-        "views": 70508
+        "views": 74216
       },
       "media": {
         "type": "photo",
@@ -2972,11 +3390,11 @@
       "lang": "en",
       "created_at": "2026-12-06T15:47:09.000Z",
       "metrics": {
-        "likes": 43,
+        "likes": 47,
         "reposts": 6,
-        "replies": 11,
+        "replies": 12,
         "quotes": 2,
-        "views": 18771
+        "views": 19228
       },
       "media": {
         "type": "photo",
@@ -2997,14 +3415,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1917825669825966080/2bAp4kVv_bigger.jpg"
       },
       "text": "📰 This week: Strategy fell to 2024 lows with its $BTC treasury nearly $18B underwater, a Dutch officer was jailed for stealing stored seed phrases, quantum-resistant tokens surged and #Bitcoin’s crash to $42,855 triggered $2.81B in liquidations.\n\nHere's the Weekly Recap 🧵👇",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T15:33:11.000Z",
       "metrics": {
-        "likes": 25,
-        "reposts": 6,
+        "likes": 26,
+        "reposts": 7,
         "replies": 6,
         "quotes": 0,
-        "views": 21370
+        "views": 21814
       },
       "media": {
         "type": "photo",
@@ -3025,14 +3443,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_bigger.png"
       },
       "text": "JUST IN: 🇺🇸 President Donald Trump says \"there is no real inflation, there is deflation.\"",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-06T15:24:10.000Z",
       "metrics": {
-        "likes": 3570,
-        "reposts": 278,
-        "replies": 608,
-        "quotes": 142,
-        "views": 390938
+        "likes": 3683,
+        "reposts": 291,
+        "replies": 624,
+        "quotes": 148,
+        "views": 401457
       },
       "media": {
         "type": "photo",
@@ -3060,7 +3478,7 @@
         "reposts": 1,
         "replies": 0,
         "quotes": 0,
-        "views": 3119
+        "views": 3212
       },
       "media": {
         "type": "link",
@@ -3081,14 +3499,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1879936670545371136/QpdoxF1N_bigger.jpg"
       },
       "text": "🔥 Most Searched Tokens on CryptoRank This Week\n\nDespite Bitcoin’s 23% decline this week, several altcoins posted strong gains.\n\nTop movers:\n\n$FIGHT +402.4%\n$RITUAL +151.6%\n$STRK +129.2%",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T15:17:25.000Z",
       "metrics": {
-        "likes": 36,
+        "likes": 39,
         "reposts": 2,
-        "replies": 6,
+        "replies": 7,
         "quotes": 0,
-        "views": 11557
+        "views": 11974
       },
       "media": {
         "type": "photo",
@@ -3109,14 +3527,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_bigger.png"
       },
       "text": "JUST IN: 🇺🇸 President Trump calls for the Fed to make a \"giant\" interest rate cut.",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-06T15:17:06.000Z",
       "metrics": {
-        "likes": 8934,
-        "reposts": 659,
-        "replies": 452,
-        "quotes": 161,
-        "views": 870596
+        "likes": 9429,
+        "reposts": 691,
+        "replies": 463,
+        "quotes": 167,
+        "views": 963549
       },
       "media": null,
       "link_title": null,
@@ -3134,11 +3552,11 @@
       "lang": "en",
       "created_at": "2026-12-06T15:06:28.000Z",
       "metrics": {
-        "likes": 50,
+        "likes": 52,
         "reposts": 11,
         "replies": 4,
-        "quotes": 0,
-        "views": 4802
+        "quotes": 1,
+        "views": 4950
       },
       "media": {
         "type": "video",
@@ -3162,11 +3580,11 @@
       "lang": "en",
       "created_at": "2026-12-06T15:03:26.000Z",
       "metrics": {
-        "likes": 7,
+        "likes": 10,
         "reposts": 2,
         "replies": 0,
         "quotes": 0,
-        "views": 3136
+        "views": 3196
       },
       "media": {
         "type": "photo",
@@ -3190,11 +3608,11 @@
       "lang": null,
       "created_at": "2026-12-06T15:01:12.000Z",
       "metrics": {
-        "likes": 1086,
-        "reposts": 130,
-        "replies": 85,
-        "quotes": 21,
-        "views": 101910
+        "likes": 1125,
+        "reposts": 138,
+        "replies": 86,
+        "quotes": 22,
+        "views": 105388
       },
       "media": {
         "type": "photo",
@@ -3214,15 +3632,15 @@
         "name": "KuCoin",
         "avatar": "https://pbs.twimg.com/profile_images/1972890046127841281/bpmkOcE-_bigger.jpg"
       },
-      "text": "🪼 Deep-sea plot twist! Jellyfish lit the way to 100 USDT.\n\nIn the darkest part of the ocean, glowing jellyfish lit up a sparkling gift for KuKu, and there's one waiting for you too. ✨ Register a new account and complete your first futures trade to unlock an instant 100 USDT.\n\n2 Dec – 12 Dec 2026\nFirst come, first served. Follow the glow before it fades!\n\nkucoin.com/campaigns/Be_K…\n\n#KuCoin",
-      "lang": "en",
+      "text": "🪼 Deep-sea plot twist! Jellyfish lit the way to 100 USDT.\n\nIn the darkest part of the ocean, glowing jellyfish lit up a sparkling gift for KuKu, and there's one waiting for you too. ✨ Register a new account and complete your first futures trade to unlock an instant 100 USDT.\n\n2",
+      "lang": null,
       "created_at": "2026-12-06T15:00:26.000Z",
       "metrics": {
-        "likes": 10,
+        "likes": 12,
         "reposts": 1,
         "replies": 5,
         "quotes": 0,
-        "views": 23290
+        "views": 23666
       },
       "media": {
         "type": "photo",
@@ -3233,34 +3651,6 @@
       },
       "link_title": null,
       "url": "https://x.com/kucoincom/status/2129591801891749945"
-    },
-    {
-      "id": "2129591700494393503",
-      "author": {
-        "id": "910110294625492992",
-        "handle": "kucoincom",
-        "name": "KuCoin",
-        "avatar": "https://pbs.twimg.com/profile_images/1972890046127841281/bpmkOcE-_bigger.jpg"
-      },
-      "text": "🛒 Last call for your dream crypto cart!\n\nWhich coins do you wish would go on sale? It's your last chance to share an extra 100 USDT this Trade Friday!\n1️⃣Follow @kucoincom and sign up: kucoin.com/campaigns/Trad…\n2️⃣Post your picks with #KuCoin #TradeFriday\n3️⃣Enter here: gleam.io/yqhCv/whats-in…\n\n👀 Impress us with your picks!\n\n#KuCoin #TradeFriday",
-      "lang": "en",
-      "created_at": "2026-12-06T15:00:01.000Z",
-      "metrics": {
-        "likes": 25,
-        "reposts": 11,
-        "replies": 13,
-        "quotes": 2,
-        "views": 20642
-      },
-      "media": {
-        "type": "photo",
-        "url": "https://pbs.twimg.com/media/HYmuReEbwAAe4P_.jpg",
-        "width": 1080,
-        "height": 1080,
-        "count": 1
-      },
-      "link_title": "Crypto Exchange | Bitcoin Exchange | Bitcoin Trading | KuCoin",
-      "url": "https://x.com/kucoincom/status/2129591700494393503"
     },
     {
       "id": "2129589668802916492",
@@ -3274,11 +3664,11 @@
       "lang": "en",
       "created_at": "2026-12-06T14:51:57.000Z",
       "metrics": {
-        "likes": 1508,
-        "reposts": 149,
-        "replies": 84,
+        "likes": 1580,
+        "reposts": 155,
+        "replies": 88,
         "quotes": 11,
-        "views": 75069
+        "views": 80054
       },
       "media": {
         "type": "photo",
@@ -3302,11 +3692,11 @@
       "lang": null,
       "created_at": "2026-12-06T14:40:00.000Z",
       "metrics": {
-        "likes": 104,
+        "likes": 108,
         "reposts": 14,
-        "replies": 25,
+        "replies": 26,
         "quotes": 0,
-        "views": 26413
+        "views": 27100
       },
       "media": {
         "type": "photo",
@@ -3330,11 +3720,11 @@
       "lang": "en",
       "created_at": "2026-12-06T14:24:35.000Z",
       "metrics": {
-        "likes": 3611,
-        "reposts": 414,
-        "replies": 136,
+        "likes": 3770,
+        "reposts": 432,
+        "replies": 137,
         "quotes": 34,
-        "views": 79222
+        "views": 83042
       },
       "media": null,
       "link_title": null,
@@ -3348,15 +3738,15 @@
         "name": "Wu Blockchain",
         "avatar": "https://pbs.twimg.com/profile_images/1763570636201615360/fuFapqAI_bigger.jpg"
       },
-      "text": "Ethereum Foundation Warns BN254 Is Insecure Even Against Classical Attackers; Tornado Cash Users Urged to Withdraw\n\nThe Ethereum Foundation warned on December 6 that the BN254 elliptic curve, used by Tornado Cash and other SNARK-based systems, should now be treated as insecure",
-      "lang": null,
+      "text": "Ethereum Foundation Warns BN254 Is Insecure Even Against Classical Attackers; Tornado Cash Users Urged to Withdraw\n\nThe Ethereum Foundation warned on December 6 that the BN254 elliptic curve, used by Tornado Cash and other SNARK-based systems, should now be treated as insecure even against classical, non-quantum attackers. It advised Tornado Cash users to withdraw funds over the coming weeks and urged applications including RAILGUN, Privacy Pools, rollups and bridges using BN254 proofs to reassess their security. The Foundation stressed that Ethereum L1 and ETH or tokens held in ordinary wallets are unaffected.",
+      "lang": "en",
       "created_at": "2026-12-06T14:20:21.000Z",
       "metrics": {
-        "likes": 58,
-        "reposts": 12,
+        "likes": 60,
+        "reposts": 14,
         "replies": 24,
         "quotes": 5,
-        "views": 20415
+        "views": 20896
       },
       "media": {
         "type": "photo",
@@ -3382,9 +3772,9 @@
       "metrics": {
         "likes": 4,
         "reposts": 0,
-        "replies": 2,
+        "replies": 3,
         "quotes": 0,
-        "views": 3094
+        "views": 3153
       },
       "media": {
         "type": "link",
@@ -3397,34 +3787,6 @@
       "url": "https://x.com/DecryptMedia/status/2129577556357632240"
     },
     {
-      "id": "2129576696659488783",
-      "author": {
-        "id": "910110294625492992",
-        "handle": "kucoincom",
-        "name": "KuCoin",
-        "avatar": "https://pbs.twimg.com/profile_images/1972890046127841281/bpmkOcE-_bigger.jpg"
-      },
-      "text": "You've got mail, and a little extra holiday cheer. 💌\n\nSign up on KuCoin and complete the campaign task for a chance to receive 100 USDT in rewards from the 20,000 USDT prize pool.\n\nDiscover what's in store for you. 💚kucoin.com/campaigns/Happ…\n\n#KuCoin #HolidayRewards #HappyHolidaysBegin",
-      "lang": "en",
-      "created_at": "2026-12-06T14:00:24.000Z",
-      "metrics": {
-        "likes": 12,
-        "reposts": 3,
-        "replies": 5,
-        "quotes": 1,
-        "views": 23305
-      },
-      "media": {
-        "type": "photo",
-        "url": "https://pbs.twimg.com/media/HY3Gs_nXAAAD45s.jpg",
-        "width": 1620,
-        "height": 1620,
-        "count": 1
-      },
-      "link_title": "Crypto Exchange | Bitcoin Exchange | Bitcoin Trading | KuCoin",
-      "url": "https://x.com/kucoincom/status/2129576696659488783"
-    },
-    {
       "id": "2129572888474726620",
       "author": {
         "id": "357312062",
@@ -3433,14 +3795,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/421692600446619648/dWAbC2wg_bigger.jpeg"
       },
       "text": "$45,412.80\n\n#Bitcoin",
-      "lang": "und",
+      "lang": null,
       "created_at": "2026-12-06T13:45:16.000Z",
       "metrics": {
-        "likes": 1926,
-        "reposts": 173,
-        "replies": 198,
-        "quotes": 30,
-        "views": 122891
+        "likes": 2038,
+        "reposts": 182,
+        "replies": 203,
+        "quotes": 32,
+        "views": 128575
       },
       "media": {
         "type": "photo",
@@ -3464,11 +3826,11 @@
       "lang": null,
       "created_at": "2026-12-06T13:32:34.000Z",
       "metrics": {
-        "likes": 12,
+        "likes": 13,
         "reposts": 1,
         "replies": 1,
         "quotes": 0,
-        "views": 5833
+        "views": 6154
       },
       "media": null,
       "link_title": null,
@@ -3482,24 +3844,18 @@
         "name": "Bitcoin.com News",
         "avatar": "https://pbs.twimg.com/profile_images/1917825669825966080/2bAp4kVv_bigger.jpg"
       },
-      "text": "🚨 MARKET ALERT: Bitcoin rebounds 14.7% from $40,782, but 13 bearish moving averages threaten the comeback. Bull revival or bull trap?\nnews.bitcoin.com/market-updates…",
-      "lang": "en",
+      "text": "🚨 MARKET ALERT: Bitcoin rebounds 14.7% from $40,782, but 13 bearish moving averages threaten the comeback. Bull revival or bull trap?",
+      "lang": null,
       "created_at": "2026-12-06T13:31:28.000Z",
       "metrics": {
-        "likes": 69,
+        "likes": 72,
         "reposts": 18,
         "replies": 16,
         "quotes": 0,
-        "views": 27810
+        "views": 28727
       },
-      "media": {
-        "type": "link",
-        "url": "https://pbs.twimg.com/news_img/2129592305480806400/dm5i8GAc?format=png&name=orig",
-        "width": 1280,
-        "height": 720,
-        "count": 1
-      },
-      "link_title": "Bitcoin Price Roars Back 14.7% but Bears Refuse to Surrender",
+      "media": null,
+      "link_title": null,
       "url": "https://x.com/BitcoinNews/status/2129569412655014317"
     },
     {
@@ -3514,11 +3870,11 @@
       "lang": "en",
       "created_at": "2026-12-06T13:30:30.000Z",
       "metrics": {
-        "likes": 1631,
-        "reposts": 154,
-        "replies": 81,
+        "likes": 1711,
+        "reposts": 163,
+        "replies": 85,
         "quotes": 9,
-        "views": 81540
+        "views": 86475
       },
       "media": {
         "type": "photo",
@@ -3542,11 +3898,11 @@
       "lang": null,
       "created_at": "2026-12-06T13:24:28.000Z",
       "metrics": {
-        "likes": 19235,
-        "reposts": 1470,
-        "replies": 1722,
-        "quotes": 403,
-        "views": 1219696
+        "likes": 19689,
+        "reposts": 1502,
+        "replies": 1744,
+        "quotes": 412,
+        "views": 1273733
       },
       "media": {
         "type": "photo",
@@ -3570,11 +3926,11 @@
       "lang": null,
       "created_at": "2026-12-06T13:21:09.000Z",
       "metrics": {
-        "likes": 759,
-        "reposts": 58,
-        "replies": 64,
+        "likes": 768,
+        "reposts": 60,
+        "replies": 66,
         "quotes": 11,
-        "views": 43487
+        "views": 44262
       },
       "media": {
         "type": "photo",
@@ -3595,14 +3951,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1763570636201615360/fuFapqAI_bigger.jpg"
       },
       "text": "Asia's weekly TOP10 crypto news: South Korea FX Act Takes Effect, SBI Plans Crypto-Backed Loans in 2027, Russia's T-Bank Launches Crypto Wallet, MAS Rejects Deposit Insurance for Crypto Investors, India Probes $433M Crypto-Linked Transfers",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-06T13:15:09.000Z",
       "metrics": {
-        "likes": 15,
+        "likes": 14,
         "reposts": 6,
         "replies": 14,
         "quotes": 0,
-        "views": 16820
+        "views": 17125
       },
       "media": {
         "type": "photo",
@@ -3622,18 +3978,24 @@
         "name": "COIN360",
         "avatar": "https://pbs.twimg.com/profile_images/1884984101062512640/e5gZsS1b_bigger.png"
       },
-      "text": "The CFTC has finalized new rules for prediction markets, giving broad sports outcomes a conditional path to listing while targeting player injuries, officiating and youth-sports contracts for restrictions.\n\n#PredictionMarkets #Crypto  #CryptoNews",
-      "lang": null,
+      "text": "The CFTC has finalized new rules for prediction markets, giving broad sports outcomes a conditional path to listing while targeting player injuries, officiating and youth-sports contracts for restrictions.\n\ncoin360.com/news/cftc-pred…\n\n#PredictionMarkets #Crypto  #CryptoNews",
+      "lang": "en",
       "created_at": "2026-12-06T13:12:40.000Z",
       "metrics": {
         "likes": 1,
         "reposts": 0,
         "replies": 1,
         "quotes": 0,
-        "views": 365
+        "views": 373
       },
-      "media": null,
-      "link_title": null,
+      "media": {
+        "type": "link",
+        "url": "https://pbs.twimg.com/news_img/2129564691634823168/ONzGh-Xq?format=jpg&name=orig",
+        "width": 1376,
+        "height": 768,
+        "count": 1
+      },
+      "link_title": "CFTC Sets Framework for Prediction-Market Sports Bets",
       "url": "https://x.com/coin360com/status/2129564683665645731"
     },
     {
@@ -3644,15 +4006,15 @@
         "name": "Bitcoin.com News",
         "avatar": "https://pbs.twimg.com/profile_images/1917825669825966080/2bAp4kVv_bigger.jpg"
       },
-      "text": "NEW: 📊 \"Bitcoin is open source. It moves by consensus. It just takes a longer time to upgrade,\" VanEck's Matthew Sigel said this week.\n\nSigel notes Apple, Google and Cloudflare \"can ship a fix in a weekend\" while Bitcoin requires consensus among developers.  x.com/BitcoinNews/st…",
-      "lang": "en",
+      "text": "NEW: 📊 \"Bitcoin is open source. It moves by consensus. It just takes a longer time to upgrade,\" VanEck's Matthew Sigel said this week.\n\nSigel notes Apple, Google and Cloudflare \"can ship a fix in a weekend\" while Bitcoin requires consensus among developers.",
+      "lang": null,
       "created_at": "2026-12-06T13:05:00.000Z",
       "metrics": {
-        "likes": 54,
+        "likes": 56,
         "reposts": 9,
         "replies": 11,
         "quotes": 1,
-        "views": 23062
+        "views": 23913
       },
       "media": {
         "type": "video",
@@ -3676,11 +4038,11 @@
       "lang": "en",
       "created_at": "2026-12-06T13:04:31.000Z",
       "metrics": {
-        "likes": 1541,
-        "reposts": 153,
-        "replies": 66,
-        "quotes": 6,
-        "views": 77239
+        "likes": 1591,
+        "reposts": 163,
+        "replies": 68,
+        "quotes": 7,
+        "views": 80255
       },
       "media": {
         "type": "photo",
@@ -3701,14 +4063,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_bigger.png"
       },
       "text": "JUST IN: Bitcoin surges to $47,000 as $115,000,000 in shorts are liquidated from the crypto market in 15 minutes.",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-06T12:45:47.000Z",
       "metrics": {
-        "likes": 9406,
-        "reposts": 947,
-        "replies": 715,
-        "quotes": 272,
-        "views": 861369
+        "likes": 9640,
+        "reposts": 972,
+        "replies": 728,
+        "quotes": 280,
+        "views": 891154
       },
       "media": {
         "type": "photo",
@@ -3721,34 +4083,6 @@
       "url": "https://x.com/WatcherGuru/status/2129557918202900964"
     },
     {
-      "id": "2129555032706347367",
-      "author": {
-        "id": "1387497871751196672",
-        "handle": "WatcherGuru",
-        "name": "Watcher Guru",
-        "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_bigger.png"
-      },
-      "text": "JUST IN: Bitcoin reclaims $46,000.",
-      "lang": null,
-      "created_at": "2026-12-06T12:34:19.000Z",
-      "metrics": {
-        "likes": 5043,
-        "reposts": 421,
-        "replies": 361,
-        "quotes": 83,
-        "views": 319771
-      },
-      "media": {
-        "type": "photo",
-        "url": "https://pbs.twimg.com/media/HY2zAYDaAAAXIUi.jpg",
-        "width": 1320,
-        "height": 2027,
-        "count": 1
-      },
-      "link_title": null,
-      "url": "https://x.com/WatcherGuru/status/2129555032706347367"
-    },
-    {
       "id": "2129554867203223984",
       "author": {
         "id": "1169095068164050945",
@@ -3756,15 +4090,15 @@
         "name": "CoinGlass",
         "avatar": "https://pbs.twimg.com/profile_images/1945684933923778560/TuhLDWtF_bigger.jpg"
       },
-      "text": "Oh man",
-      "lang": null,
+      "text": "Oh man x.com/coinglass_com/…",
+      "lang": "en",
       "created_at": "2026-12-06T12:33:40.000Z",
       "metrics": {
-        "likes": 226,
+        "likes": 231,
         "reposts": 5,
         "replies": 11,
         "quotes": 0,
-        "views": 24510
+        "views": 25269
       },
       "media": null,
       "link_title": null,
@@ -3782,11 +4116,11 @@
       "lang": null,
       "created_at": "2026-12-06T12:22:41.000Z",
       "metrics": {
-        "likes": 357,
-        "reposts": 25,
+        "likes": 373,
+        "reposts": 26,
         "replies": 16,
         "quotes": 0,
-        "views": 41198
+        "views": 42914
       },
       "media": null,
       "link_title": null,
@@ -3804,11 +4138,11 @@
       "lang": "en",
       "created_at": "2026-12-06T12:10:49.000Z",
       "metrics": {
-        "likes": 5975,
-        "reposts": 1049,
-        "replies": 210,
-        "quotes": 158,
-        "views": 253718
+        "likes": 6082,
+        "reposts": 1067,
+        "replies": 213,
+        "quotes": 159,
+        "views": 261252
       },
       "media": {
         "type": "photo",
@@ -3828,15 +4162,15 @@
         "name": "Wu Blockchain",
         "avatar": "https://pbs.twimg.com/profile_images/1763570636201615360/fuFapqAI_bigger.jpg"
       },
-      "text": "Elon Musk Says “True” to Claim Bitcoin Is Extremely Secure Amid Quantum Concerns\n\nElon Musk replied “True” to AI developer tetsuo’s post arguing that Bitcoin remains extremely secure and that practical quantum attacks are still far from feasible. The post said most Bitcoin",
-      "lang": null,
+      "text": "Elon Musk Says “True” to Claim Bitcoin Is Extremely Secure Amid Quantum Concerns\n\nElon Musk replied “True” to AI developer tetsuo’s post arguing that Bitcoin remains extremely secure and that practical quantum attacks are still far from feasible. The post said most Bitcoin thefts stem from leaked private keys, weak randomness or exchange security failures rather than broken cryptography; Blockstream co-founder Adam Back later reposted Musk’s response.  ￼",
+      "lang": "en",
       "created_at": "2026-12-06T12:08:55.000Z",
       "metrics": {
-        "likes": 107,
+        "likes": 108,
         "reposts": 16,
         "replies": 31,
         "quotes": 1,
-        "views": 20124
+        "views": 20415
       },
       "media": {
         "type": "photo",
@@ -3860,11 +4194,11 @@
       "lang": null,
       "created_at": "2026-12-06T12:04:02.000Z",
       "metrics": {
-        "likes": 1034,
-        "reposts": 110,
-        "replies": 61,
+        "likes": 1039,
+        "reposts": 109,
+        "replies": 62,
         "quotes": 13,
-        "views": 48947
+        "views": 49550
       },
       "media": {
         "type": "photo",
@@ -3888,11 +4222,11 @@
       "lang": "en",
       "created_at": "2026-12-06T12:02:12.000Z",
       "metrics": {
-        "likes": 23,
+        "likes": 25,
         "reposts": 1,
         "replies": 7,
         "quotes": 0,
-        "views": 4331
+        "views": 4423
       },
       "media": null,
       "link_title": null,
@@ -3907,14 +4241,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/2116836770071633920/PIblPqkY_bigger.jpg"
       },
       "text": "Bullish on _____.",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T12:00:06.000Z",
       "metrics": {
-        "likes": 564,
-        "reposts": 44,
-        "replies": 453,
+        "likes": 573,
+        "reposts": 45,
+        "replies": 456,
         "quotes": 30,
-        "views": 112192
+        "views": 115568
       },
       "media": null,
       "link_title": null,
@@ -3936,7 +4270,7 @@
         "reposts": 1,
         "replies": 5,
         "quotes": 0,
-        "views": 3480
+        "views": 3534
       },
       "media": {
         "type": "link",
@@ -3964,39 +4298,11 @@
         "reposts": 0,
         "replies": 1,
         "quotes": 0,
-        "views": 1569
+        "views": 1581
       },
       "media": null,
       "link_title": null,
       "url": "https://x.com/beincrypto/status/2129533608448950334"
-    },
-    {
-      "id": "2129531817644732854",
-      "author": {
-        "id": "910110294625492992",
-        "handle": "kucoincom",
-        "name": "KuCoin",
-        "avatar": "https://pbs.twimg.com/profile_images/1972890046127841281/bpmkOcE-_bigger.jpg"
-      },
-      "text": "Melbourne, what a day! ⛳\n\nA few moments from KuCoin's hospitality pavilion at the Australian Open, where we brought together our VIP clients, institutional partners and guests for a day of golf, great food and good company.\n\nA chance to step away from the screens, enjoy the game and connect with the people who make our community what it is.\n\n#BuiltToLast",
-      "lang": "en",
-      "created_at": "2026-12-06T11:02:04.000Z",
-      "metrics": {
-        "likes": 15,
-        "reposts": 1,
-        "replies": 10,
-        "quotes": 0,
-        "views": 26404
-      },
-      "media": {
-        "type": "photo",
-        "url": "https://pbs.twimg.com/media/HY2d19QbkAA_t8c.jpg",
-        "width": 1620,
-        "height": 1080,
-        "count": 4
-      },
-      "link_title": null,
-      "url": "https://x.com/kucoincom/status/2129531817644732854"
     },
     {
       "id": "2129501195504910399",
@@ -4007,14 +4313,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1945684933923778560/TuhLDWtF_bigger.jpg"
       },
       "text": "90M Bids at $38K",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-06T09:00:23.000Z",
       "metrics": {
-        "likes": 1381,
-        "reposts": 79,
-        "replies": 94,
-        "quotes": 29,
-        "views": 128216
+        "likes": 1425,
+        "reposts": 81,
+        "replies": 97,
+        "quotes": 28,
+        "views": 133982
       },
       "media": {
         "type": "photo",
@@ -4035,46 +4341,18 @@
         "avatar": "https://pbs.twimg.com/profile_images/2116836770071633920/PIblPqkY_bigger.jpg"
       },
       "text": "ʏᴏᴜ ᴡɪʟʟ ᴍᴀᴋᴇ ɪᴛ",
-      "lang": "und",
+      "lang": null,
       "created_at": "2026-12-06T09:00:03.000Z",
       "metrics": {
-        "likes": 2550,
-        "reposts": 246,
-        "replies": 335,
-        "quotes": 75,
-        "views": 176068
+        "likes": 2683,
+        "reposts": 258,
+        "replies": 342,
+        "quotes": 81,
+        "views": 184484
       },
       "media": null,
       "link_title": null,
       "url": "https://x.com/CoinMarketCap/status/2129501111815950632"
-    },
-    {
-      "id": "2129491595544211611",
-      "author": {
-        "id": "910110294625492992",
-        "handle": "kucoincom",
-        "name": "KuCoin",
-        "avatar": "https://pbs.twimg.com/profile_images/1972890046127841281/bpmkOcE-_bigger.jpg"
-      },
-      "text": "Master the long game. 🏌️‍♂️\nGreatness isn’t a lucky swing; it’s showing up every single cycle.\n#KuCoin",
-      "lang": "en",
-      "created_at": "2026-12-06T08:22:15.000Z",
-      "metrics": {
-        "likes": 28,
-        "reposts": 2,
-        "replies": 9,
-        "quotes": 0,
-        "views": 24746
-      },
-      "media": {
-        "type": "photo",
-        "url": "https://pbs.twimg.com/media/HY15T2PX0AAibQL.jpg",
-        "width": 1080,
-        "height": 1350,
-        "count": 1
-      },
-      "link_title": null,
-      "url": "https://x.com/kucoincom/status/2129491595544211611"
     },
     {
       "id": "2129488289576939824",
@@ -4084,69 +4362,47 @@
         "name": "COIN360",
         "avatar": "https://pbs.twimg.com/profile_images/1884984101062512640/e5gZsS1b_bigger.png"
       },
-      "text": ".@Stanchart slashed its 2030 $BTC target from $500K to $250K over quantum risks.\n\nMeanwhile, F2Pool is open to backing a post-quantum upgrade, with Bitcoin developers targeting public proposals by January.\n\n#Bitcoin #QuantumComputing #PostQuantum #F2Pool",
-      "lang": null,
+      "text": ".@Stanchart slashed its 2030 $BTC target from $500K to $250K over quantum risks.\n\nMeanwhile, F2Pool is open to backing a post-quantum upgrade, with Bitcoin developers targeting public proposals by January.\n\ncoin360.com/news/bitcoin-q…\n\n#Bitcoin #QuantumComputing #PostQuantum #F2Pool",
+      "lang": "en",
       "created_at": "2026-12-06T08:09:06.000Z",
       "metrics": {
         "likes": 1,
         "reposts": 0,
         "replies": 0,
         "quotes": 0,
-        "views": 379
+        "views": 382
       },
-      "media": null,
-      "link_title": null,
+      "media": {
+        "type": "link",
+        "url": "https://pbs.twimg.com/news_img/2129488296916955136/5-kbM3yy?format=jpg&name=orig",
+        "width": 1376,
+        "height": 768,
+        "count": 1
+      },
+      "link_title": "Bitcoin Quantum Risks Trigger Forecast Cuts and Upgrade",
       "url": "https://x.com/coin360com/status/2129488289576939824"
     },
     {
-      "id": "2129486562828099982",
+      "id": "2129476360980898209",
       "author": {
-        "id": "1387497871751196672",
-        "handle": "WatcherGuru",
-        "name": "Watcher Guru",
-        "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_bigger.png"
+        "id": "902926941413453824",
+        "handle": "cz_binance",
+        "name": "CZ 🔶 BNB",
+        "avatar": "https://pbs.twimg.com/profile_images/2041696316451909632/7K4xEnRE_bigger.jpg"
       },
-      "text": "JUST IN: Elon Musk agrees Bitcoin is \"extremely safe.\"",
-      "lang": null,
-      "created_at": "2026-12-06T08:02:15.000Z",
+      "text": "Lets use AI to find better encryption algos. x.com/EricBalchunas/…",
+      "lang": "en",
+      "created_at": "2026-12-06T07:21:42.000Z",
       "metrics": {
-        "likes": 14304,
-        "reposts": 1218,
-        "replies": 712,
-        "quotes": 171,
-        "views": 679765
+        "likes": 1733,
+        "reposts": 166,
+        "replies": 188,
+        "quotes": 76,
+        "views": 323051
       },
       "media": null,
       "link_title": null,
-      "url": "https://x.com/WatcherGuru/status/2129486562828099982"
-    },
-    {
-      "id": "2129485996748320845",
-      "author": {
-        "id": "3367334171",
-        "handle": "BitcoinNews",
-        "name": "Bitcoin.com News",
-        "avatar": "https://pbs.twimg.com/profile_images/1917825669825966080/2bAp4kVv_bigger.jpg"
-      },
-      "text": "🔐Cybersecurity threats reach far beyond crypto.\n\n@Blockchain co-founder @niccary tells @_dsencil why defending digital assets is a constant contest: as attackers find new vulnerabilities, companies must keep investing to stay ahead.\n\n@AIBC_World\nx.com/BitcoinNews/st…",
-      "lang": "en",
-      "created_at": "2026-12-06T08:00:00.000Z",
-      "metrics": {
-        "likes": 28,
-        "reposts": 3,
-        "replies": 4,
-        "quotes": 0,
-        "views": 17870
-      },
-      "media": {
-        "type": "video",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2129190568324722688/img/0wlSwCS1dRdsiaNJ.jpg",
-        "width": 1080,
-        "height": 1920,
-        "count": 1
-      },
-      "link_title": null,
-      "url": "https://x.com/BitcoinNews/status/2129485996748320845"
+      "url": "https://x.com/cz_binance/status/2129476360980898209"
     },
     {
       "id": "2129473806532063324",
@@ -4157,14 +4413,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1945684933923778560/TuhLDWtF_bigger.jpg"
       },
       "text": "Shorts wanna close here 👀\n\nBut that's easier said than done 🤠",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-06T07:11:33.000Z",
       "metrics": {
-        "likes": 373,
-        "reposts": 14,
+        "likes": 381,
+        "reposts": 15,
         "replies": 28,
         "quotes": 4,
-        "views": 69657
+        "views": 71336
       },
       "media": {
         "type": "photo",
@@ -4177,6 +4433,28 @@
       "url": "https://x.com/coinglass_com/status/2129473806532063324"
     },
     {
+      "id": "2129448956698698089",
+      "author": {
+        "id": "902926941413453824",
+        "handle": "cz_binance",
+        "name": "CZ 🔶 BNB",
+        "avatar": "https://pbs.twimg.com/profile_images/2041696316451909632/7K4xEnRE_bigger.jpg"
+      },
+      "text": "👇 x.com/DocumentingBTC…",
+      "lang": "art",
+      "created_at": "2026-12-06T05:32:49.000Z",
+      "metrics": {
+        "likes": 10154,
+        "reposts": 1509,
+        "replies": 138,
+        "quotes": 110,
+        "views": 1154457
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/cz_binance/status/2129448956698698089"
+    },
+    {
       "id": "2129448648778121263",
       "author": {
         "id": "111533746",
@@ -4184,15 +4462,15 @@
         "name": "Wu Blockchain",
         "avatar": "https://pbs.twimg.com/profile_images/1763570636201615360/fuFapqAI_bigger.jpg"
       },
-      "text": "CoinEx and ViaBTC Founder Predicts Bitcoin Could Bottom at $20,000–$30,000 in H2 2027\n\nCoinEx and ViaBTC founder Haipo Yang said Bitcoin could bottom between $20,000 and $30,000, most likely in Q3 2027. He noted that Wave A, which began above $120,000, lasted nine months, while",
-      "lang": null,
+      "text": "CoinEx and ViaBTC Founder Predicts Bitcoin Could Bottom at $20,000–$30,000 in H2 2027\n\nCoinEx and ViaBTC founder Haipo Yang said Bitcoin could bottom between $20,000 and $30,000, most likely in Q3 2027. He noted that Wave A, which began above $120,000, lasted nine months, while Wave C has only just begun. With the next Bitcoin halving expected in April 2028, markets typically price in halving expectations six to nine months in advance, also pointing to Q3 2027. Yang suggested waiting for at least a month of sideways trading before buying and selling ahead of the halving. He identified $60,000 as a major resistance level and cautioned that Bitcoin may not reach a new all-time high after the halving.",
+      "lang": "en",
       "created_at": "2026-12-06T05:31:35.000Z",
       "metrics": {
-        "likes": 122,
+        "likes": 121,
         "reposts": 16,
         "replies": 57,
         "quotes": 6,
-        "views": 31710
+        "views": 32124
       },
       "media": {
         "type": "photo",
@@ -4212,15 +4490,15 @@
         "name": "BSCDaily",
         "avatar": "https://pbs.twimg.com/profile_images/1816680958931939328/TMzjSL9F_bigger.jpg"
       },
-      "text": "Spotlight Memecoin on BNB CHAIN Last 7 Days ⚡️\n\nUSELESS | @theuselesscoin\nHachiko | @HachikoInuCTO\nBAGENT | @Bagent_binance\n旺柴 | @wangchaionbnb\nWKC | @wikicatcoin\nBREW | @brewdotfamily\nMax | @GiggleMascotBNB\n哈基米 | @hajimi_CTO_BNB\n奶蛙 | @RIP_Orelha\nMAME | @mamebnb\nBROCCOLI | @Broccoli__czdog\nSAFU | @FundsAre_Safu\nSAUCE| @SaucerSwapLabs\nmiao | @chinabiaomiao",
-      "lang": "en",
+      "text": "Spotlight Memecoin on BNB CHAIN Last 7 Days ⚡️\n\nUSELESS | @theuselesscoin\nHachiko | @HachikoInuCTO\nBAGENT | @Bagent_binance\n旺柴 | @wangchaionbnb\nWKC | @wikicatcoin\nBREW | @brewdotfamily\nMax | @GiggleMascotBNB\n哈基米 | @hajimi_CTO_BNB\n奶蛙 | @RIP_Orelha\nMAME | @mamebnb\nBROCCOLI |",
+      "lang": null,
       "created_at": "2026-12-06T04:46:08.000Z",
       "metrics": {
-        "likes": 58,
+        "likes": 62,
         "reposts": 13,
-        "replies": 24,
+        "replies": 25,
         "quotes": 2,
-        "views": 8861
+        "views": 9058
       },
       "media": {
         "type": "photo",
@@ -4233,6 +4511,50 @@
       "url": "https://x.com/bsc_daily/status/2129437207698223515"
     },
     {
+      "id": "2129434542775975943",
+      "author": {
+        "id": "902926941413453824",
+        "handle": "cz_binance",
+        "name": "CZ 🔶 BNB",
+        "avatar": "https://pbs.twimg.com/profile_images/2041696316451909632/7K4xEnRE_bigger.jpg"
+      },
+      "text": "When whale alerts go nuts... Just repost this👇 x.com/binance/status…",
+      "lang": "en",
+      "created_at": "2026-12-06T04:35:32.000Z",
+      "metrics": {
+        "likes": 4251,
+        "reposts": 374,
+        "replies": 146,
+        "quotes": 36,
+        "views": 630259
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/cz_binance/status/2129434542775975943"
+    },
+    {
+      "id": "2129433162820506052",
+      "author": {
+        "id": "902926941413453824",
+        "handle": "cz_binance",
+        "name": "CZ 🔶 BNB",
+        "avatar": "https://pbs.twimg.com/profile_images/2041696316451909632/7K4xEnRE_bigger.jpg"
+      },
+      "text": "When there is a problem, there is a solution. x.com/DocumentingBTC…",
+      "lang": "en",
+      "created_at": "2026-12-06T04:30:03.000Z",
+      "metrics": {
+        "likes": 15925,
+        "reposts": 2054,
+        "replies": 302,
+        "quotes": 213,
+        "views": 813859
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/cz_binance/status/2129433162820506052"
+    },
+    {
       "id": "2129430066824196207",
       "author": {
         "id": "111533746",
@@ -4240,15 +4562,15 @@
         "name": "Wu Blockchain",
         "avatar": "https://pbs.twimg.com/profile_images/1763570636201615360/fuFapqAI_bigger.jpg"
       },
-      "text": "Galaxy Research Head: Tether’s Equity May Have Fallen From $7.95B to $2–3B, but No Evidence of Bitcoin Sales\n\nIn response to speculation by Build Markets CIO Matt Dines that Tether may have sold large amounts of BTC to ease balance sheet pressure, Galaxy Head of Research Alex",
-      "lang": null,
+      "text": "Galaxy Research Head: Tether’s Equity May Have Fallen From $7.95B to $2–3B, but No Evidence of Bitcoin Sales\n\nIn response to speculation by Build Markets CIO Matt Dines that Tether may have sold large amounts of BTC to ease balance sheet pressure, Galaxy Head of Research Alex Thorn said Tether’s labeled Bitcoin reserve addresses hold 96,932 BTC, accounting for approximately 97% of its reported holdings at the end of September, unchanged since October 22. Between December 1 and 4, USDT supply declined by just $270 million, with its discount remaining within normal ranges and no signs of a run.\n\nThorn estimated that Tether’s equity may have fallen from $7.95 billion to $2–3 billion, but its roughly $140 billion in US Treasury bills and repos eliminates the need to sell BTC to meet redemptions. While futures hedging or transactions from unlabeled addresses cannot be ruled out, Thorn found no evidence that Tether sold BTC during the recent market crash.",
+      "lang": "en",
       "created_at": "2026-12-06T04:17:45.000Z",
       "metrics": {
-        "likes": 127,
-        "reposts": 14,
+        "likes": 130,
+        "reposts": 15,
         "replies": 34,
-        "quotes": 7,
-        "views": 30805
+        "quotes": 8,
+        "views": 31291
       },
       "media": {
         "type": "photo",
@@ -4272,11 +4594,11 @@
       "lang": null,
       "created_at": "2026-12-06T02:18:16.000Z",
       "metrics": {
-        "likes": 653,
-        "reposts": 57,
-        "replies": 351,
+        "likes": 663,
+        "reposts": 60,
+        "replies": 354,
         "quotes": 29,
-        "views": 126595
+        "views": 128479
       },
       "media": {
         "type": "photo",
@@ -4304,7 +4626,7 @@
         "reposts": 1,
         "replies": 0,
         "quotes": 0,
-        "views": 2079
+        "views": 2107
       },
       "media": {
         "type": "photo",
@@ -4317,6 +4639,28 @@
       "url": "https://x.com/gm_upside/status/2129393961399898247"
     },
     {
+      "id": "2129387241827074356",
+      "author": {
+        "id": "902926941413453824",
+        "handle": "cz_binance",
+        "name": "CZ 🔶 BNB",
+        "avatar": "https://pbs.twimg.com/profile_images/2041696316451909632/7K4xEnRE_bigger.jpg"
+      },
+      "text": "Good summary.\n\nI know I discussed option 2 on a podcast before, but I'm not married to it. For the record, All three options are fine with me personally. I will support whatever the community gravitates towards to.\n\nJust a minor point on option one: even when the technology becomes available, it's not zero-cost. It will be hugely expensive and they will have to do this address by address. Option-wise it's not as bad as it sounds. It's almost like mining: they have to spend the cost to get those addresses. I could be wrong. 🤷",
+      "lang": "en",
+      "created_at": "2026-12-06T01:27:35.000Z",
+      "metrics": {
+        "likes": 3487,
+        "reposts": 280,
+        "replies": 220,
+        "quotes": 85,
+        "views": 627897
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/cz_binance/status/2129387241827074356"
+    },
+    {
       "id": "2129382839346970917",
       "author": {
         "id": "946431618444677120",
@@ -4325,14 +4669,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1732316886812286976/FIDT4VAD_bigger.jpg"
       },
       "text": "World Liberty Financial got 4.99 billion of its own tokens back on Tuesday. By Thursday morning, the lending platform it borrowed from had just $12.26 left in available liquidity.\n\nHere’s how $105M in stablecoin deposits got trapped while insiders found the exit 🧵👇",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-06T01:10:05.000Z",
       "metrics": {
         "likes": 0,
         "reposts": 0,
         "replies": 1,
         "quotes": 0,
-        "views": 590
+        "views": 593
       },
       "media": null,
       "link_title": null,
@@ -4354,7 +4698,7 @@
         "reposts": 13,
         "replies": 18,
         "quotes": 1,
-        "views": 33737
+        "views": 33958
       },
       "media": {
         "type": "video",
@@ -4378,11 +4722,11 @@
       "lang": "en",
       "created_at": "2026-12-05T23:51:45.000Z",
       "metrics": {
-        "likes": 17167,
-        "reposts": 3402,
-        "replies": 656,
-        "quotes": 736,
-        "views": 1632412
+        "likes": 17383,
+        "reposts": 3452,
+        "replies": 667,
+        "quotes": 741,
+        "views": 1672630
       },
       "media": {
         "type": "photo",
@@ -4410,7 +4754,7 @@
         "reposts": 0,
         "replies": 0,
         "quotes": 0,
-        "views": 5406
+        "views": 5438
       },
       "media": null,
       "link_title": null,
@@ -4425,14 +4769,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1732316886812286976/FIDT4VAD_bigger.jpg"
       },
       "text": "November 2026 was a struggle for #Bitcoin.\n\nIt recorded its most significant monthly decline since June 2022, falling by 23% from its 5th November high of $80,426.\n\nU.S Spot Bitcoin ETFs also saw roughly $6.28 billion in outflows.\n\nWill this give way to a better 2027 though?",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-05T23:10:02.000Z",
       "metrics": {
         "likes": 0,
         "reposts": 0,
         "replies": 1,
         "quotes": 0,
-        "views": 517
+        "views": 521
       },
       "media": null,
       "link_title": null,
@@ -4450,11 +4794,11 @@
       "lang": null,
       "created_at": "2026-12-05T22:54:50.000Z",
       "metrics": {
-        "likes": 610,
-        "reposts": 68,
+        "likes": 612,
+        "reposts": 69,
         "replies": 67,
         "quotes": 13,
-        "views": 43247
+        "views": 43578
       },
       "media": {
         "type": "photo",
@@ -4467,34 +4811,6 @@
       "url": "https://x.com/glassnode/status/2129348802960384047"
     },
     {
-      "id": "2129328758624788941",
-      "author": {
-        "id": "1387497871751196672",
-        "handle": "WatcherGuru",
-        "name": "Watcher Guru",
-        "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_bigger.png"
-      },
-      "text": "JUST IN: Over $9,000,000,000 liquidated from the crypto market this week.\n\nLongs: $6.9 billion\nShorts: $2.2 billion",
-      "lang": null,
-      "created_at": "2026-12-05T21:35:11.000Z",
-      "metrics": {
-        "likes": 3737,
-        "reposts": 505,
-        "replies": 404,
-        "quotes": 128,
-        "views": 448556
-      },
-      "media": {
-        "type": "video",
-        "url": "https://pbs.twimg.com/amplify_video_thumb/2129328724818472960/img/IwZiCHkVCe4iILxV.jpg",
-        "width": 1920,
-        "height": 1280,
-        "count": 1
-      },
-      "link_title": null,
-      "url": "https://x.com/WatcherGuru/status/2129328758624788941"
-    },
-    {
       "id": "2129328628815323172",
       "author": {
         "id": "963767159536209921",
@@ -4503,14 +4819,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1944749695525425152/9babG7Df_bigger.jpg"
       },
       "text": "THE BLOCK: OpenAI and Anthropic say their unreleased AI models found weaknesses in the math behind some internet cryptography.\n\nBinance and River are moving cold storage to fresh addresses, and Binance and OKX each pledged $10M+ for developers working on post-quantum systems.",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-05T21:34:40.000Z",
       "metrics": {
         "likes": 52,
         "reposts": 4,
         "replies": 16,
         "quotes": 3,
-        "views": 15917
+        "views": 16004
       },
       "media": {
         "type": "photo",
@@ -4534,11 +4850,11 @@
       "lang": null,
       "created_at": "2026-12-05T21:25:31.000Z",
       "metrics": {
-        "likes": 849,
-        "reposts": 99,
+        "likes": 852,
+        "reposts": 101,
         "replies": 63,
         "quotes": 14,
-        "views": 57646
+        "views": 58009
       },
       "media": {
         "type": "photo",
@@ -4559,14 +4875,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1732316886812286976/FIDT4VAD_bigger.jpg"
       },
       "text": "Anthropic's latest AI research has reignited fears over #crypto's quantum security.\n\nCould 2027 mark a turning point for blockchain encryption?",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-05T21:05:03.000Z",
       "metrics": {
         "likes": 2,
         "reposts": 0,
         "replies": 1,
         "quotes": 0,
-        "views": 599
+        "views": 601
       },
       "media": null,
       "link_title": null,
@@ -4588,7 +4904,7 @@
         "reposts": 0,
         "replies": 2,
         "quotes": 0,
-        "views": 5064
+        "views": 5088
       },
       "media": {
         "type": "photo",
@@ -4609,14 +4925,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/2116836770071633920/PIblPqkY_bigger.jpg"
       },
       "text": "LATEST: ⚡ Anthropic and OpenAI confirmed they both separately discovered cryptographic weaknesses while testing unreleased models, but say they \"aren't an immediate threat to the public.\"",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-05T19:53:02.000Z",
       "metrics": {
-        "likes": 206,
+        "likes": 208,
         "reposts": 26,
         "replies": 51,
-        "quotes": 6,
-        "views": 60144
+        "quotes": 7,
+        "views": 60352
       },
       "media": {
         "type": "photo",
@@ -4644,7 +4960,7 @@
         "reposts": 55,
         "replies": 45,
         "quotes": 16,
-        "views": 43382
+        "views": 43549
       },
       "media": {
         "type": "photo",
@@ -4665,14 +4981,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1944749695525425152/9babG7Df_bigger.jpg"
       },
       "text": "THE BLOCK: $414 million of the earliest bitcoin ever mined has started moving for the first time.\n\n189 untouched 50 BTC mining rewards from 2009 and 2010 moved between Wednesday and Saturday, mostly in identical transfers experts tie to a single early miner, not Satoshi Nakamoto.",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-05T19:32:06.000Z",
       "metrics": {
-        "likes": 74,
+        "likes": 75,
         "reposts": 11,
         "replies": 10,
         "quotes": 0,
-        "views": 15162
+        "views": 15225
       },
       "media": {
         "type": "photo",
@@ -4700,7 +5016,7 @@
         "reposts": 1,
         "replies": 0,
         "quotes": 0,
-        "views": 6528
+        "views": 6555
       },
       "media": null,
       "link_title": null,
@@ -4714,8 +5030,8 @@
         "name": "ZyCrypto",
         "avatar": "https://pbs.twimg.com/profile_images/1032020998714007552/BcXYc3yW_bigger.jpg"
       },
-      "text": "Satoshi’s 1.1M BTC in Danger? Cardano’s Hoskinson Blasts Bitcoin Developers Over Inability to Stop Quantum Thieves $BTC $ADA   via @zycrypto",
-      "lang": null,
+      "text": "Satoshi’s 1.1M BTC in Danger? Cardano’s Hoskinson Blasts Bitcoin Developers Over Inability to Stop Quantum Thieves $BTC $ADA  zycrypto.com/satoshis-1-1m-… via @zycrypto",
+      "lang": "en",
       "created_at": "2026-12-05T18:32:50.000Z",
       "metrics": {
         "likes": 0,
@@ -4724,8 +5040,14 @@
         "quotes": 0,
         "views": 124
       },
-      "media": null,
-      "link_title": null,
+      "media": {
+        "type": "link",
+        "url": "https://pbs.twimg.com/news_img/2129282869000634368/OqO4QyWW?format=jpg&name=orig",
+        "width": 1200,
+        "height": 700,
+        "count": 1
+      },
+      "link_title": "Satoshi’s 1.1M BTC in Danger? Cardano’s Hoskinson Blasts Bitcoin Developers Over Inability to Stop Quantum Thieves",
       "url": "https://x.com/zycrypto/status/2129282866555371721"
     },
     {
@@ -4742,9 +5064,9 @@
       "metrics": {
         "likes": 171,
         "reposts": 26,
-        "replies": 30,
+        "replies": 31,
         "quotes": 6,
-        "views": 25365
+        "views": 25455
       },
       "media": {
         "type": "photo",
@@ -4764,15 +5086,15 @@
         "name": "CoinMarketCap",
         "avatar": "https://pbs.twimg.com/profile_images/2116836770071633920/PIblPqkY_bigger.jpg"
       },
-      "text": "📊 Bitcoin crashed to $41.2K, its lowest since January 2024, as spot volume hit 4x November's daily average and realized losses set a record.\n\nTraders say BTC isn't dead, but may not have bottomed yet.\n\nWhat's next for Bitcoin? Let's break it all down. 👇\n\nbit.ly/4At6wEt",
-      "lang": "en",
+      "text": "📊 Bitcoin crashed to $41.2K, its lowest since January 2024, as spot volume hit 4x November's daily average and realized losses set a record.\n\nTraders say BTC isn't dead, but may not have bottomed yet.\n\nWhat's next for Bitcoin? Let's break it all down. 👇",
+      "lang": null,
       "created_at": "2026-12-05T17:51:00.000Z",
       "metrics": {
-        "likes": 145,
+        "likes": 147,
         "reposts": 30,
         "replies": 46,
         "quotes": 4,
-        "views": 48797
+        "views": 48964
       },
       "media": null,
       "link_title": null,
@@ -4790,11 +5112,11 @@
       "lang": null,
       "created_at": "2026-12-05T17:40:17.000Z",
       "metrics": {
-        "likes": 906,
-        "reposts": 84,
+        "likes": 907,
+        "reposts": 85,
         "replies": 67,
         "quotes": 10,
-        "views": 58105
+        "views": 58311
       },
       "media": {
         "type": "photo",
@@ -4814,15 +5136,15 @@
         "name": "Wu Blockchain",
         "avatar": "https://pbs.twimg.com/profile_images/1763570636201615360/fuFapqAI_bigger.jpg"
       },
-      "text": "Anthropic and OpenAI Issue Joint Statement on Cryptographic Weaknesses, Say They Pose No Immediate Threat to the Public\n\nAnthropic and OpenAI said in a joint statement that, in recent months, their researchers had independently discovered weaknesses in the underlying mathematics",
-      "lang": null,
+      "text": "Anthropic and OpenAI Issue Joint Statement on Cryptographic Weaknesses, Say They Pose No Immediate Threat to the Public\n\nAnthropic and OpenAI said in a joint statement that, in recent months, their researchers had independently discovered weaknesses in the underlying mathematics of some of the cryptography used to protect the internet while testing unreleased AI models. These weaknesses have always existed, do not affect the National Institute of Standards and Technology’s (NIST) post-quantum cryptography standards, pose no immediate threat to the public, and are unrelated to Anthropic’s recent papers on lattice cryptography.\n\nBoth companies have reported their findings to the US government and support its call to accelerate the transition to post-quantum cryptography. They are bringing forward the migration of their own systems from several years out to the first half of 2027, with critical systems completing the migration earlier. Both companies have restricted access to the findings, tightened security around their most capable models, and are not publishing their methods or exact discovery timelines. They are also strengthening safeguards on their commercial and internal models to prevent them from helping develop new attacks on widely used cryptography.",
+      "lang": "en",
       "created_at": "2026-12-05T17:37:43.000Z",
       "metrics": {
         "likes": 79,
         "reposts": 13,
         "replies": 17,
         "quotes": 6,
-        "views": 22020
+        "views": 22090
       },
       "media": {
         "type": "photo",
@@ -4850,7 +5172,7 @@
         "reposts": 0,
         "replies": 1,
         "quotes": 0,
-        "views": 4894
+        "views": 4917
       },
       "media": {
         "type": "photo",
@@ -4874,11 +5196,11 @@
       "lang": "en",
       "created_at": "2026-12-05T17:36:52.000Z",
       "metrics": {
-        "likes": 729,
-        "reposts": 87,
+        "likes": 731,
+        "reposts": 88,
         "replies": 129,
-        "quotes": 6,
-        "views": 67544
+        "quotes": 7,
+        "views": 67777
       },
       "media": {
         "type": "photo",
@@ -4906,7 +5228,7 @@
         "reposts": 3,
         "replies": 6,
         "quotes": 1,
-        "views": 4493
+        "views": 4508
       },
       "media": {
         "type": "link",
@@ -4926,24 +5248,18 @@
         "name": "CoinDesk",
         "avatar": "https://pbs.twimg.com/profile_images/1840920544608165896/niPELF6e_bigger.jpg"
       },
-      "text": "LATEST: Iran restricts bank withdrawals at 8 crypto exchanges as rial weakens against dollar\n\ncoindesk.com/business/2026/…",
-      "lang": "en",
+      "text": "LATEST: Iran restricts bank withdrawals at 8 crypto exchanges as rial weakens against dollar",
+      "lang": null,
       "created_at": "2026-12-05T16:39:41.000Z",
       "metrics": {
-        "likes": 104,
+        "likes": 103,
         "reposts": 12,
         "replies": 38,
         "quotes": 5,
-        "views": 57293
+        "views": 57508
       },
-      "media": {
-        "type": "link",
-        "url": "https://pbs.twimg.com/news_img/2129247292506935296/zh4klT8f?format=jpg&name=orig",
-        "width": 1200,
-        "height": 675,
-        "count": 1
-      },
-      "link_title": "Iran restricts bank withdrawals at 8 crypto exchanges as rial weakens against dollar",
+      "media": null,
+      "link_title": null,
       "url": "https://x.com/CoinDesk/status/2129254394008941023"
     },
     {
@@ -4962,7 +5278,7 @@
         "reposts": 10,
         "replies": 22,
         "quotes": 3,
-        "views": 29649
+        "views": 29760
       },
       "media": {
         "type": "photo",
@@ -4973,6 +5289,28 @@
       },
       "link_title": null,
       "url": "https://x.com/glassnode/status/2129251654587367558"
+    },
+    {
+      "id": "2129247405401104888",
+      "author": {
+        "id": "902926941413453824",
+        "handle": "cz_binance",
+        "name": "CZ 🔶 BNB",
+        "avatar": "https://pbs.twimg.com/profile_images/2041696316451909632/7K4xEnRE_bigger.jpg"
+      },
+      "text": "👍 x.com/dario_nakamoto…",
+      "lang": "art",
+      "created_at": "2026-12-05T16:11:55.000Z",
+      "metrics": {
+        "likes": 5075,
+        "reposts": 380,
+        "replies": 136,
+        "quotes": 44,
+        "views": 1007506
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/cz_binance/status/2129247405401104888"
     },
     {
       "id": "2129245803646435342",
@@ -4990,7 +5328,7 @@
         "reposts": 0,
         "replies": 5,
         "quotes": 0,
-        "views": 3464
+        "views": 3475
       },
       "media": {
         "type": "link",
@@ -5011,14 +5349,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/2116836770071633920/PIblPqkY_bigger.jpg"
       },
       "text": "LATEST: ⚡️ Binance is migrating its cold wallets to quantum-hardened ones and committing at least $10M to a Post-Quantum Support Program for open-source developers, researchers and migration tools for the industry.",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-05T15:46:58.000Z",
       "metrics": {
-        "likes": 679,
+        "likes": 681,
         "reposts": 101,
         "replies": 87,
         "quotes": 7,
-        "views": 76562
+        "views": 76798
       },
       "media": {
         "type": "photo",
@@ -5042,11 +5380,11 @@
       "lang": null,
       "created_at": "2026-12-05T15:29:20.000Z",
       "metrics": {
-        "likes": 27722,
-        "reposts": 4247,
-        "replies": 3041,
-        "quotes": 1180,
-        "views": 2844731
+        "likes": 27871,
+        "reposts": 4267,
+        "replies": 3047,
+        "quotes": 1181,
+        "views": 2870102
       },
       "media": {
         "type": "video",
@@ -5074,7 +5412,7 @@
         "reposts": 3,
         "replies": 1,
         "quotes": 0,
-        "views": 4158
+        "views": 4176
       },
       "media": {
         "type": "video",
@@ -5098,11 +5436,11 @@
       "lang": "en",
       "created_at": "2026-12-05T14:41:51.000Z",
       "metrics": {
-        "likes": 10975,
-        "reposts": 3008,
-        "replies": 448,
-        "quotes": 360,
-        "views": 1546962
+        "likes": 11111,
+        "reposts": 3045,
+        "replies": 454,
+        "quotes": 367,
+        "views": 1575413
       },
       "media": {
         "type": "video",
@@ -5128,9 +5466,9 @@
       "metrics": {
         "likes": 283,
         "reposts": 23,
-        "replies": 21,
+        "replies": 22,
         "quotes": 2,
-        "views": 35142
+        "views": 35237
       },
       "media": null,
       "link_title": null,
@@ -5145,14 +5483,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/2104959927337037824/zZwKu-db_bigger.jpg"
       },
       "text": "Over $630M was liquidated across lending markets yesterday, the largest single-day total on record.\n\nBTC made up 53% of the collateral liquidated and ETH 30%. Nearly all of the loans were in stablecoins.",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-05T14:17:08.000Z",
       "metrics": {
         "likes": 44,
         "reposts": 6,
         "replies": 7,
         "quotes": 3,
-        "views": 18621
+        "views": 18676
       },
       "media": {
         "type": "photo",
@@ -5176,11 +5514,11 @@
       "lang": "en",
       "created_at": "2026-12-05T14:11:03.000Z",
       "metrics": {
-        "likes": 309,
-        "reposts": 47,
+        "likes": 312,
+        "reposts": 48,
         "replies": 20,
         "quotes": 1,
-        "views": 27676
+        "views": 27758
       },
       "media": {
         "type": "photo",
@@ -5208,7 +5546,7 @@
         "reposts": 1,
         "replies": 1,
         "quotes": 0,
-        "views": 3604
+        "views": 3618
       },
       "media": {
         "type": "link",
@@ -5229,14 +5567,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/421692600446619648/dWAbC2wg_bigger.jpeg"
       },
       "text": "$41,888.15\n\n#Bitcoin",
-      "lang": "und",
+      "lang": null,
       "created_at": "2026-12-05T13:44:47.000Z",
       "metrics": {
-        "likes": 3202,
+        "likes": 3209,
         "reposts": 306,
-        "replies": 374,
+        "replies": 377,
         "quotes": 66,
-        "views": 277452
+        "views": 278494
       },
       "media": {
         "type": "photo",
@@ -5257,14 +5595,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1884984101062512640/e5gZsS1b_bigger.png"
       },
       "text": "$BTC plunged more than 20% today.",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-05T13:38:16.000Z",
       "metrics": {
         "likes": 0,
         "reposts": 0,
         "replies": 0,
         "quotes": 0,
-        "views": 418
+        "views": 419
       },
       "media": {
         "type": "photo",
@@ -5284,15 +5622,15 @@
         "name": "CoinGlass",
         "avatar": "https://pbs.twimg.com/profile_images/1945684933923778560/TuhLDWtF_bigger.jpg"
       },
-      "text": "Guys, you really messed up.😖",
-      "lang": null,
+      "text": "Guys, you really messed up.😖\n\nlegend.coinglass.com/chart/2o6r5PNh",
+      "lang": "en",
       "created_at": "2026-12-05T13:12:03.000Z",
       "metrics": {
-        "likes": 482,
+        "likes": 483,
         "reposts": 21,
         "replies": 55,
         "quotes": 6,
-        "views": 78561
+        "views": 78753
       },
       "media": {
         "type": "photo",
@@ -5316,11 +5654,11 @@
       "lang": "en",
       "created_at": "2026-12-05T13:02:52.000Z",
       "metrics": {
-        "likes": 1133,
+        "likes": 1136,
         "reposts": 88,
         "replies": 130,
         "quotes": 16,
-        "views": 71895
+        "views": 72064
       },
       "media": {
         "type": "photo",
@@ -5348,7 +5686,7 @@
         "reposts": 1,
         "replies": 2,
         "quotes": 0,
-        "views": 1754
+        "views": 1759
       },
       "media": null,
       "link_title": null,
@@ -5370,7 +5708,7 @@
         "reposts": 2,
         "replies": 7,
         "quotes": 2,
-        "views": 2354
+        "views": 2365
       },
       "media": {
         "type": "photo",
@@ -5398,7 +5736,7 @@
         "reposts": 1,
         "replies": 8,
         "quotes": 0,
-        "views": 4385
+        "views": 4404
       },
       "media": {
         "type": "video",
@@ -5418,47 +5756,25 @@
         "name": "COIN360",
         "avatar": "https://pbs.twimg.com/profile_images/1884984101062512640/e5gZsS1b_bigger.png"
       },
-      "text": ".@HyperliquidX plans to unveil a post-quantum security proposal in Q1 2027.\n\nThe upgrade aims to protect its blockchain against future quantum threats while keeping assets safe and users' existing tools compatible.\n\n#Hyperliquid $HYPE #PostQuantum #PQC",
-      "lang": null,
+      "text": ".@HyperliquidX plans to unveil a post-quantum security proposal in Q1 2027.\n\nThe upgrade aims to protect its blockchain against future quantum threats while keeping assets safe and users' existing tools compatible.\n\ncoin360.com/news/hyperliqu…\n\n#Hyperliquid $HYPE #PostQuantum #PQC",
+      "lang": "en",
       "created_at": "2026-12-05T10:11:23.000Z",
       "metrics": {
         "likes": 0,
         "reposts": 0,
         "replies": 0,
         "quotes": 0,
-        "views": 417
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/coin360com/status/2129156671683600641"
-    },
-    {
-      "id": "2129156344271827407",
-      "author": {
-        "id": "946431618444677120",
-        "handle": "CryptoAmb",
-        "name": "AMBCrypto",
-        "avatar": "https://pbs.twimg.com/profile_images/1732316886812286976/FIDT4VAD_bigger.jpg"
-      },
-      "text": "Satoshi's 1.1M #BTC could be quantum computing's first target — Here's why!\n\nambcrypto.com/satoshis-1-1m-…",
-      "lang": "en",
-      "created_at": "2026-12-05T10:10:04.000Z",
-      "metrics": {
-        "likes": 1,
-        "reposts": 1,
-        "replies": 0,
-        "quotes": 0,
-        "views": 556
+        "views": 418
       },
       "media": {
         "type": "link",
-        "url": "https://pbs.twimg.com/news_img/2129156355453788160/fCMDFDUE?format=jpg&name=orig",
-        "width": 1600,
-        "height": 900,
+        "url": "https://pbs.twimg.com/news_img/2129156673814351872/9QlRTgtl?format=jpg&name=orig",
+        "width": 1376,
+        "height": 768,
         "count": 1
       },
-      "link_title": "Satoshi's 1.1M BTC could be quantum computing's first target — Here's why! - AMBCrypto",
-      "url": "https://x.com/CryptoAmb/status/2129156344271827407"
+      "link_title": "Hyperliquid Plans Post-Quantum Upgrade for 2027",
+      "url": "https://x.com/coin360com/status/2129156671683600641"
     },
     {
       "id": "2129150788371186091",
@@ -5476,7 +5792,7 @@
         "reposts": 0,
         "replies": 2,
         "quotes": 2,
-        "views": 3387
+        "views": 3426
       },
       "media": {
         "type": "video",
@@ -5496,15 +5812,15 @@
         "name": "CoinGlass",
         "avatar": "https://pbs.twimg.com/profile_images/1945684933923778560/TuhLDWtF_bigger.jpg"
       },
-      "text": "#BTC is now in its longest peak-to-trough bear market ever.\n\nsource:",
-      "lang": null,
+      "text": "#BTC is now in its longest peak-to-trough bear market ever.\n\nsource:coinglass.com/currencies/BTC…",
+      "lang": "en",
       "created_at": "2026-12-05T09:30:12.000Z",
       "metrics": {
         "likes": 299,
         "reposts": 19,
         "replies": 18,
         "quotes": 0,
-        "views": 26660
+        "views": 26764
       },
       "media": {
         "type": "photo",
@@ -5513,7 +5829,7 @@
         "height": 635,
         "count": 1
       },
-      "link_title": null,
+      "link_title": "Bitcoin Price History 2010–2026 | Historical Data & ATH | CoinGlass",
       "url": "https://x.com/coinglass_com/status/2129146308896403770"
     },
     {
@@ -5525,14 +5841,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/2116836770071633920/PIblPqkY_bigger.jpg"
       },
       "text": "🎁 Time to unwrap gift 1.\n\nA holiday avatar frame is now waiting for you in the CMC app. Add it to your profile and get festive.\n\nOne down, three to go ✨",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-05T09:00:11.000Z",
       "metrics": {
-        "likes": 104,
+        "likes": 107,
         "reposts": 14,
         "replies": 38,
         "quotes": 1,
-        "views": 57946
+        "views": 58165
       },
       "media": {
         "type": "animated_gif",
@@ -5553,14 +5869,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/2116836770071633920/PIblPqkY_bigger.jpg"
       },
       "text": "What's your favorite winter-themed token? ⛄️",
-      "lang": "en",
+      "lang": null,
       "created_at": "2026-12-05T09:00:05.000Z",
       "metrics": {
-        "likes": 220,
+        "likes": 223,
         "reposts": 19,
         "replies": 137,
         "quotes": 6,
-        "views": 91513
+        "views": 91717
       },
       "media": null,
       "link_title": null,
@@ -5575,14 +5891,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1945684933923778560/TuhLDWtF_bigger.jpg"
       },
       "text": "$BTC Orderbook Heatmap after today's flush to $41.6K:\n\n• 40–42.8K bid wall caught the wick, then got pulled\n• Fresh bids re-laddered at 35–40K\n• $48.8M ask wall sitting near 46K\n• Funding flipped negative, leverage washed out\n\nBig money wants to buy. Just lower. 👀",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-05T08:32:30.000Z",
       "metrics": {
-        "likes": 708,
+        "likes": 710,
         "reposts": 62,
         "replies": 41,
         "quotes": 6,
-        "views": 73303
+        "views": 73477
       },
       "media": {
         "type": "photo",
@@ -5610,7 +5926,7 @@
         "reposts": 1,
         "replies": 0,
         "quotes": 0,
-        "views": 1406
+        "views": 1410
       },
       "media": {
         "type": "photo",
@@ -5623,34 +5939,6 @@
       "url": "https://x.com/beincrypto/status/2129123616113688956"
     },
     {
-      "id": "2129111029615362083",
-      "author": {
-        "id": "946431618444677120",
-        "handle": "CryptoAmb",
-        "name": "AMBCrypto",
-        "avatar": "https://pbs.twimg.com/profile_images/1732316886812286976/FIDT4VAD_bigger.jpg"
-      },
-      "text": "Traders are dumping launchpad tokens, but where is the money going exactly?\n\nambcrypto.com/traders-are-du…",
-      "lang": "en",
-      "created_at": "2026-12-05T07:10:01.000Z",
-      "metrics": {
-        "likes": 0,
-        "reposts": 0,
-        "replies": 0,
-        "quotes": 0,
-        "views": 495
-      },
-      "media": {
-        "type": "link",
-        "url": "https://pbs.twimg.com/news_img/2129111032886919168/qDeYzavg?format=jpg&name=orig",
-        "width": 1600,
-        "height": 900,
-        "count": 1
-      },
-      "link_title": "Traders are dumping launchpad tokens, but where is the money going exactly? - AMBCrypto",
-      "url": "https://x.com/CryptoAmb/status/2129111029615362083"
-    },
-    {
       "id": "2129109279567495304",
       "author": {
         "id": "1169095068164050945",
@@ -5659,14 +5947,14 @@
         "avatar": "https://pbs.twimg.com/profile_images/1945684933923778560/TuhLDWtF_bigger.jpg"
       },
       "text": "Sadly, we made history again.😖\n\n$3.92B wiped out in 24h ($3.31B longs, $610.9M shorts) across 532k+ traders.",
-      "lang": null,
+      "lang": "en",
       "created_at": "2026-12-05T07:03:03.000Z",
       "metrics": {
         "likes": 348,
         "reposts": 21,
         "replies": 36,
         "quotes": 4,
-        "views": 25129
+        "views": 25206
       },
       "media": {
         "type": "photo",
@@ -5694,7 +5982,7 @@
         "reposts": 0,
         "replies": 6,
         "quotes": 0,
-        "views": 3781
+        "views": 3790
       },
       "media": {
         "type": "link",
@@ -5714,47 +6002,25 @@
         "name": "COIN360",
         "avatar": "https://pbs.twimg.com/profile_images/1884984101062512640/e5gZsS1b_bigger.png"
       },
-      "text": ".@Metaplanet is opening the door to selling up to 6,600 $BTC while dropping deadlines for its 100K and 210K $BTC targets. The company says no sale decision has been made.\n\n#Bitcoin #BTC #Crypto #BitcoinTreasury #CryptoNews #Japan #DigitalAssets",
-      "lang": null,
+      "text": ".@Metaplanet is opening the door to selling up to 6,600 $BTC while dropping deadlines for its 100K and 210K $BTC targets. The company says no sale decision has been made.\n\ncoin360.com/news/metaplane…\n\n#Bitcoin #BTC #Crypto #BitcoinTreasury #CryptoNews #Japan #DigitalAssets",
+      "lang": "en",
       "created_at": "2026-12-05T06:09:49.000Z",
       "metrics": {
         "likes": 0,
         "reposts": 0,
         "replies": 0,
         "quotes": 0,
-        "views": 421
-      },
-      "media": null,
-      "link_title": null,
-      "url": "https://x.com/coin360com/status/2129095883388322156"
-    },
-    {
-      "id": "2129078430377341171",
-      "author": {
-        "id": "946431618444677120",
-        "handle": "CryptoAmb",
-        "name": "AMBCrypto",
-        "avatar": "https://pbs.twimg.com/profile_images/1732316886812286976/FIDT4VAD_bigger.jpg"
-      },
-      "text": "XRPL targets 2027 for quantum resistance as XRP ETF inflows defy price weakness\n\nambcrypto.com/xrpl-targets-2…",
-      "lang": "en",
-      "created_at": "2026-12-05T05:00:28.000Z",
-      "metrics": {
-        "likes": 0,
-        "reposts": 0,
-        "replies": 0,
-        "quotes": 0,
-        "views": 555
+        "views": 423
       },
       "media": {
         "type": "link",
-        "url": "https://pbs.twimg.com/news_img/2129104753993068544/PlAHddNm?format=jpg&name=orig",
-        "width": 1600,
-        "height": 900,
+        "url": "https://pbs.twimg.com/news_img/2129095885678370816/LlkrCwar?format=jpg&name=orig",
+        "width": 1376,
+        "height": 768,
         "count": 1
       },
-      "link_title": "XRPL targets 2027 for quantum resistance as XRP ETF inflows defy price weakness - AMBCrypto",
-      "url": "https://x.com/CryptoAmb/status/2129078430377341171"
+      "link_title": "Metaplanet May Sell 6,600 BTC as Targets Shift",
+      "url": "https://x.com/coin360com/status/2129095883388322156"
     },
     {
       "id": "2129074523106693227",
@@ -5768,11 +6034,11 @@
       "lang": null,
       "created_at": "2026-12-05T04:44:57.000Z",
       "metrics": {
-        "likes": 575,
-        "reposts": 34,
+        "likes": 576,
+        "reposts": 35,
         "replies": 73,
         "quotes": 3,
-        "views": 59946
+        "views": 60066
       },
       "media": null,
       "link_title": null,
@@ -5794,7 +6060,7 @@
         "reposts": 1,
         "replies": 0,
         "quotes": 0,
-        "views": 1723
+        "views": 1727
       },
       "media": {
         "type": "photo",
@@ -5814,19 +6080,41 @@
         "name": "CoinGlass",
         "avatar": "https://pbs.twimg.com/profile_images/1945684933923778560/TuhLDWtF_bigger.jpg"
       },
-      "text": "30K??",
-      "lang": null,
+      "text": "30K?? x.com/coinglass_com/…",
+      "lang": "qst",
       "created_at": "2026-12-05T03:41:32.000Z",
       "metrics": {
-        "likes": 475,
+        "likes": 478,
         "reposts": 28,
         "replies": 58,
         "quotes": 9,
-        "views": 47042
+        "views": 47113
       },
       "media": null,
       "link_title": null,
       "url": "https://x.com/coinglass_com/status/2129058564966937060"
+    },
+    {
+      "id": "2129057705004531804",
+      "author": {
+        "id": "902926941413453824",
+        "handle": "cz_binance",
+        "name": "CZ 🔶 BNB",
+        "avatar": "https://pbs.twimg.com/profile_images/2041696316451909632/7K4xEnRE_bigger.jpg"
+      },
+      "text": "💯 bitcoin will stay.\n\nAt the next ATH, people will say, oh that guy is so lucky to have gotten into crypto early. Well, it's not just that they got in early; it's that they held, at TIMES like these. x.com/elonmusk/statu…",
+      "lang": "en",
+      "created_at": "2026-12-05T03:38:07.000Z",
+      "metrics": {
+        "likes": 36396,
+        "reposts": 4100,
+        "replies": 895,
+        "quotes": 926,
+        "views": 3028260
+      },
+      "media": null,
+      "link_title": null,
+      "url": "https://x.com/cz_binance/status/2129057705004531804"
     },
     {
       "id": "2129053899567120422",
@@ -5840,11 +6128,11 @@
       "lang": null,
       "created_at": "2026-12-05T03:23:00.000Z",
       "metrics": {
-        "likes": 1278,
+        "likes": 1281,
         "reposts": 74,
         "replies": 87,
         "quotes": 8,
-        "views": 71850
+        "views": 72087
       },
       "media": null,
       "link_title": null,
@@ -5858,15 +6146,15 @@
         "name": "CoinMarketCap",
         "avatar": "https://pbs.twimg.com/profile_images/2116836770071633920/PIblPqkY_bigger.jpg"
       },
-      "text": "Our Crypto Fear & Greed Index just hit 2, its lowest reading ever.\n\nWhy does ours read more fearful than others? It goes beyond price, blending top 10 momentum, BTC and ETH implied volatility, options put/call ratios, stablecoin supply ratio and real CMC user activity.\n\nAnd it updates throughout the day, not once every 24 hours. In markets like this, a daily snapshot is already stale.",
-      "lang": "en",
+      "text": "Our Crypto Fear & Greed Index just hit 2, its lowest reading ever.\n\nWhy does ours read more fearful than others? It goes beyond price, blending top 10 momentum, BTC and ETH implied volatility, options put/call ratios, stablecoin supply ratio and real CMC user activity.\n\nAnd it",
+      "lang": null,
       "created_at": "2026-12-05T03:09:15.000Z",
       "metrics": {
-        "likes": 645,
-        "reposts": 104,
+        "likes": 651,
+        "reposts": 103,
         "replies": 92,
         "quotes": 22,
-        "views": 69976
+        "views": 70121
       },
       "media": {
         "type": "photo",
@@ -5877,34 +6165,6 @@
       },
       "link_title": null,
       "url": "https://x.com/CoinMarketCap/status/2129050439018811440"
-    },
-    {
-      "id": "2129032515583373542",
-      "author": {
-        "id": "988992203568562176",
-        "handle": "LunarCrush",
-        "name": "LunarCrush",
-        "avatar": "https://pbs.twimg.com/profile_images/2120665120766668800/Ko5BDPdo_bigger.jpg"
-      },
-      "text": "🎮TRENDING: GTA6\n\nGTA posts fell every day for two weeks after launch. Friday broke the streak at about 236K, still more than double a normal day.",
-      "lang": null,
-      "created_at": "2026-12-05T01:58:01.000Z",
-      "metrics": {
-        "likes": 3,
-        "reposts": 0,
-        "replies": 2,
-        "quotes": 0,
-        "views": 4654
-      },
-      "media": {
-        "type": "photo",
-        "url": "https://pbs.twimg.com/media/HYvXyj_aUAAwrGr.jpg",
-        "width": 2400,
-        "height": 1350,
-        "count": 1
-      },
-      "link_title": null,
-      "url": "https://x.com/LunarCrush/status/2129032515583373542"
     }
   ]
 }
